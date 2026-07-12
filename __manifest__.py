@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Zis",
+    'name': "ZIS",
 
     'summary': """
         Zakat Infaq Sodaqoh
