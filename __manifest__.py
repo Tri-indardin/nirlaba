@@ -1,17 +1,16 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "ZisIndosat",
+    'name': "Zis",
 
     'summary': """
-        Zakat Infaq Sodaqoh Indosat
+        Zakat Infaq Sodaqoh
     """,
 
     'description': """
-        Zakat Infaq Sodaqoh Indosat
-    """,
+        Zakat Infaq Sodaqoh    """,
 
     'author': "PT.Permata insan Nusantara",
-    'website': "https://zisindosat.org/",
+    'website': "",
 
     'category': 'Crowd Founding',
     'version': '1.1',
