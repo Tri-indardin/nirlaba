@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<template id="content_new_blogpost_new" inherit_id="website.user_navbar">
+	    <!-- <xpath expr="//div[@id='o_new_content_menu_choices']//ul" position="replace">
+	    	<ul>
+	        	<li groups="website.group_website_designer"><a href="#" data-action="new_blog_post"><i class="fa fa-rss"/><p>Buat Berita baru</p></a></li>
+	    	</ul>
+	    </xpath>
+ -->
+
+
+	</template>
+
+    <template id="blog_list">
+        <t t-set="count" t-value="0"/>
+        <t t-foreach="posts" t-as="post">
+            <div class="col-md-6" style="margin-bottom:20px;min-height:340px;">
+                <div class="hidden-xs hidden-sm">
+                    <a t-attf-href="/blog/#{slug(post.blog_id)}/post/#{slug(post)}">
+                        <div style="height:400px!important;background-color:#ffffff;overflow:hidden;margin-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;border: 2px solid #f0ba30; border-bottom: 0px;">
+                            <div t-if="post[0].image_url" class="photobox-img">
+                                <t t-raw="post[0].image_url" style="background-size:cover;"/>
+                            </div> 
+                        </div>
+                    </a>
+                </div>
+                <div class="hidden-md hidden-lg">
+                    <a t-attf-href="/blog/#{slug(post.blog_id)}/post/#{slug(post)}">
+                        <div style="height:auto;background-color:#ffffff;overflow:hidden;margin-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;border: 2px solid #f0ba30; border-bottom: 0px;">
+                            <div t-if="post[0].image_url" class="photobox-img">
+                                <t t-raw="post[0].image_url" style="background-size:cover;"/>
+                            </div> 
+                        </div>
+                    </a>
+                </div>
+                <div class="photobox-content bg-secondary" style="padding:10px 10px 20px;border: 2px solid #f0ba30; border-top: 0px;color: #000!important;"> 
+                    <div style="min-height:120px;max-height:120px;margin-bottom:10px;">
+                        <p class="o_default_snippet_text"><t t-esc="post.blog_id.name"/></p>
+                        <span><b><t t-esc="post.name"/></b></span><br/>
+                        <span t-esc="post.post_date" style="font-size:12px;" t-options='{"widget": "date"}'/><br/>
+                    </div>
+                    <div style="text-align:left;max-height:120px;min-height:120px;">
+                        <t class="text-muted"  t-if="post.description"><t t-esc="post.description[0:100]"/> ....</t>
+
+
+                        <a t-attf-href="/blog/#{slug(post.blog_id)}/post/#{slug(post)}" style="color: #7c7bad;"> read more</a>
+                    </div>
+                    <t t-set="pro_donasi_1"  t-value="'/program/'+str(post.penyaluran_id.id)+'/donasi'" />
+                    <div style="text-align: center;margin-bottom:10px;min-height:20px;">
+                        <a t-if="post.btn_donasi" t-att-href="'/donasi'" class="btn-secondary" style="padding:10px 15px;color: #fff!important;"  target="_blank">Donasi Sekarang</a>
+                    </div>
+                </div>
+            </div>
+            <t t-set="count" t-value="count+1"/>
+            <div class="clearfix" t-if="(count % 2) == 0"/>
+        </t>
+    </template>
+
+    <template id="inherit_posts_loop" inherit_id="website_blog.posts_loop" name="Posts List">
+        <xpath expr="//div[@id='o_wblog_posts_loop']" position="replace">
+            <div id="o_wblog_posts_loop" t-att-class="'o_wblog_list_view' if opt_blog_list_view else ''">
+
+                <!-- Allow to filter post by published state. Visible only in edit-mode
+                     and if both published/unpublished number is > 0 -->
+                <t t-if="state_info" t-set="state" t-value="state_info['state']"/>
+
+                <!-- Check for active options -->
+                <t t-set="opt_posts_loop_show_cover" t-value="request.website.viewref('website_blog.opt_posts_loop_show_cover').active"/>
+                <t t-set="opt_posts_loop_show_author" t-value="request.website.viewref('website_blog.opt_posts_loop_show_author').active"/>
+                <t t-set="opt_posts_loop_show_stats" t-value="request.website.viewref('website_blog.opt_posts_loop_show_stats').active"/>
+                <t t-set="opt_posts_loop_show_teaser" t-value="request.website.viewref('website_blog.opt_posts_loop_show_teaser').active"/>
+
+                <div groups="website.group_website_designer" t-if="state_info and (state_info['published'] > 0 and state_info['unpublished'] > 0)">
+                    <div class="bg-200 py-2 mb-4 alert alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">&#215;</button>
+                        <span class="mr-1">Show:</span>
+                        <div class="btn-group btn-group-sm">
+                            <a t-attf-class="btn #{state == 'published' and 'btn-success' or 'btn-default bg-white border'}"
+                               t-attf-href="#{state == 'published' and blog_url(state='') or blog_url(state='published')}">
+                                <i t-attf-class="fa mr-1 #{state == 'published' and 'fa-check-square-o' or 'fa-square-o'}"/>
+                                Published (<t t-esc="state_info['published']" />)
+                            </a>
+                            <a t-attf-class="btn #{state == 'unpublished' and 'btn-success' or 'btn-default bg-white border'}"
+                               t-attf-href="#{state == 'unpublished' and blog_url(state='') or blog_url(state='unpublished')}">
+                                <i t-attf-class="fa mr-1 #{state == 'unpublished' and 'fa-check-square-o' or 'fa-square-o'}"/>
+                                Unpublished (<t t-esc="state_info['unpublished']" />)
+                            </a>
+                        </div>
+                        <div class="pt-1 font-italic small">This box will not be visible to your visitors</div>
+                    </div>
+                </div>
+
+                <!-- No blog post yet -->
+                <div t-if="not posts and not first_post" class="row">
+                    <div class="col">
+                        <h2>No blog post yet.</h2>
+                        <div class="alert alert-info" groups="website.group_website_designer">
+                            Click on "<b>New</b>" in the top-right corner to write your first blog post.
+                        </div>
+                    </div>
+                </div>
+                <div t-if="posts" t-attf-class="row #{'mx-n2' if not opt_blog_readable else ''}">
+                    <!-- If posts are filtered by date or tags, show applyed filters -->
+                    <div t-if="tag or date_begin" class="col-12 mb-3">
+                        <div class="h4 mb-3"> <t t-esc="len(posts)"/>
+                            <t t-if="len(posts) &lt; 2">Article</t>
+                            <t t-else="">Articles</t>
+                        </div>
+                        <t t-if="tag">
+                            <!-- Show active tags with a category set -->
+                            <t t-foreach="tag_category" t-as="nav_tag_category">
+                                <t t-call="website_blog.tags_list">
+                                    <t t-set='tags' t-value='nav_tag_category.tag_ids' />
+                                    <t t-set='dismissibleBtn' t-value="True"/>
+                                </t>
+                            </t>
+
+                            <!-- Show active tags without a category set -->
+                            <t t-call="website_blog.tags_list">
+                                <t t-set='tags' t-value='other_tags'/>
+                                <t t-set='dismissibleBtn' t-value="True"/>
+                            </t>
+                        </t>
+                        <span t-if="date_begin" class="align-items-baseline border d-inline-flex pl-2 rounded mb-2">
+                            <i class="fa fa-calendar-o mr-2 text-muted"/>
+                            <t t-esc="date_begin" t-options="{'widget': 'date', 'format': 'MMM yyyy'}"></t>
+                            <a t-attf-href="#{blog_url(date_begin=False, date_end=False)}" class="btn border-0 py-1">&#215;</a>
+                        </span>
+                        <hr class="mt-2"/>
+                    </div>
+
+                    <!-- Define 'colWidth' qWeb variable, to be assigned later.
+                    Adjust accordingly if sidebar and/or readability modes are active. -->
+                    <t t-if="not opt_blog_list_view">
+                        <t t-if="opt_blog_readable">
+                            <t t-if="opt_blog_sidebar_show" t-set="colWidth" t-value="'col-md-6'"/>
+                            <t t-else="" t-set="colWidth" t-value="'col-md-6 col-xl-4'"/>
+                        </t>
+                        <t t-else="">
+                            <t t-if="opt_blog_sidebar_show" t-set="colWidth" t-value="'px-2 col-md-6 col-xl-4'"/>
+                            <t t-else="" t-set="colWidth" t-value="'px-2 col-sm-6 col-lg-4 col-xl-3'"/>
+                        </t>
+                    </t>
+                    <!-- Loop through posts: exclude the first one if already displayed as top banner -->
+                    <t t-foreach="posts" t-as="blog_post">
+                        <!-- Assign 'colWidth': 'col-12' is default for List-View and mobile -->
+                        <div t-attf-class="pb-4 col-12 #{colWidth}">
+                            <article t-attf-class="o_wblog_post position-relative #{'card h-100' if opt_blog_cards_design else ''}" name="blog_post">
+                                <!-- List-View Design -->
+                                <t t-if="opt_blog_list_view">
+                                    <div t-att-class="opt_blog_cards_design and 'card-body py-3'">
+                                        <t t-call="website_blog.post_heading"/>
+                                    </div>
+                                    <div t-if="not opt_blog_cards_design" class="py-2">
+                                        <t t-call="website_blog.post_info"></t>
+                                    </div>
+                                    <div t-if="opt_posts_loop_show_cover">
+                                        <t t-call="website_blog.post_cover_image"/>
+                                    </div>
+                                    <div t-if="opt_posts_loop_show_teaser" t-att-class="opt_blog_cards_design and 'card-body pt-0'">
+                                        <t t-call="website_blog.post_teaser"/>
+                                    </div>
+                                    <div t-if="opt_blog_cards_design" t-attf-class="opt_blog_cards_design and 'card-body pt-0 pb-2'}">
+                                        <t t-call="website_blog.post_info"></t>
+                                    </div>
+                                    <div t-else="" class="mt-3">
+                                        <a t-attf-href="/blog/#{slug(blog_post.blog_id)}/post/#{slug(blog_post)}" class="btn btn-primary">
+                                            Read more <i class="fa fa-chevron-right ml-2"/>
+                                        </a>
+                                    </div>
+                                </t>
+                                <!-- Grid-View Design -->
+                                <t t-if="not opt_blog_list_view">
+                                    <t t-if="opt_posts_loop_show_cover" t-call="website_blog.post_cover_image"/>
+                                    <div t-att-class="opt_blog_cards_design and 'card-body px-2 py-0 mb-2'">
+                                        <t t-call="website_blog.post_heading"/>
+                                        <div t-if="opt_posts_loop_show_teaser">
+                                            <t t-call="website_blog.post_teaser"/>
+                                        </div>
+                                    </div>
+                                    <div t-attf-class="o_wblog_normalize_font #{'card-footer px-2 pb-2' if opt_blog_cards_design else 'pr-2 pb-2'}">
+                                        <t t-call="website_blog.post_info"></t>
+                                    </div>
+                                </t>
+                                <!-- Add 'unpublished' badge -->
+                                <span t-if="not blog_post.website_published" class="bg-danger small py-1 px-2 position-absolute" style="top:0; right:0">unpublished</span>
+                            </article>
+                        </div>
+                        <!-- List-View Design, add <hr> after post -->
+                        <div t-if="opt_blog_list_view and not blog_post_last" class="col-12 mt-2 mb-5 px-2"><hr/></div>
+                    </t>
+                </div>
+            </div>
+
+
+
+        </xpath>
+    </template>
+
+    <template id="inherit_image_blog_list" inherit_id="website_blog.blog_post_short" name="inherit image">
+        <xpath expr="//t" position="replace">
+            <t t-call="website_blog.index">
+                <t t-set="head" t-if="blog">
+                    <link t-att-href="'/blog/%s/feed' % (blog.id)" type="application/atom+xml" rel="alternate" title="Atom Feed"/>
+                    <meta t-if="len(active_tag_ids) > 0" name="robots" t-attf-content="#{len(active_tag_ids) > 1 and 'noindex,'} nofollow"/>
+                </t>
+
+                <!-- Check for active options: the stored value may be used in sub-templates too  -->
+                <t t-set="opt_blog_cards_design" t-value="request.website.viewref('website_blog.opt_blog_cards_design').active"/>
+                <t t-set="opt_blog_list_view" t-value="request.website.viewref('website_blog.opt_blog_list_view').active"/>
+                <t t-set="opt_blog_readable" t-value="request.website.viewref('website_blog.opt_blog_readable').active"/>
+                <t t-set="opt_blog_sidebar_show" t-value="request.website.viewref('website_blog.opt_blog_sidebar_show').active"/>
+
+                <div id="o_wblog_blog_top">
+                    <!-- Selectively display droppable-areas for 'all blogs' or single-blog pages -->
+                    <t t-if="not tag and not date_begin">
+                        <div id="o_wblog_blog_top_droppable">
+                            <t t-if="blog">
+                                <t t-set="oe_structure_blog_single_header_description">Edit the '<t t-esc="blog.name"/>' page header.</t>
+                                <div t-field="blog.content"
+                                    class="oe_structure"
+                                    t-attf-id="oe_structure_blog_single_header_#{blog.id}"
+                                    t-att-data-editor-sub-message="oe_structure_blog_single_header_description"/>
+                            </t>
+                            <t t-elif="blogs">
+                                <t t-set="oe_structure_blog_all_header_description">Edit the 'All Blogs' page header.</t>
+                                <div class="oe_structure"
+                                    id="oe_structure_blog_all_header"
+                                    t-att-data-editor-sub-message="oe_structure_blog_all_header_description"/>
+                            </t>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <!-- Droppable-area for filtered results (tags or date) -->
+                        <t t-set="oe_structure_blog_filtered_header_description">Edit the 'Filter Results' page header.</t>
+                        <div class="oe_structure"
+                            id="oe_structure_blog_filtered_header"
+                            t-att-data-editor-sub-message="oe_structure_blog_filtered_header_description"/>
+                    </t>
+                </div>
+
+                <!-- <t t-call="website_blog.blogs_nav"/> -->
+
+                <section id="o_wblog_index_content" t-att-class="opt_blog_cards_design and 'o_wblog_page_cards_bg'">
+                    <div class="container py-4">
+                        <div t-attf-class="row #{opt_blog_sidebar_show and 'justify-content-between' or 'justify-content-center'}">
+                            <div id="o_wblog_posts_loop_container" t-attf-class="col #{'o_wblog_read' if opt_blog_list_view else ''}">
+                                <div class="">
+                                    <form action="/blog" method="get" class="text-right pb-2">
+                                        <input type="text" name="search" placeholder="  Search"
+                                               class="search-input" t-att-value="search" style="width:240px;"/>
+                                        <button class="">
+                                            <i class="fa fa-search"/>
+                                        </button>
+                                    </form>
+                                </div>
+                                <div class="col-md-9 column" style="padding-left:0px;padding-right:0px">
+                                    <div class="widget-title text-center" style="margin:0 15px 15px;padding: 0px 10px;border-bottom:2px solid silver;"><b><a href="#" ><h4>SEMUA BERITA<span></span></h4></a></b></div>
+                                    <t t-call="ekoziska.blog_list" />
+                                </div>
+
+                                <aside class="col-md-3 sidebar column" style="margin-bottom:20px;padding-right:0px; font-size:15px;">
+                                    <section>
+                                        <div class="widget-title" style="margin-bottom:10px;padding: 0px 10px;border-bottom:2px solid silver;"><b><a href="#" ><h4>Wilayah<span></span></h4></a></b></div>
+                                        <ul class="nav nav-pills nav-stacked">
+                                            <t t-foreach="blogs" t-as="nav_blog">
+                                                <li style="width:100%;">
+                                                    <a style="color: #337ab7!important;padding-left: 10px" t-attf-href="/blog/#{slug(nav_blog)}">
+                                                        <span t-field="nav_blog.name"/> <span class="pull-right badge" t-field="nav_blog.blog_sum"/>
+                                                    </a>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </section>
+
+                                    <section class="mt32">
+                                        <div class="widget-title" style="margin-bottom:10px;padding: 0px 10px;border-bottom:2px solid silver;"><b><a href="#" ><h4>Arsip</h4></a></b></div>
+                                        <ul class="nav nav-pills nav-stacked">
+                                            <t t-foreach="nav_list" t-as="year">
+                                                <li t-esc="year" style="width:100%"/>
+                                                <t t-foreach="nav_list[year]" t-as="months">
+                                                    <t t-if="months['date_begin'] == date">
+                                                        <li class="active" style="width:100%">
+                                                            <a style="color: #337ab7!important;padding-left: 10px" t-ignore="True" t-attf-href="#{blog_url(date_begin=False, date_end=False)}"><t t-esc="months['month']"/><span class="pull-right badge" t-esc="months['post_date_count']"/></a>
+                                                        </li>
+                                                    </t>
+                                                    <t t-else="1">
+                                                        <li style="width:100%">
+                                                            <a style="color: #337ab7!important;padding-left: 10px" t-ignore="True" t-attf-href="#{blog_url(date_begin=months['date_begin'], date_end=months['date_end'])}"><t t-esc="months['month']"/><span class="pull-right badge" t-esc="months['post_date_count']"/></a>
+                                                        </li>
+                                                    </t>
+                                                </t>
+                                            </t>
+
+
+                                            <!-- <select name="archive" oninput="location = this.value;" class="custom-select">
+                                                <option t-att-value="blog_url(date_begin=False, date_end=False) if blog else '/blog'"
+                                                        t-att="[('selected' if (not date_begin) else 'unselected' ) , 'true' ]">
+                                                        All dates
+                                                </option>
+
+                                                <optgroup t-foreach="nav_list" t-as="year" t-attf-label="#{year}">
+                                                    <option t-foreach="nav_list[year]" t-as="months"
+                                                            t-att="[('selected' if date_begin and (months['date_begin'] == date_begin) else 'unselected' ) , 'true' ]"
+                                                            t-attf-value="#{blog_url(date_begin=months['date_begin'], date_end=months['date_end'])}">
+                                                        ( <span class="pull-right badge" t-esc="months['post_date_count']"/> )
+                                                        <t t-esc="months['month']"/>
+                                                        <t t-esc="year"/>
+                                                        
+
+                                                    </option>
+                                                </optgroup>
+                                            </select> -->
+
+
+                                        </ul>
+                                    </section>
+                
+                                </aside>
+
+                                <!-- <t t-call="website_blog.posts_loop">
+                                    <t t-if="not blog" t-set="posts_list_show_parent_blog" t-value="True"/>
+                                </t> -->
+
+                            </div>
+                        </div>
+                        <t t-call="website.pager" >
+                            <t t-set="classname">justify-content-center</t>
+                        </t>
+
+                    </div>
+                        
+
+                </section>
+            </t>
+        </xpath>    
+
+
+
+
+
+
+
+        <!-- <xpath expr="//div[@id='o_wblog_blog_top']" position="replace">
+            <div id="o_wblog_blog_top" />
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@id='wrap']/nav[@class='navbar navbar-expand-sm navbar-light']" position="replace">
+            <div nav="navbar navbar-expand-sm navbar-light" />
+        </xpath> -->
+
+        
+
+        <!-- <xpath expr="//h3[@class='text-muted']" position="replace">
+            <div class="sub-heading" t-field="blog.subtitle" />
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@class='container']" position="attributes">
+            <attribute name="class">hidden</attribute>
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@id='main_column']" position="attributes">
+            <attribute name="class">col-sm-9</attribute>
+        </xpath> -->
+        <!-- <xpath expr="//div[@name='blog_post']" position="replace">
+            <head>
+                <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+                <script src="/ekoziska/static/src/js/scroll_menu.js" />
+            </head>
+            <t t-set="count" t-value="0"/>
+            <t t-foreach="blog_posts" t-as="post">
+                <div class="col-md-6" style="margin-bottom:20px;min-height:340px;">
+                    <a t-attf-href="#{blog_url('', ['blog', 'post'], blog=post.blog_id, post=post)}">
+                        <div style="height:200px!important;background-color:#ffffff;overflow:hidden;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;border: 2px solid #f0ba30; border-bottom: 0px;">
+                            <div t-if="post[0].image_url" class="photobox-img">
+                                <t t-raw="post[0].image_url" style="min-height:150px!important;background-size:cover;"/>
+                            </div> 
+                        </div>
+                    </a>
+                    <div class="photobox-content bg-secondary" style="padding:10px 10px 30px;border: 2px solid #f0ba30; border-top: 0px;"> 
+                        <div style="min-height:110px;max-height:110px;margin-bottom:10px;">
+                            <p class="o_default_snippet_text"><t t-esc="post.blog_id.name"/></p>
+                            <span><b><t t-esc="post.name"/></b></span><br/>
+                            <span style="font-size:12px;" t-esc="post.post_date" t-options='{"widget": "date"}'/><br/>
+
+                        </div>
+                        <div style="text-align:left;max-height:150px;min-height:150px;padding-top:20px;">
+                            <t class="text-muted"  t-if="post.description"><t t-esc="post.description[0:150]"/> ....</t>
+                            <a t-attf-href="#{blog_url('', ['blog', 'post'], blog=post.blog_id, post=post)}"> read more</a>
+                        </div>
+                        <t t-set="pro_donasi_2"  t-value="'/program/'+str(post.penyaluran_id.id)+'/donasi'" />
+                        <div style="text-align: center;margin-bottom:10px;min-height:20px;padding-top:30px;">
+
+                            <a t-if="post.btn_donasi" t-att-href="'/donasi'" class="btn-secondary" style="padding:10px 15px;"  target="_blank">Donasi Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                <t t-set="count" t-value="count+1"/>
+                <div class="clearfix" t-if="(count % 2) == 0"/>
+            </t>
+            <div class="col-sm-12" >
+                <div class="container text-center" >
+                    <t t-call="website.pager" />
+                </div>
+            </div>
+            
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@id='blog_right_column']" position="attributes">
+            <attribute name="class">col-lg-3 col-sm-3 pb-3</attribute>
+        </xpath> -->
+
+        <!-- <xpath expr="//div[@id='blog_right_column']/section" position="replace">
+            <span/>
+        </xpath>
+ -->
+        <!-- <xpath expr="//div[@id='blog_right_column']/section" position="attributes">
+            <attribute name="class">mt0</attribute>
+        </xpath> -->
+
+    </template>
+
+
+    <!-- <template id="opt_blog_rc_blogs_inherit" name="Our Blogs" priority="6" inherit_id="website_blog.index_right" active="True" customize_show="True">
+      <xpath expr="//div[@id='blog_right_column']/section/ul[@class='nav nav-pills nav-stacked']" position="attributes">
+        <attribute name="class">nav nav-pills nav-stacked mt0</attribute>
+      </xpath>
+
+      <xpath expr="//div[@id='blog_right_column']/section/ul[@class='nav nav-pills nav-stacked']" position="replace">
+        <ul class="nav nav-pills nav-stacked">
+              <t t-foreach="blog" t-as="nav_blog">
+                  <li t-att-class="nav_blog.id == blog.id and 'active' or None">
+                      <a t-attf-href="#{blog_url(blog=nav_blog, tag=False, date_begin=False, date_end=False)}">
+                          <span t-field="nav_blog.name"/><span style="float:right;background:#cccccc;color:#fff;border-radius:10px;font-size: 12px;min-width: 10px;padding: 3px 7px;" t-field="nav_blog.blog_sum"/>
+                      </a>
+                  </li>
+              </t>
+          </ul>
+      </xpath>
+  </template> -->
+
+    <template id="replace_blog_content" inherit_id="website_blog.blog_post_complete" name="replace_blog_content">
+        <xpath expr="//t" position="replace">
+            <t t-call="website_blog.index">
+
+                <!-- Check for active options: the stored value may be used in sub-templates too  -->
+                <t t-set="opt_blog_post_readable" t-value="request.website.viewref('website_blog.opt_blog_post_readable').active"/>
+                <t t-set="opt_blog_post_sidebar" t-value="request.website.viewref('website_blog.opt_blog_post_sidebar').active"/>
+                <t t-set="opt_blog_post_regular_cover" t-value="request.website.viewref('website_blog.opt_blog_post_regular_cover').active"/>
+                <t t-set="opt_blog_post_breadcrumb" t-value="request.website.viewref('website_blog.opt_blog_post_breadcrumb').active"/>
+                <t t-set="opt_blog_post_select_to_tweet" t-value="request.website.viewref('website_blog.opt_blog_post_select_to_tweet').active"/>
+                <t t-set="opt_blog_post_comment" t-value="request.website.viewref('website_blog.opt_blog_post_comment').active"/>
+                <t t-set="opt_blog_post_select_to_comment" t-value="request.website.viewref('website_blog.opt_blog_post_select_to_comment').active"/>
+
+                <section id="o_wblog_post_top">
+                    <div id="title" class="blog_header" t-ignore="True">
+                        <t t-call="website.record_cover">
+                            <t t-set="_record" t-value="blog_post"/>
+                            <t t-set="use_filters" t-value="True"/>
+                            <t t-set="use_size" t-value="True"/>
+                            <t t-set="use_text_size" t-value="True"/>
+                            <t t-set="additionnal_classes" t-value="'o_wblog_post_page_cover'"/>
+
+                            <div class="container text-center position-relative h-100 d-flex flex-column flex-grow-1 justify-content-around">
+                                <div t-attf-class="o_wblog_post_title #{opt_blog_post_select_to_tweet and 'js_tweet'} #{opt_blog_post_select_to_comment and 'js_comment'}">
+                                    <div t-field="blog_post.name" id="o_wblog_post_name" data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Blog Post Title"/>
+                                    <div t-field="blog_post.subtitle" id="o_wblog_post_subtitle"  placeholder="Subtitle"/>
+                                </div>
+                                <a id="o_wblog_post_content_jump" href="#o_wblog_post_main" class="css_editable_mode_hidden justify-content-center align-items-center rounded-circle mx-auto text-decoration-none">
+                                    <i class="fa fa-angle-down fa-3x text-white" aria-label="To blog content" title="To blog content"/>
+                                </a>
+                            </div>
+
+                            <div style="overflow:hidden;">
+                                <img t-if="blog_post[0].image_url"  t-field="blog_post[0].image_url" class="pull-left" style="width: 100%; padding-bottom:10px;margin-top: -15px;"/>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <section id="o_wblog_post_main" t-attf-class="container pt-4 pb-5 #{'anim' in request.params and 'o_wblog_post_main_transition'}">
+                    <!-- Sidebar-enabled Layout -->
+                    <div t-if="opt_blog_post_sidebar" t-attf-class="mx-auto #{opt_blog_post_readable and 'o_wblog_read_with_sidebar'}">
+                        <div t-attf-class="d-flex flex-column flex-lg-row #{opt_blog_post_readable and 'justify-content-between'}">
+                            <div id="o_wblog_post_content" t-attf-class="#{opt_blog_post_readable and 'o_wblog_read w-100 flex-shrink-0' or 'w-lg-75'}">
+                                <t t-call="website_blog.blog_post_content"/>
+                            </div>
+                            <div id="o_wblog_post_sidebar_col" t-attf-class="pl-lg-5 #{not opt_blog_post_readable and 'flex-grow-1 w-lg-25'}">
+                                <t t-call="website_blog.blog_post_sidebar"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No-Sidebar Layout -->
+                    <div t-if="not opt_blog_post_sidebar" t-attf-class="mx-auto #{opt_blog_post_readable and 'o_wblog_read'}">
+                        <div class="d-flex flex-column flex-lg-row">
+                            <div id="o_wblog_post_content" t-attf-class=" #{opt_blog_post_readable and 'o_wblog_read w-100 flex-shrink-0'}">
+                                <t t-call="website_blog.blog_post_content"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="o_wblog_post_footer"/>
+            </t>
+       
+
+    </xpath>
+
+    </template>
+
+</odoo>
+<!-- vim:fdn=3:-->
+
+
+	    

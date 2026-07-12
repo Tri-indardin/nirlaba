@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<template id="slides_share_inherit" inherit_id="website_slides.slides_share">
+	    <xpath expr="//div" position="replace">
+            <div class="form-group">
+                <a t-attf-href="https://www.facebook.com/sharer/sharer.php?u=#{slide.website_url}" class="o_slides_social_share" social-key="facebook"><i class="fa fa-facebook-square fa-2x"/></a>
+                <a t-attf-href="https://twitter.com/intent/tweet?text=#{slide.name}&amp;url=#{slide.website_url}" class="o_slides_social_share"  social-key="twitter"><i class="fa fa-twitter fa-2x"/></a>
+                <a t-attf-href="http://www.linkedin.com/shareArticle?mini=true&amp;url=#{slide.website_url}&amp;title=#{slide.name}&amp;" social-key="linkedin" class="o_slides_social_share"><i class="fa fa-linkedin fa-2x"/></a>
+                <a t-attf-href="https://plus.google.com/share?url=#{slide.website_url}" class="o_slides_social_share" social-key="gplus"><i class="fa fa-google-plus-square fa-2x"/></a>
+                <a target="_blank" t-attf-href="https://api.whatsapp.com/send?text={{ slide.name }}%0A{{ str(slide.website_url) }}"><i class="fa fa-whatsapp fa-2x"></i></a>
+            </div>
+
+	    </xpath>
+	</template>
+
+
+</odoo>
+<!-- vim:fdn=3:-->
+
+
+	    

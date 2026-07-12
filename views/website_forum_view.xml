@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<template id="header_inherit" inherit_id="website_forum.header">
+	    <xpath expr="//div[@class='forum_intro']" position="replace">
+	    	<div/>
+	    </xpath>
+	</template>
+
+</odoo>
+<!-- vim:fdn=3:-->
+
+
+	    

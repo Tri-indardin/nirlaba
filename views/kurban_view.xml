@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+        <record id="mudhohi_tree" model="ir.ui.view">
+            <field name="name">Mudhohi tree</field>
+            <field name="model">donasi</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <tree string="Donasi">
+                    <field name="tanggal"/>
+                    <field name="nama"/>
+                    <field name="akad_donasi_id"/>
+                    <field name="nominal"/>
+                    <field name="va_fee"/>
+                    <field name="net_nominal"/>
+                    <field name="bank_tujuan_id"/>
+                    <field name="akad_donasi_rekening_id"/>
+                    <field name="tanggal_bayar"/>
+                    <field name="source"/>
+                    <field name="program_penyaluran_id"/>
+                    <field name="jns_qurban"/>
+                    <field name="product_qurban"/>
+                    <field name="val_qurban"/>
+                    <field name="jml_qurban"/>
+                    <field name="btk_qurban"/>
+                    <field name="kado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="mudhohi_form" model="ir.ui.view">
+            <field name="name">Donasi form</field>
+            <field name="model">donasi</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <form string="Donasi">
+                	<sheet>
+                		<div>
+                			<h2><field name="nama"/></h2>
+                		</div>
+                		<group>
+		                    <group>
+		                        <field name="no_transaksi"/>
+		                        <field name="tanggal"/>
+		                        <field name="donatur_id"/>
+		                        <field name="email_donatur"/>
+		                        <field name="telepon_donatur"/>
+		                        <field name="atas_nama"/>
+		                        <field name="akad_donasi_id"/>
+                                <field name="zakat_id"/>
+		                        <field name="mata_uang"/>
+		                        <field name="nominal"/>
+                                <field name="rate"/>
+                                <field name="idr_nominal"/>
+                                <field name="va_fee"/>
+                                <field name="net_nominal"/>
+		                        <field name="validity"/>
+		                    </group>
+		                    <group>
+		                        <field name="metoda_pembayaran_id"/>
+		                        <field name="lokasi_jemput_zakat"/>
+		                        <field name="bank_tujuan_id"/>
+		                        <field name="nama_pemilik_rekening"/>
+		                        <field name="akad_donasi_rekening_id"/>
+		                        <field name="tanggal_bayar"/>
+		                        <field name="tanggal_akhir_bayar"/>
+		                        <!--<field name="tanggal_aktual_bayar"/>-->
+		                        <field name="alokasi_donasi_id"/>
+		                        <field name="program_penyaluran_id"/>
+                                <field name="source"/>
+		                        <field name="state"/>
+		                    </group>
+	                    </group>
+                        <group>
+                                <field name="jns_qurban"/>
+                                <field name="product_qurban"/>
+                                <field name="val_qurban"/>
+                                <field name="jml_qurban"/>
+                                <field name="btk_qurban"/>
+                                <field name="kado"/>
+                                <field name="hewan_qurban"  widget="image" class="oe_left oe_avatar" style="padding-right:10px;"/>
+                            </group>
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="view_donasi_search" model="ir.ui.view">
+            <field name="name">mudhohi.Search</field>
+            <field name="model">donasi</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Donasi">
+                    <field name="donatur_id" />
+                    <filter domain="[('state','=','paid')]" string="Paid" name="paid"/>
+                    <filter domain="[('state','=','confirm')]" string="Confirm" name="confirm"/>
+                    <filter domain="[('state','=','draft')]" string="Draft" name="draft"/>
+                    <filter domain="[('state','=','cancel')]" string="Cancel" name="cancel"/>
+                    <group>
+                        <filter string="Tanggal" name="tanggal" context="{'group_by':'tanggal:day'}"/>
+                        <filter string="Bulan" name="bulan" context="{'group_by':'tanggal:month'}"/>
+                        <filter string="Tahun" name="tahun" context="{'group_by':'tanggal:year'}"/>
+
+                        <filter string="Tanggal Bayar" name="tanggal_bayar" context="{'group_by':'tanggal_bayar:day'}"/>
+                        <filter string="Bulan Bayar" name="bulan_bayar" context="{'group_by':'tanggal_bayar:month'}"/>
+                        <filter string="Tahun Bayar" name="tahun_bayar" context="{'group_by':'tanggal_bayar:year'}"/>
+
+                        <filter string="Nama" name="donaturs_id" context="{'group_by':'donatur_id'}"/>
+                        <filter string="Akad Donasi" name="akad_donasi_id" context="{'group_by':'akad_donasi_id'}"/>
+                        <filter string="Bank" name="bank_tujuan_id" context="{'group_by':'bank_tujuan_id'}"/>
+                        <filter string="Source" name="source" context="{'group_by':'source'}"/>
+                        <filter string="Program" name="program_penyaluran_id" context="{'group_by':'program_penyaluran_id'}"/>
+                        <filter string="Status" name="state" context="{'group_by':'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_mudhohi" model="ir.actions.act_window">
+            <field name="name">Mudhohi</field>
+            <field name="res_model">donasi</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+             <field name="domain">[('akad_donasi_id.name','=','Qurban')]</field>
+            <!--<field name="domain">[]</field>-->
+            <field name="search_view_id" ref="view_donasi_search"/>
+            <field name="context">{'search_default_paid':1}</field>
+        </record>
+
+        <record id="mudhohi_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="mudhohi_tree" />
+            <field name="act_window_id" ref="action_mudhohi" />
+        </record>
+
+        <record id="mudhohi_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="mudhohi_form" />
+            <field name="act_window_id" ref="action_mudhohi" />
+        </record>
+
+        <menuitem id="action_mudhohi_menu" name="Mudhohi" parent="kurban_main_menu" sequence="1" action="action_mudhohi"/>
+
+
+
+        <record id="kurban_tree" model="ir.ui.view">
+            <field name="name">kurban tree</field>
+            <field name="model">ekoziska.kurban</field>
+            <field name="arch" type="xml">
+                <tree string="Hitung kurban" >
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="akad_donasi_id"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="remark" />
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="kurban_form" model="ir.ui.view">
+            <field name="name">kurban form</field>
+            <field name="model">ekoziska.kurban</field>
+            <field name="arch" type="xml">
+                <form string="Hitung kurban" >
+                    <group>
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="akad_donasi_id"/>
+                        </group>
+                        <group>
+                            <field name="wilayah_id"/>
+                            <field name="kab_id"/>
+                            <field name="remark" />
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Qurban">
+                            <field name="product_hewan_ids">
+                                <tree string="Qurban" >
+                                    <field name="name" />
+                                    <field name="weight" />
+                                    <field name="list_price" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_kurban" model="ir.actions.act_window">
+            <field name="name">Jenis Qurban</field>
+            <field name="res_model">ekoziska.kurban</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="kurban_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="kurban_tree" />
+            <field name="act_window_id" ref="action_kurban" />
+        </record>
+
+        <record id="kurban_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="kurban_form" />
+            <field name="act_window_id" ref="action_kurban" />
+        </record>
+
+        <menuitem id="action_kurban_menu" name="Jenis Qurban" parent="kurban_main_menu" sequence="10" action="action_kurban"/>
+
+
+        <record id="bentuk_kurban_form" model="ir.ui.view">
+            <field name="name">kurban form</field>
+            <field name="model">ekoziska.bentuk.kurban</field>
+            <field name="arch" type="xml">
+                <form string="Bentuk kurban" >
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Negara">
+                            <!-- <field name="bentuk_ids" nolabel="1" widget="one2many_list" mode="tree,form">
+                                <tree string="Bentuk Qurban Lines" editable="bottom" >
+                                    <field name="country_id" />
+                                </tree>
+                            </field> -->
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+        
+
+
+
+        <record id="action_tipe_kurban" model="ir.actions.act_window">
+            <field name="name">Bentuk Qurban</field>
+            <field name="res_model">ekoziska.bentuk.kurban</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+        <menuitem id="action_bentuk_kurban_menu" name="Bentuk Qurban" parent="kurban_main_menu" sequence="11" action="action_tipe_kurban"/>
+
+
+        <!-- <record id="zisindosat_view_product_form" model="ir.ui.view">
+            <field name="name">product.template.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <field name="barcode" position="after">
+                    <field name="country_id"/>
+                </field>
+            </field>
+        </record> -->
+
+        <record id="product_template_action_product" model="ir.actions.act_window">
+            <field name="name">Products</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.template</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="domain">[('categ_id.name', '=', 'Qurban')]</field>
+            <!-- <field name="context">{"search_default_consumable": 1, 'default_type': 'product'}</field> -->
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to define a new product.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="action_hewan_kurban_menu" name="Hewan Qurban" parent="kurban_main_menu" sequence="12" action="product_template_action_product"/>
+
+
+
+    </data>
+</odoo>
+        

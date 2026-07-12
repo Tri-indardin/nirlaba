@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="area_penyaluran_tree" model="ir.ui.view">
+            <field name="name">Area Penyaluran tree</field>
+            <field name="model">area.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Daftar Wilayah" >
+                    <field name="id"/>
+                    <!-- <field name="pulau"/> -->
+                    <field name="kode"/>
+                    <field name="name"/>
+                    <field name="alamat"/>
+                    <field name="kota"/>
+                    <field name="negara"/>
+                    <field name="propinsi"/>
+                    <!-- <field name="kecamatan"/>
+                    <field name="kelurahan"/>
+                    <field name="kodepos"/>
+                    <field name="website"/> -->
+                    <field name="telepon"/>
+                    <field name="fax"/>
+                    <field name="email"/>
+                    <!-- <field name="program_sum_zisindosat"/>
+                    <field name="program_sum_matahatimu"/>
+                    <field name="pilar1_sum_zisindosat"/>
+                    <field name="pilar2_sum_zisindosat"/>
+                    <field name="pilar3_sum_zisindosat"/>
+                    <field name="pilar4_sum_zisindosat"/>
+                    <field name="pilar5_sum_zisindosat"/> -->
+                    <!-- <field name="active"/> -->
+                    <field name="wilayah"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="area_penyaluran_form" model="ir.ui.view">
+            <field name="name">Area Penyaluran form</field>
+            <field name="model">area.penyaluran</field>
+            <field name="arch" type="xml">
+                <form string="Daftar Wilayah" >
+	                <sheet>
+	                	<div>
+				    		<h2><field name="name" /></h2>
+					    </div>
+		                <group>
+		                	<group>
+                                <field name="id"/>
+			                    <field name="pulau"/>
+			                    <field name="kode"/>
+			                    <field name="alamat"/>
+                                <field name="kota"/>
+                                <field name="negara"/>
+                                <field name="propinsi"/>
+			                </group>
+		                    <group>
+		                    	<field name="kecamatan"/>
+			                    <field name="kelurahan"/>
+			                    <field name="kodepos"/>
+			                    <field name="website"/>
+			                    <field name="telepon"/>
+			                    <field name="fax"/>
+			                    <field name="email"/>
+                                <field name="wilayah"/>
+			                    <field name="active"/>
+		                    </group>
+	                    </group>
+                        <notebook colspan="4">
+                            <page string="Kab/kota">
+                                <field name="penyaluran_ids">
+                                    <tree string="Invoice Lines" >
+                                        <field name="name" />
+                                        <field name="website"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+	                </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_area_penyaluran" model="ir.actions.act_window">
+            <field name="name">Daftar Wilayah</field>
+            <field name="res_model">area.penyaluran</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem id="action_area_penyaluran_menu" name="Daftar Wilayah" parent="penyaluran_main_menu" sequence="30" action="action_area_penyaluran" groups="base.group_system"/>
+
+        <record id="area_penyaluran_line_form" model="ir.ui.view">
+            <field name="name">Area Penyaluran Line form</field>
+            <field name="model">area.penyaluran.line</field>
+            <field name="arch" type="xml">
+                <form string="Daftar Daerah" >
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="kode"/>
+                                <field name="name"/>
+                                <field name="website"/>
+                                <field name="telepon"/>
+                                <field name="fax"/>
+                                <field name="email"/>
+                                <field name="blog_id"/>
+                                <field name="penyaluran_id"/>
+                            </group>
+                            <group>
+                                <field name="kecamatan"/>
+                                <field name="kelurahan"/>
+                                <field name="kodepos"/>
+                                <field name="alamat"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+</odoo>
+        

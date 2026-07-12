@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="metoda_pembayaran_tree" model="ir.ui.view">
+        <field name="name">Metoda Pembayaran tree</field>
+        <field name="model">metoda.pembayaran</field>
+        <field name="arch" type="xml">
+            <tree string="Metoda Pembayaran" >
+                <field name="name"/>
+                <field name="diskripsi"/>
+                <field name="penerima_bank"/>
+                <field name="jemput_donasi"/>
+                <field name="transfer_validity"/>
+                <field name="default"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    <record id="metoda_pembayaran_form" model="ir.ui.view">
+        <field name="name">Metoda Pembayaran form</field>
+        <field name="model">metoda.pembayaran</field>
+        <field name="arch" type="xml">
+            <form string="Metoda Pembayaran" >
+	            <sheet>
+	                <group>
+		                <group>
+		                    <field name="name"/>
+                            <field name="diskripsi"/>
+		                    <field name="penerima_bank"/>
+		                    <field name="jemput_donasi"/>
+		                </group>
+		                <group>
+                            <field name="transfer_validity"/>
+                            <field name="default"/>
+                            <field name="active"/>      
+                        </group>
+	                </group>
+                    <notebook colspan="4">
+                        <page string="Bank">
+                            <field name="metoda_ids">
+                                <tree string="Bank" >
+                                    <field name="display_name" />
+                                    <field name="akad_donasi_id" />
+                                    <field name="bic" />
+                                    <field name="bic_va" />
+                                    <field name="va_fee" />
+                                    <field name="country" />
+                                    <field name="active" />
+                                    <field name="active_va" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+	            </sheet>
+            </form>
+        </field>
+    </record>
+
+        <record id="action_metoda_pembayaran" model="ir.actions.act_window">
+            <field name="name">Metoda Pembayaran</field>
+            <field name="res_model">metoda.pembayaran</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="metoda_pembayaran_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="metoda_pembayaran_tree" />
+            <field name="act_window_id" ref="action_metoda_pembayaran" />
+        </record>
+
+        <record id="metoda_pembayaran_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="metoda_pembayaran_form" />
+            <field name="act_window_id" ref="action_metoda_pembayaran" />
+        </record>
+
+        <menuitem id="action_metoda_pembayaran_menu" name="Metoda Pembayaran" parent="konfigurasi_main_menu" sequence="10" action="action_metoda_pembayaran"/>
+
+</odoo>
+        

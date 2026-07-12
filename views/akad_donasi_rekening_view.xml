@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="akad_donasi_rekening_tree" model="ir.ui.view">
+            <field name="name">Rekening Akad Donasi tree</field>
+            <field name="model">akad.donasi.rekening</field>
+            <field name="arch" type="xml">
+                <tree string="Daftar Rekening Bank Akad Donasi" >
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="akad_donasi_id"/>
+                    <field name="acc_number"/>
+                    <field name="bank_name"/>
+                    <field name="currency"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="akad_donasi_rekening_form" model="ir.ui.view">
+            <field name="name">Rekening Akad Donasi form</field>
+            <field name="model">akad.donasi.rekening</field>
+            <field name="arch" type="xml">
+                <form string="Daftar Rekening Bank Akad Donasi" >
+	                <sheet>
+	                    <group>
+	                    	<group>
+		                        <field name="name"/>
+		                        <field name="akad_donasi_id"/>
+		                        <field name="acc_number"/>
+		                        <field name="bank_name"/>
+		                        <field name="currency"/>
+		                        <field name="active"/>
+	                        </group>
+	                        <group></group>
+	                    </group>
+	                </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_akad_donasi_rekening" model="ir.actions.act_window">
+            <field name="name">Rekening Akad Donasi</field>
+            <field name="res_model">akad.donasi.rekening</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="akad_donasi_rekening_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="akad_donasi_rekening_tree" />
+            <field name="act_window_id" ref="action_akad_donasi_rekening" />
+        </record>
+
+        <record id="akad_donasi_rekening_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="akad_donasi_rekening_form" />
+            <field name="act_window_id" ref="action_akad_donasi_rekening" />
+        </record>
+
+        <menuitem id="action_akad_donasi_rekening_menu" name="Rekening Akad Donasi" parent="akad_donasi_menu" sequence="2" action="action_akad_donasi_rekening"/>
+
+</odoo>
+        

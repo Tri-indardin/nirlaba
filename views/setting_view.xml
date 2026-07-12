@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+	<record id="lazada_setting_tree" model="ir.ui.view">
+        <field name="name">lazada_setting Tree</field>
+        <field name="model">lazada.setting</field>
+        <field name="arch" type="xml">
+            <tree string="lazada_setting">
+		        <field name="name"/>
+                <field name="shop_id"/>
+                <field name="partner_key"/>
+                <field name="secret_key"/>
+		        <field name="redirect_url"/>
+		        <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="lazada_setting_form" model="ir.ui.view">
+        <field name="name">lazada_setting form</field>
+        <field name="model">lazada.setting</field>
+        <field name="arch" type="xml">
+            <form string="lazada_setting">
+                <header>
+                    <button name="cal_token" string="Token" class="oe_highlight" type="object" />
+                    <button name="action_send" string="Send" class="oe_highlight" type="object" />
+                </header>
+            	<sheet>
+            		<group>
+                        <field name="name"/>
+				        <field name="shop_id"/>
+                        <field name="partner_key"/>
+                        <field name="secret_key"/>
+                        <field name="redirect_url"/>
+                        <field name="active"/>
+				    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+        
+
+     <record id="action_lazada_setting" model="ir.actions.act_window">
+            <field name="name">Setting</field>
+            <field name="res_model">lazada.setting</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+        </record>
+
+    <menuitem
+            id="header_lazada"
+            name="Lazada"
+            sequence="2" 
+            groups="base.group_system"
+            web_icon="lazada,static/description/icon.png" />
+
+
+        <menuitem id="menu_lazada_setting" 
+        name="Setting" 
+        parent="lazada.header_lazada" 
+        sequence="10" />
+
+        <menuitem id="menu_lazada_server" 
+        name="Server" 
+        parent="lazada.menu_lazada_setting" 
+        sequence="10" 
+        action="lazada.action_lazada_setting"/>
+
+
+
+</odoo>
+        

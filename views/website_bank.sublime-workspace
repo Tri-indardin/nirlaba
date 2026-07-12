@@ -1,0 +1,452 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"edit",
+				"editable"
+			],
+			[
+				"fa",
+				"false"
+			],
+			[
+				"pop",
+				"pop_name"
+			],
+			[
+				"t",
+				"termination"
+			],
+			[
+				"Nu",
+				"number_pop"
+			],
+			[
+				"pr",
+				"product_code"
+			],
+			[
+				"partner",
+				"partner_id"
+			],
+			[
+				"C",
+				"Char"
+			],
+			[
+				"velo",
+				"velo_employee"
+			],
+			[
+				"D",
+				"Date"
+			],
+			[
+				"user",
+				"user_id"
+			],
+			[
+				"se",
+				"service"
+			],
+			[
+				"m",
+				"Many2one"
+			],
+			[
+				"cust",
+				"cust_code"
+			],
+			[
+				"ne",
+				"new_service_proposed"
+			],
+			[
+				"new",
+				"new_tarif_proposed"
+			],
+			[
+				"pop_toa",
+				"pop_total_potential"
+			],
+			[
+				"pop_tota",
+				"pop_total_sales_focus"
+			],
+			[
+				"pop_total",
+				"pop_total_revenue"
+			],
+			[
+				"res",
+				"res_partner3212"
+			],
+			[
+				"Promo",
+				"Promotion"
+			],
+			[
+				"M",
+				"Many2one"
+			],
+			[
+				"pro",
+				"program_promotion"
+			],
+			[
+				"Des",
+				"_description"
+			],
+			[
+				"sy",
+				"style"
+			],
+			[
+				"a",
+				"auto"
+			],
+			[
+				"metoda",
+				"metoda_pembayaran"
+			],
+			[
+				"value",
+				"t-att-value"
+			],
+			[
+				"col-m",
+				"col-md-8"
+			],
+			[
+				"col",
+				"col-md-12"
+			],
+			[
+				"t-f",
+				"t-field"
+			],
+			[
+				"jannah",
+				"jannahqu"
+			],
+			[
+				"Int",
+				"int"
+			],
+			[
+				"ak",
+				"akad_donasi_id"
+			],
+			[
+				"akad",
+				"akad_donasi"
+			],
+			[
+				"re",
+				"reset"
+			],
+			[
+				"wilayah",
+				"wilayah_id"
+			],
+			[
+				"bic",
+				"bic_va"
+			],
+			[
+				"Metoda",
+				"Metoda_Pembayaran"
+			],
+			[
+				"no",
+				"none"
+			]
+		]
+	},
+	"buffers":
+	[
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"file_history":
+	[
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/report/media_plan.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/report/production_cost.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/models/models.py",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/views/views.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_product_pricing/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/__manifest__.py",
+		"/home/indardin/odoo/odoo13/addons/project/views/project_views.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/__init__.py",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/models/__init__.py",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/security/ir.model.access.csv",
+		"/home/indardin/odoo_custom/totalindo/biometric/report/report_att_employee.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/report/iwo_report.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/report/iwo_report.xml",
+		"/home/indardin/odoo_custom/fortuna/fortuna_project/report/report_paperformat.xml",
+		"/home/indardin/odoo_custom/fortuna/project/__manifest__.py",
+		"/home/indardin/odoo_custom/fortuna/project/models/__init__.py",
+		"/home/indardin/odoo_custom/fortuna/project/report/iwo_report.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/iwo_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_pop_pipeline/views/views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/iwo.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/acc.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/picf.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_service_coverage/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/security/ir.model.access.csv",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_customers/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_customers/views/tenant_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/acmrf.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/bcrf.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/cperf.py",
+		"/home/indardin/Documents/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_customers/views/views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/picf_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/acmrf_views.xml",
+		"/home/indardin/odoo/odoo13/addons/lunch/wizard/lunch_line_wizard_views.xml",
+		"/home/indardin/odoo/odoo13/addons/account/views/account_payment_view.xml",
+		"/home/indardin/odoo/odoo13/addons/mail/views/res_users_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/acc_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/cperf_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/views/bcrf_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_program_promotion/models/promotion.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_program_promotion/models/program_promotion.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_program_promotion/views/program_promotion.xml",
+		"/home/indardin/odoo/odoo13/addons/sale/views/sale_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_program_promotion/views/promotion.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/models/__init__.py",
+		"/home/indardin/odoo/odoo13/addons/sale/models/sale.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/views/views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing/views/mailing_mailing_views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing_crm/views/mailing_mailing_views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing_sale/views/mailing_mailing_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/views/telemarketing.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_customers/security/ir.model.access.csv",
+		"/home/indardin/odoo/odoo13/addons/account/models/account_reconcile_model.py",
+		"/home/indardin/odoo/odoo10/odoo/fields.py",
+		"/home/indardin/odoo/odoo11/odoo/fields.py",
+		"/home/indardin/odoo/odoo13/odoo/fields.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/security/ir.model.access.csv",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/views/views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing/models/mailing.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/models/__init__.py",
+		"/home/indardin/odoo/odoo13/addons/sale_stock/views/stock_views.xml",
+		"/home/indardin/odoo/odoo13/addons/sale/views/payment_views.xml",
+		"/home/indardin/odoo/odoo13/addons/stock/views/product_views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing/views/mailing_list_views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing/views/mailing_contact_views.xml",
+		"/home/indardin/odoo/odoo13/addons/hr_holidays/views/hr_views.xml",
+		"/home/indardin/odoo/odoo13/addons/hr_attendance/views/hr_department_view.xml",
+		"/home/indardin/odoo/odoo13/addons/hr_expense/views/hr_department_views.xml",
+		"/home/indardin/odoo/odoo13/addons/hr_recruitment/views/hr_department_views.xml",
+		"/home/indardin/odoo/odoo13/addons/mass_mailing/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_contract/views/views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_marketing_activites/__init__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_program_promotion/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/static/description/velo.png",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_helpdesk/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_helpdesk/views/views.xml",
+		"/home/indardin/odoo/odoo13/addons/sale_management/views/sale_order_views.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/models/models.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_order_fulfilment/__init__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/views/views.xml",
+		"/home/indardin/odoo/odoo13/addons/sale/data/ir_sequence_data.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/sequences/so_sequence.xml",
+		"/home/indardin/odoo/odoo13/addons/sale_management/__manifest__.py",
+		"/home/indardin/odoo/odoo13/addons/event_sale/views/sale_order_views.xml",
+		"/home/indardin/odoo/odoo13/addons/sale/models/product_product.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/__init__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/controllers/controllers.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_sales_order/models/__init__.py",
+		"/home/indardin/odoo/odoo13/addons/sale_management/static/description/icon.png",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/report/report_paperformat.xml",
+		"/home/indardin/odoo/odoo13/addons/web/views/report_templates.xml",
+		"/home/indardin/odoo/odoo13/addons/l10n_lu/data/account_tax_report_line.xml",
+		"/home/indardin/odoo/odoo13/addons/account/report/account_invoice_report_view.xml",
+		"/home/indardin/odoo/odoo13/addons/account_test/report/accounting_assert_test_reports.xml",
+		"/home/indardin/odoo_custom/totalindo/ds_cash_advance/reports/cash_advance.xml",
+		"/home/indardin/odoo_custom/totalindo/biometric/report_mutasi.py",
+		"/home/indardin/odoo_custom/totalindo/purchase_spk/report/opname_karyawan.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_service_coverage/views/views.xml",
+		"/home/indardin/odoo_custom/totalindo/biometric/report_engine_xls.py",
+		"/home/indardin/odoo_custom/totalindo/biometric/hr/master.py",
+		"/home/indardin/odoo_custom/totalindo/biometric/__manifest__.py",
+		"/home/indardin/odoo_custom/totalindo/biometric/report/report_excel.mako",
+		"/home/indardin/odoo_custom/totalindo/biometric/import_attendance/attendance_import.py",
+		"/home/indardin/odoo_custom/totalindo/biometric/__init__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_service_coverage/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_customers/__manifest__.py",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_service_coverage/security/ir.model.access.csv",
+		"/home/indardin/odoo_custom/totalindo/purchase_spk/report/account_report.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/security/ir.model.access.csv",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/report/diwo_report.xml",
+		"/home/indardin/odoo/odoo13/addons/hr/report/hr_employee_badge.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_retention_pipeline/__init__.py",
+		"/home/indardin/odoo/odoo13/addons/hr_holidays/report/hr_holidays_reports.xml",
+		"/home/indardin/odoo_custom/lazismu/ekoziska/views/homepage.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_product_pricing/views/product_views.xml",
+		"/home/indardin/odoo/odoo11/addons/product/__manifest__.py",
+		"/home/indardin/odoo/odoo13/addons/stock/report/stock_report_views.xml",
+		"/home/indardin/odoo/odoo13/addons/product/report/product_reports.xml",
+		"/home/indardin/odoo_custom/odoo-velo/src/velo_service_coverage/views/summary_view.xml",
+		"/home/indardin/odoo_custom/summary_view.xml"
+	],
+	"find":
+	{
+		"height": 39.0
+	},
+	"find_in_files":
+	{
+		"height": 115.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"show_context": true,
+		"use_buffer2": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 22.0
+	},
+	"input":
+	{
+		"height": 41.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"pinned_build_system": "",
+	"project": "website_bank.sublime-project",
+	"replace":
+	{
+		"height": 40.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 500.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 380.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": true,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 325.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}

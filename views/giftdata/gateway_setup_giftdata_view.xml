@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+      <record id="gateway_setup_giftdata_form_view" model="ir.ui.view">
+        <field name="name">gateway.setup.form</field>
+        <field name="model">gateway_setup_giftdata</field>
+        <field name="arch" type="xml">
+            <form string="GateWay Setup">
+              <group>
+                <field name="name"/>
+                <field name="gateway_url"/>
+                <field name="limit"/>
+                <field name="api_token"/>
+                <field name="active"/>
+              </group>
+              <notebook>
+                <page string="Giftdata Send" class="sms-page">
+                  <group>
+                    <field name="mobile"/>
+                    <field name="nominal" />
+                  </group>
+                    
+                    <button string="Send" name="giftdata_action"  type="object" class="btn-primary"/>
+                </page>
+                <page string="Quota" class="sms-page">
+                  <group>
+                    <field name="expired"/>
+                    <field name="quota" />
+                  </group>
+                    
+                    <button string="Quota" name="quota_action"  type="object" class="btn-primary"/>
+                </page>
+                <page string="Help" class="sms-page">
+                  <group>
+                    <div>
+                      <h4>Please follow below step to setup Giftdata:</h4>
+                      <ul>
+                        <li>Use {mobile} variable in Mobile no. place.</li>
+                      </ul>
+                    </div>
+                  </group>
+                </page>              
+              </notebook>
+            </form>
+        </field>
+      </record>
+
+      <record id="gateway_setup_giftdata_tree_view" model="ir.ui.view">
+        <field name="name">gateway_setup_giftdata.list</field>
+        <field name="model">gateway_setup_giftdata</field>
+        <field name="arch" type="xml">
+            <tree string="GateWay Setup">
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+      </record>
+
+      <record id="action_gateway_setup_giftdata" model="ir.actions.act_window">
+        <field name="name">Giftdata GateWay</field>
+        <field name="res_model">gateway_setup_giftdata</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" eval="False"/>
+        <field name="context">{}</field>
+      </record>
+
+      <menuitem name="Giftdata" id="base.send_giftdata" parent="konfigurasi_main_menu" sequence="16"  groups="base.group_system"/>
+      <menuitem name="GateWay Setup" action="action_gateway_setup_giftdata" id="menu_action_gateway_setup_giftdata" parent="base.send_giftdata" sequence="4" />
+
+  </data>
+</odoo>

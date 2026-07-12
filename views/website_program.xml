@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="wilayah_donasi" >
+
+
+        <div t-att-id="s" >
+            <t t-set="count" t-value="0"/>
+            <t t-set="label" t-value="0"/>
+            <t t-foreach="programs" t-as="program">
+                <t t-set="wil" t-value="'wil_'+str(count)"/>
+                <t t-if="program.wilayah_id.id == n">
+                    <h4 t-if="label == 0" style="margin: 0 15px 15px;border-bottom: 2px solid silver;padding: 5px 10px;"><t t-esc="program.wilayah_id.name"/></h4>
+
+                    <div class="text-center col-md-6" t-att-id="wil" style="padding-bottom:20px;">
+                        <a t-attf-href="/program/{{ str(program.url) }}">
+                            <div class="hidden-xs hidden-sm">
+                                <div class="photobox-img" style="height:409px!important;background-color:#ffffff;overflow:hidden;border: 2px solid #f0ba30; border-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;">
+                                    <img t-field="program[0].image" class="img-responsive"></img>
+                                </div>
+                            </div>
+                            <div class="hidden-md hidden-lg">
+                                <div class="photobox-img" style="height:auto;background-color:#ffffff;overflow:hidden;border: 2px solid #f0ba30; border-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;">
+                                    <img t-field="program[0].image" class="img-responsive"></img>
+                                </div>
+                            </div>
+                        </a>
+                            <div class="photobox-content bg-secondary" style="padding:10px 10px;border: 2px solid #f0ba30; border-top: 0px;">
+                                <div style="min-height:75px;max-height:75px;">
+                                    <span class="o_default_snippet_text"><t t-esc="program.wilayah_id.name"/></span>
+                                    <h4 class="o_default_snippet_text"><t t-esc="program.name"/></h4>
+                                </div>
+                                <div style="text-align:left;height:120px;">
+                                    <p class="" ><t t-if="program.deskripsi" t-esc="program.deskripsi[0:100]"/> ....
+                                    <a style="color:blue;" t-attf-href="/program/{{ str(program.url) }}"> read more</a></p>
+                                </div>
+                                <t t-set="pro_donasi"  t-value="'/program/'+str(program.url)+'/donasi'" />
+                                <a t-att-href="pro_donasi" class="btn-secondary" style="padding:10px 15px;" target="_blank">Donasi Sekarang</a>
+
+                                <div id="wrap" class="o_blog_post_complete o_sharing_links bg-secondary js_blog website_blog">
+                                    <a class="fa fa-twitter-square o_twitter_complete" id="o_twitter_complete"></a>
+                                    <a class="fa fa-facebook-square o_facebook_complete" id="o_facebook_complete"></a>
+                                    <a class="fa fa-linkedin-square o_linkedin_complete" id="o_linkedin_complete"></a>
+                                    <a class="fa fa-google-plus-square o_google_complete" id="o_google_complete"></a>
+                                    <a target="_blank" t-attf-href="https://api.whatsapp.com/send?text={{ program.name }}%0A{{ program.deskripsi }}%0Ahttps://zisindosat.org/program/{{ str(program.url) }}">
+                                        <i class="fa fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        
+
+                        
+                        
+                    </div>
+
+                    <t t-set="label" t-value="label+1"/>
+                </t>
+                <t t-set="count" t-value="count+1"/>
+                <!-- <t t-esc="count"/> -->
+                <div class="clearfix" t-if="(count % 2) == 0"/>
+                <!-- <div class="clearfix" t-if="label == 0"/> -->
+            </t>
+            
+        </div>
+
+    </template>
+
+
+
+    <template id="program_all_page" >
+        
+        <head>
+            <!-- <script src="/ekoziska/static/src/js/program.js" /> -->
+            <!-- <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" /> -->
+            <!-- <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" /> -->
+        </head>
+
+        <t t-call="website.layout">
+            <t t-set="title">Program</t>
+
+            <div class="oe_structure">
+                <section class="container">
+                    <div class="pb-0 pt-2">
+                        <div class="">
+                            <div class="text-center">
+                              <div class="heading-block mb-0">
+                                <h2 style="margin-bottom:0px;">PROGRAM</h2>
+                                    <div class="sub-heading">Program - program di wilayah</div>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container" style="padding: 0;"> 
+                    <div class="col-md-9 column">
+                        <section class="pt-0">
+                            <div class="row">
+                                <t t-foreach="wilayahs_n" t-as="wil_n"> 
+                                    <input type="hidden" name="wil_num" t-att-value="wil_n.id" id="wil_num"/>
+                                </t>
+                                <t t-set="countd" t-value="0"/>
+                                <t t-foreach="wilayahs" t-as="wil">
+                                    <t t-set="n" t-value="int(wil.id)"/>
+                                    <t t-set="s" t-value="'wilayah_'+str(n)"/>
+                                    <t t-call="ekoziska.wilayah_donasi" />
+                                    <t t-set="countd" t-value="countd+1"/>
+                                </t>
+                                <input type="hidden" name="num" t-att-value="countd + 1" id="num"/>
+                            </div>
+                        </section>
+                    </div>
+                    <aside class="col-md-3 sidebar column" >
+                        <div class="mb32" style="padding:0px 10px;">
+                            <div class="widget-title " style="margin-bottom:10px;padding: 0;border-bottom:2px solid silver;"><a href="./" ><h4>PROGRAM WILAYAH<span></span></h4></a></div>
+                            <ul class="nav nav-pills nav-stacked">
+                                <t t-foreach="wilayahs" t-as="wilayah">
+                                <li style="width:100%">
+                                    <a style="color: #337ab7!important;padding-left: 10px" itemprop="url" t-att-id="wilayah.id" t-attf-href="/program_all/#{wilayah.name}" t-att-title="str(wilayah.name)"><t t-esc="wilayah.name"/> <span class="pull-right badge" t-field="wilayah.program_sum_zisindosat"/></a>
+                                </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+                <div class="container text-center" >
+                    <t t-call="website.pager" />
+                </div>
+
+            </div> 
+        </t>
+    </template>
+
+
+
+
+    
+
+
+
+</odoo>
+

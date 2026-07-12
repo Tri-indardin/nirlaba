@@ -1,0 +1,49 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+,,,,,,,
+public2,mail.message,mail.model_mail_message,base.group_public,1,1,1,0
+public3,mail.notification,mail.model_mail_notification,base.group_public,1,1,1,0
+public4,mail.mail,fetchmail.model_mail_mail,base.group_public,1,1,1,0
+public5,access_program_penyaluran,model_program_penyaluran,base.group_public,1,0,0,0
+public6,access_ir.config_parameter,base.model_ir_config_parameter,base.group_public,1,0,0,0
+public7,bank.metoda,ekoziska.model_bank_metoda,base.group_public,1,0,0,0
+public8,ekoziska member register,ekoziska.model_member_register,base.group_public,1,0,0,0
+public9,donasi receivable virtual account,ekoziska.model_donasi_receivable_virtual_account,base.group_public,1,0,1,0
+public10,Res partner bank,ekoziska.model_res_partner_bank,base.group_public,1,0,1,0
+admin1,kutipan,ekoziska.model_kutipan,base.group_system,1,1,1,1
+admin2,"akad donasi, tipe donasi",ekoziska.model_akad_donasi,base.group_system,1,1,1,1
+admin3,Area Program Penyaluran non Zakat,ekoziska.model_area_penyaluran,base.group_system,1,1,1,1
+admin4,Area Program Penyaluran non Zakat line,ekoziska.model_area_penyaluran_line,base.group_system,1,1,1,1
+admin5,donasi,ekoziska.model_donasi,base.group_system,1,1,1,1
+admin6,alokasi donasi,ekoziska.model_ekoziska_alokasi_donasi,base.group_system,1,1,1,1
+admin7,donasi receivable virtual account,ekoziska.model_donasi_receivable_virtual_account,base.group_system,1,1,1,1
+admin8,zis iuran,ekoziska.model_iuran,base.group_system,1,1,1,1
+admin9,zis member function,ekoziska.model_member_function,base.group_system,1,1,1,1
+admin10,zis member register,ekoziska.model_member_register,base.group_system,1,1,1,1
+admin11,zis member type,ekoziska.model_member_type,base.group_system,1,1,1,1
+admin12,zis member uang pangkal,ekoziska.model_member_pangkal,base.group_system,1,1,1,1
+admin13,zisindosat SMS,ekoziska.model_zisindosat_sms,base.group_system,1,1,1,1
+admin16,metoda pembayaran donasi,ekoziska.model_metoda_pembayaran,base.group_system,1,1,1,1
+admin18,PGW Transaction Log,ekoziska.model_pgw_transaction,base.group_system,1,1,1,1
+admin19,Pilar Program Penyaluran,ekoziska.model_ekoziska_pilar,base.group_system,1,1,1,1
+admin20,Program Penyaluran,ekoziska.model_transaksi_penyaluran,base.group_system,1,1,1,1
+admin21,Program Penyaluran non Zakat,ekoziska.model_program_penyaluran,base.group_system,1,1,1,1
+admin22,Program Quota,ekoziska.model_program_quota,base.group_system,1,1,1,1
+admin23,zakat,ekoziska.model_ekoziska_zakat,base.group_system,1,1,1,1
+admin24,zakat component,ekoziska.model_ekoziska_zakat_component,base.group_system,1,1,1,1
+admin25,zis iuran kolektif,ekoziska.model_iuran_kolektif,base.group_system,1,1,1,1
+admin26,bentuk kurban,ekoziska.model_ekoziska_bentuk_kurban,base.group_system,1,1,1,1
+admin27,jenis kurban,ekoziska.model_ekoziska_jenis_kurban,base.group_system,1,1,1,1
+admin28,kurban,ekoziska.model_ekoziska_kurban,base.group_system,1,1,1,1
+admin29,zisindosat Whatsapp,ekoziska.model_zisindosat_whatsapp,base.group_system,1,1,1,1
+admin30,bank.metoda,ekoziska.model_bank_metoda,base.group_system,1,1,1,1
+admin31,access_send_sms,model_send_sms,base.group_system,1,1,1,1
+admin32,access_sms_track,model_sms_track,base.group_system,1,1,1,1
+admin33,access_gateway_setup,model_gateway_setup,base.group_system,1,1,1,1
+admin34,access_send_whatsapp,model_send_whatsapp,base.group_system,1,1,1,1
+admin35,access_whatsapp_track,model_whatsapp_track,base.group_system,1,1,1,1
+admin36,access_gateway_setup,model_gateway_setup_whatsapp,base.group_system,1,1,1,1
+admin37,ekoziska_donatur_reg,model_ekoziska_donatur_reg,base.group_system,1,1,1,1
+admin38,ekoziska_prospek,model_ekoziska_prospek,base.group_system,1,1,1,1
+admin39,ekoziska_reconcile,model_donasi_reconcile,base.group_system,1,1,1,1
+admin40,access_gateway_setup_giftdata,model_gateway_setup_giftdata,base.group_system,1,1,1,1
+admin42,access_giftdata_track,model_giftdata_track,base.group_user,1,1,1,1

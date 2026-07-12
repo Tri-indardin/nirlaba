@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="zisindosat_view_blog_post_tree" model="ir.ui.view">
+            <field name="name">blog.post.tree</field>
+            <field name="model">blog.post</field>
+            <field name="inherit_id" ref="website_blog.view_blog_post_list"/>
+            <field name="arch" type="xml">
+                <field name="visits" position="after">
+                    <!-- <field name="akad_donasi_id" /> -->
+                    <!-- <field name="website" /> -->
+                    <field name="website_published" />
+                    <field name="author_id" />
+                    <field name="create_date" />
+                </field>
+            </field>
+        </record>
+
+		<record id="zisindosat_view_blog_post_form" model="ir.ui.view">
+            <field name="name">blog.post.form</field>
+            <field name="model">blog.post</field>
+            <field name="inherit_id" ref="website_blog.view_blog_post_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet" position="replace">
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="website_publish_button"
+                            type="object" icon="fa-globe" groups="">
+                            <field name="website_published" widget="website_button" />
+                        </button>
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <p/>
+                    <!-- <label for="image_url" />
+                    <div>
+                        <field name="image_url" />
+                        <field name="image_social" />
+                    </div> -->
+                    <group>
+                        <field name="image_url" />
+                        <field name="image_social" invisible="1"/>
+                    </group>
+
+                    <group>
+                        <group>
+                            <!-- <field name="website"/> -->
+                            <field name="name" placeholder="Blog Post Title"/>
+                            <field name="subtitle" placeholder="Blog Subtitle"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="penyaluran_id" />
+                            <field name="btn_donasi" />
+                            <field name="wilayah_id" options="{'no_create': True}"/>
+                            <field name="blog_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" />
+                        <field name="content" widget="html"/>
+                    </group>
+                    <group string="Publishing Options">
+                        <field name="author_id"/>
+                        <field name="create_date" groups="base.group_no_one"/>
+                        <field name="post_date"/>
+                        <field name="write_uid"/>
+                        <field name="write_date"/>
+                    </group>
+                    <!-- <group string="Technical" groups="base.group_no_one">
+                        <field name="ranking" invisible="1"/>
+                    </group> -->
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="action_blog_zisindosat" model="ir.actions.act_window">
+            <field name="name">Blog Posts zisindosat</field>
+            <field name="res_model">blog.post</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="website_blog.view_blog_post_list"/>
+            <field name="search_view_id" ref="website_blog.view_blog_post_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create a new blog post.
+                </p>
+            </field>
+        </record>
+
+        <!-- <record id="action_blog_zisindosat_admin" model="ir.actions.act_window">
+            <field name="name">Blog Posts zisindosat</field>
+            <field name="res_model">blog.post</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="website_blog.view_blog_post_list"/>
+            <field name="search_view_id" ref="website_blog.view_blog_post_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{'default_website': 'zisindosat'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create a new blog post.
+                </p>
+            </field>
+        </record> -->
+
+        <record id="zisindosat_view_blog_blog_inherit_tree" model="ir.ui.view">
+            <field name="name">blog.blog.tree</field>
+            <field name="model">blog.blog</field>
+            <field name="inherit_id" ref="website_blog.view_blog_blog_list"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="blog_sum" />
+                </field>
+            </field>
+        </record>
+
+        <menuitem id="menu_blog_zisindosat" parent="menu_website_blog_root2" name="Berita zisindosat" action="ekoziska.action_blog_zisindosat" sequence="10" groups=""/>
+
+        <menuitem id="menu_blog_redirect_lazismu_admin" parent="menu_website_blog_root2" name="Website Redirect" action="website.action_website_rewrite_list" sequence="10" groups=""/>
+        
+<!--         <menuitem id="menu_blog_zisindosat_admin" parent="menu_website_blog_root2" name="Berita zisindosat Admin" action="ekoziska.action_blog_zisindosat_admin" sequence="10" groups=""/>
+ -->
+        <!-- <menuitem id="menu_blog_matahatimu" parent="menu_website_blog_root2" name="Berita Matahatimu" action="ekoziska.action_blog_matahatimu" sequence="20" groups=""/>
+
+        <menuitem id="menu_blog_matahatimu_admin" parent="menu_website_blog_root2" name="Berita Matahatimu Admin" action="ekoziska.action_blog_matahatimu_admin" sequence="20" groups=""/> -->
+
+
+</odoo>

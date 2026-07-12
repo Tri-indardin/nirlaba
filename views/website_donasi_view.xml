@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="donasi_page" >
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+			<script src="/ekoziska/static/src/js/zis_donasi4.js?n=1" />
+			<link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+        </head>
+        <t t-call="website.layout">
+            <t t-set="title">Donasi</t>
+            <div id="wrap">
+            <div class="oe_structure">
+                <!-- BEGIN: content -->
+                <div class="container">
+                    <!--<t t-if="len(tampil)" >
+                        <div t-field="tampil[0].tampilan_atas"/>
+                    </t>-->
+                    <div class="row">
+						<form id="form_pemberian_donasi" role="form" action="/pemberian_donasi" method="post"
+							  enctype="multipart/form-data" onsubmit="form_button.disabled = true; return true;">
+							<h3 class="text-center o_default_snippet_text pt-3">Form Bayar Zakat Infaq Shadaqah Online</h3>
+							<div class="col-sm-12 row">
+								<div class="col-sm-8">
+									<div class="form-group field-name">
+										<br/>
+										<t t-if="curr_user.active == False">
+											<div class="wrap-input100 validate-input bg1"
+												 data-validate="Silahkan Ketik Name">
+												<label for="distribusi" class="o_default_snippet_text">NAMA *</label>
+												<input class="input100" type="text" name="nama" t-if="curr_user.name != 'Public user'" t-att-value="curr_user.name" id="nama1" autofocus="autofocus" required="required" placeholder=""/>
+												
+												<input class="input100" type="text" name="nama" t-if="curr_user.name == 'Public user'" id="nama" autofocus="autofocus" required="required" placeholder=""/>
+											</div>
+											<div class="wrap-input100 validate-input bg1" data-validate="Silahkan Email/WA">
+											    <label for="distribusi" class="o_default_snippet_text">WA *</label>
+											    <input class="input100" type="text" name="email_wa" t-if="curr_user.phone != 'Public user'" t-att-value="curr_user.phone" id="email_wa" autofocus="autofocus" required="required" placeholder=""/>
+
+											    <input class="input100" type="text" name="email_wa" t-if="curr_user.phone == 'Public user'" id="email_wa" autofocus="autofocus" required="required" placeholder=""/>
+											</div>
+
+											<div class="wrap-input100 validate-input bg1 rs1-wrap-input100 hidden"
+												 data-validate="Masukan Email Anda(e@a.x)" style="float:left;">
+												<label for="distribusi" class="o_default_snippet_text">Email *</label>
+												<input class="input100" type="text" name="email"
+													   t-att-value="curr_user.email" id="email"
+													   autofocus="autofocus" required="required" placeholder=""/>
+											</div>
+
+											<div class="wrap-input100 bg1 rs1-wrap-input100 hidden" style="float:right;">
+												<label for="distribusi" class="o_default_snippet_text">Telepon *</label>
+												<input class="input100" type="text" name="telepon"
+													   t-att-value="curr_user.phone"
+													   id="telepon" autofocus="autofocus" required="required"
+													   placeholder=""/>
+											</div>
+										</t>
+										<t t-if="curr_user.active == True">
+												<input class="input100" type="hidden" name="nama" t-att-value="curr_user.name"
+													   id="nama"
+													   autofocus="autofocus" required="required" placeholder=""/>
+												<input class="input100" type="hidden" name="email"
+													   t-att-value="curr_user.email" id="email"
+													   autofocus="autofocus" required="required" placeholder=""/>
+												<input class="input100" type="hidden" name="telepon"
+													   t-att-value="curr_user.phone"
+													   id="telepon" autofocus="autofocus" required="required"
+													   placeholder=""/>
+										</t>
+
+										<div class="wrap-input100 validate-input bg1 hidden" style="float:left;">
+											<label for="distribusi" class="o_default_snippet_text">Atas Nama</label>
+											<input class="input100" type="text" name="atas_nama" id="atas_nama" autofocus="autofocus" placeholder=""/>
+										</div>
+
+										<label for="akad_donasi" class="o_default_snippet_text">Akad Donasi</label>
+										<fieldset id="akad_donasi" class="col-md-12 mb-1" style="padding:0px;">
+											<t t-foreach="akad_donasis" t-as="akad">
+												
+													<t t-if="akad.active==True">
+														<t t-if="akad.name=='Zakat'">
+															<label class="radio_btn btn-secondary col-md-3 mr-md-1" style="margin-top:10px;text-align: left;">
+																<input type="radio" checked="checked" required="required"
+																	   name="akad_donasi" id="akad_donasi"
+																	   t-att-value="str(akad.name)" autocomplete="off"/>
+																<t t-esc="akad.name"/>
+															</label>
+														</t>
+														<t t-if="qurban_shows" >
+															<t t-if="akad.name=='Qurban'">
+																<label class="radio_btn btn-secondary col-md-3 mr-md-1" style="margin-top:10px;text-align: left;">
+																	<input type="radio" required="required"
+																		   name="akad_donasi" id="akad_donasi"
+																		   t-att-value="str(akad.name)" autocomplete="off"/>
+																	<t t-esc="akad.name"/>
+																</label>
+															</t>
+														</t>
+														<t t-if="akad.name !='Zakat' and akad.name !='Qurban'">
+															<label class="radio_btn btn-secondary col-md-3 mr-md-1" style="margin-top:10px;text-align: left;">
+																<input type="radio" required="required" name="akad_donasi"
+																	   id="akad_donasi" t-att-value="str(akad.name)"
+																	   autocomplete="off"/>
+																<t t-esc="akad.name"/>
+															</label>
+														</t>
+													</t>
+												
+											</t>
+										</fieldset>
+										<br/>
+										<div id="jenis_zakat__text_div" name="jenis_zakat__text_div" style="float:left;">
+											<p style="font-size:12px;padding:0 20px;">- <strong>Zakat Fitrah.</strong> Biaya perorang bisa 30rb, 40rb, atau 50rb. Disesuaikan kemampuan.<br/>- <strong>Fidyah.</strong> Biaya 30rb atau 45rb perorang perhari. Disesuaikan kemampuan.</p>
+										</div>
+
+										<div id="jenis_zakat_div" name="jenis_zakat_div" class="wrap-input100 validate-input bg1" style="float:left;">
+											<label for="jenis_zakat" class="o_default_snippet_text">Jenis Zakat</label>
+											<div>
+												<select name="jenis_zakat" id="jenis_zakat" class="form-control" autofocus="autofocus">
+													<option value="">Pilih Zakat</option>
+													<t t-foreach="zakat_ref" t-as="zakat">
+														<option t-att-value="zakat.id">
+															<t t-esc="zakat.name"/>
+														</option>
+													</t>
+												</select>
+											</div>
+											<div class="col-sm-12" style="padding-left:0px;margin-top:10px;">
+												<a href="/hitung_zakat" class="btn btn-secondary" style="font-size:10px;" target="_blank">Hitung Zakat</a>
+											</div>
+										</div>
+
+										<!-- ========================================== qurban =================================== -->
+
+											<t t-if="qurban_shows" >
+												<div id="jenis_kurban_div" name="jenis_kurban_div" class="wrap-input100 validate-input bg1" style="float:left;">
+													<label for="product_qurban" class="o_default_snippet_text">Qurban</label>
+													<div>
+														<select name="product_qurban" id="product_qurban" class="form-control" autofocus="autofocus">
+															<option value="">Pilih Qurban</option>
+															<t t-foreach="kurban_ref" t-as="kur">
+																<t t-foreach="kur.product_hewan_ids" t-as="kurban">
+																	<option t-att-value="kurban.id">
+																		<t t-esc="kurban.name"/>: Rp. 
+															            <t t-esc="'{0:,}'.format(int(kurban.list_price))"/>
+																	</option>
+																</t>
+															</t>
+														</select>
+
+														<!-- <t t-foreach="kurban_ref" t-as="kur">
+															<t t-foreach="kur.product_hewan_ids" t-as="kurban">
+																<div class="form-control col-xs-12" style="padding: 0 5px;" >
+																	<input type="radio" name="product_qurban" id="product_qurban" t-att-value="kurban.id" autocomplete="off"/>
+
+																	<span class="hidden-xs"><t t-esc="kurban.name"/> <b>Rp.<t t-esc="'{0:,}'.format(int(kurban.list_price))"/></b></span>
+
+																	<span class="navbar-toggle"  style="border:0px;padding:0px;font-size: 11px;float:none;"><t t-esc="kurban.name"/> <b>Rp.<t t-esc="'{0:,}'.format(int(kurban.list_price))"/></b></span>
+																</div>
+															</t>
+														</t> -->
+
+														<t t-foreach="kurban_ref" t-as="jenis_qur">
+			                                                <t t-foreach="jenis_qur.product_hewan_ids" t-as="kur">
+			                                                    <t t-set="q_price" t-value="'q_price'+str(kur.id)"/>
+			                                                    <t t-set="country_id" t-value="'country_id'+str(kur.id)"/>
+			                                                    <input type="hidden" t-add-name="q_price" t-att-value="kur.list_price" t-att-id="q_price"/>
+			                                                    <input type="hidden" t-add-name="country_id" t-att-value="kur.country_id.id" t-att-id="country_id"/>
+			                                                </t>
+
+			                                            </t>
+													</div>
+													<!-- <input type="text" name="country" id="country"/> -->
+													<p/>
+													<div class="col-xs-12" style="padding: 0px;margin-top:10px">
+														<div class="col-sm-6" style="padding-left: 0px;">
+															<label for="btk_qurban" class="o_default_snippet_text">Bentuk Qurban</label>
+															<div>
+																<select name="btk_qurban" id="btk_qurban" class="form-control" autofocus="autofocus">
+																	<option value="">Pilih Bentuk</option>
+																	<t t-foreach="bentuk_kurban" t-as="bentuk">
+																		<option t-att-value="bentuk.bentuk_id.id">
+																			<t t-esc="bentuk.bentuk_id.name"/>  (<t t-esc="bentuk.country_id.name"/>)
+																		</option>
+																	</t>
+																</select>
+															</div>
+														</div>
+														<div class="col-sm-6" style="padding-left: 0px;">
+															<label for="jumlah_kurban" class="o_default_snippet_text">Jumlah</label>
+															<div>
+																<input class="input100" type="number" name="jumlah_kurban"
+																	   id="jumlah_kurban" autofocus="autofocus" placeholder="0"/>
+															</div>
+														</div>
+													</div>
+
+													<div class="col-xs-12" style="padding: 20px 0 20px;">
+			                                            <div class="col-sm-6" style="padding-left: 0px;">
+			                                                <label for="kado_idul_adha" class="o_default_snippet_text">Infaq daging untuk ketahanan pangan</label>
+			                                                <div>
+			                                                    <input type="checkbox" name="kado_idul_adha"
+			                                                               id="kado_idul_adha" autocomplete="off"/>
+			                                                    <span>250.000/paket</span>
+			                                                </div>
+			                                            </div>
+			                                            <div class="col-sm-6" style="padding-left: 0px;" id="jumlah_paket_div">
+			                                                <label for="jumlah_paket" class="o_default_snippet_text">Jumlah Paket</label>
+			                                                <div>
+			                                                    <input class="input100" type="number" name="jumlah_paket"
+			                                                           id="jumlah_paket" autofocus="autofocus" placeholder="0"/>
+			                                                </div>
+			                                            </div>
+			                                        </div>
+
+												</div>
+											</t>
+
+
+										<!-- ========================================== qurban end ================================= -->
+
+										<div class="col-xs-12" style="padding: 0px;">
+											<!-- <p style="font-size:12px;padding:0 20px;">Menggunakan BCA atau bank lainnya? Silakan pilih tujuan "Bank Permata Syariah"</p> -->
+											
+											<div class="col-sm-6" style="padding-left: 0px;">
+												<div class="wrap-input100 validate-input bg1">
+												<!-- <t t-foreach="metoda_pembayarans" t-as="metoda_pembayaran">
+													<t t-if="metoda_pembayaran.name=='Virtual Account'">
+														<input type="text" name="metoda_pembayaran" id="metoda_pembayaran"
+															   t-att-value="str(metoda_pembayaran.id) + ' - ' + metoda_pembayaran.name"
+															   autocomplete="off"/>
+													</t>
+												</t> -->
+													<label for="metoda_pembayaran" class="o_default_snippet_text">Metoda Pembayaran</label>
+													<div>
+														<select name="metoda_pembayaran" id="metoda_pembayaran" class="form-control"
+																autofocus="autofocus" required="required">
+															<t t-foreach="metoda_pembayarans" t-as="metoda_pembayaran">
+																<option t-att-value="str(metoda_pembayaran.id)" t-att-selected="metoda_pembayaran.default">
+																	<t t-esc="metoda_pembayaran.name"/>
+																</option>
+
+															</t>
+														</select>
+													</div>
+												</div>
+											</div>
+											<div class="col-sm-6" style="padding: 0px;">
+												<div class="wrap-input100 validate-input bg1">
+													<label for="bank_tujuan" class="o_default_snippet_text">Bank Tujuan</label>
+													<div>
+														<select name="bank_tujuan" id="bank_tujuan" class="form-control"
+																autofocus="autofocus" required="required">
+															<t t-foreach="banks" t-as="bank">
+																<!--<t t-if="bank.bic_va=='8703'">-->
+																<!--<input type="text" name="bank_tujuan" id="bank_tujuan"
+			                                                           t-att-value="bank.name" autocomplete="off"/>-->
+			                                                    <!--</t>-->
+																<option t-att-value="bank.id">
+																	<t t-esc="bank.name"/>
+																</option>
+
+															</t>
+														</select>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-12" style="padding: 0px;">
+											<div class="col-sm-6 hidden" style="padding-left: 0px;">
+												<div class="wrap-input100 validate-input bg1">
+													<label for="mata_uang" class="o_default_snippet_text">Mata Uang</label>
+													<div>
+														<select name="mata_uang" id="mata_uang" class="form-control"
+																autofocus="autofocus" required="required">
+															<!-- <option value="">Pilih Mata Uang</option> -->
+															<t t-foreach="currencies" t-as="currency">
+																<option t-att-value="currency.id">
+																	<t t-esc="currency.name + ' - ' + currency.symbol"/>
+																</option>
+															</t>
+														</select>
+													</div>
+												</div>
+											</div>
+											<fieldset id="nominal_select">
+											    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+											        <input type="radio"  name="nominal1" id="nominal1" value="50000" autocomplete="off"/>
+											        <label>50.000</label>
+											    </label>
+											    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+											        <input type="radio" name="nominal1" id="nominal2" value="100000" autocomplete="off"/>
+											        <label>100.000</label>
+											    </label>
+											    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+											        <input type="radio" name="nominal1" id="nominal3" value="150000" autocomplete="off"/>
+											        <label>150.000</label>
+											    </label>
+											</fieldset>
+											<br/>
+											<div class="col-sm-12" style="padding: 0px;">
+												<div class="wrap-input100 validate-input bg1">
+													<label for="nominal" class="o_default_snippet_text">Nominal Rp.</label>
+													<input class="input100" type="number" pattern="(d{3})([.])(d{2})"
+														   name="nominal" id="nominal" autofocus="autofocus"
+														   required="required" t-att-value="nilai_zakat" placeholder="0"/>
+												</div>
+											</div>
+										</div>
+										<div class="wrap-input100 validate-input bg1" name="jemput_donasi_div"
+											 id="jemput_donasi_div" style="display:none">
+											<label for="jemput_donasi" class="o_default_snippet_text">Lokasi Jemput Donasi
+											</label>
+											<input type="text" name="jemput_donasi" t-att-value="jemput_donasi"
+												   id="jemput_donasi" class="input100" autofocus="autofocus"/>
+										</div>
+									</div>
+
+
+									<div style="padding-bottom:10px;">
+										<input type="hidden" name="status_donasi" t-att-value="draft"/>
+										<input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+										<input type="hidden" name="redirect" t-att-value="redirect"/>
+										<input type="hidden" name="token" t-att-value="token"/>
+										<div class="clearfix oe_login_buttons">
+											<div class="col-xs-12" style="width: 100%;">
+												<button id="form_button" name="form_button" type="submit" class="btn contact100-form-btn">Donasi
+												</button>
+											</div>
+										</div>
+									</div>
+
+								</div>
+								<br/>
+								<div class="col-sm-4 mt-2" style="background-color: #f7f7f7;border-top-left-radius: 13px;border-top-right-radius: 13px; border: 1px solid #e6e6e6;margin-bottom: 10px;">
+									<p class="text-center o_default_snippet_text pt-1">PROGRAM DONASI</p>
+									<t t-set="akad_name" t-value="0"/>
+									<t t-set="akad_is_distribusi_manual" t-value="0"/>
+									<t t-set="inc" t-value="0"/>
+									<t t-foreach="akad_donasis" t-as="akad">
+										<t t-set="inc" t-value="inc+1"/>
+										<t t-set="akad_nm" t-value="'akad_nm'+str(inc)"/>
+										<t t-set="is_distribusi_man" t-value="'is_distribusi_man'+str(inc)"/>
+										<input type="hidden" name="akad_name" t-att-value="akad.name" t-att-id="akad_nm"/>
+										<input type="hidden" name="akad_is_distribusi_manual"
+											   t-att-value="akad.is_distribusi_manual" t-att-id="is_distribusi_man"/>
+									</t>
+
+									<div class="wrap-input100 input100-select bg1" name="distribusi_div"
+										 id="distribusi_div">
+										<label for="distribusi" class="o_default_snippet_text">Alokasi Donasi</label>
+										<div>
+											<select name="distribusi" id="distribusi" class="form-control"
+													autofocus="autofocus">
+												<t t-foreach="alokasi_donasies" t-as="alokasi_donasi">
+													<option t-att-value="str(alokasi_donasi.id) + ' - ' + alokasi_donasi.name"
+															t-att-selected="alokasi_donasi.default">
+														<t t-esc="alokasi_donasi.name"/>
+													</option>
+												</t>
+											</select>
+										</div>
+									</div>
+
+									<t t-if="qurban_shows" >
+										<div class="wrap-input100 input100-select bg1" name="distribusi_qurban_div"
+											 id="distribusi_qurban_div">
+											<label for="distribusi_qurban" class="o_default_snippet_text">Alokasi Donasi</label>
+											<div>
+												<select name="distribusi_qurban" id="distribusi_qurban" class="form-control"
+														autofocus="autofocus">
+													<t t-foreach="alokasi_donasies" t-as="alokasi_donasi">
+														<option t-att-value="str(alokasi_donasi.id) + ' - ' + alokasi_donasi.name"
+																t-att-selected="alokasi_donasi.default">
+															<t t-esc="alokasi_donasi.name"/>
+														</option>
+													</t>
+												</select>
+											</div>
+										</div>
+									</t>
+
+									<div class="wrap-input100 input100-select bg1" name="wilayah_div" id="wilayah_div">
+										<label for="wilayah" class="o_default_snippet_text">Wilayah</label>
+										<div>
+											<select name="wilayah" id="wilayah" class="form-control" autofocus="autofocus">
+												<option></option>
+												<t t-foreach="area_penyaluran" t-as="area">
+													<option t-att-value="area.id">
+														<t t-esc="area.name"/>
+													</option>
+												</t>
+											</select>
+										</div>
+									</div>
+
+									<t t-if="qurban_shows" >
+										<div class="wrap-input100 input100-select bg1" name="wilayah_qurban_div" id="wilayah_qurban_div">
+											<label for="wilayah" class="o_default_snippet_text">Wilayah</label>
+											<div>
+												<select name="wilayah_qurban" id="wilayah_qurban" class="form-control" autofocus="autofocus">
+													<option></option>
+													<t t-foreach="area_penyaluran" t-as="area">
+														<option t-att-value="area.name">
+															<t t-esc="area.name"/>
+														</option>
+													</t>
+												</select>
+											</div>
+										</div>
+									</t>
+
+									<div class="wrap-input100 input100-select bg1" name="wilayah_div_line" id="wilayah_div_line">
+										<label for="name" class="o_default_snippet_text">Kab/Kota</label>
+										<div>
+											<select name="kab" id="kab" class="form-control" autofocus="autofocus" />
+										</div>
+									</div>
+
+									<div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;"
+										 name="program_penyaluran_div" id="program_penyaluran_div">
+										<label for="program_penyaluran" class="o_default_snippet_text">Program Penyaluran
+										</label>
+										<div style="overflow-x: scroll;overflow-x: hidden;max-height: 350px;">
+											<select name="program_penyaluran" id="program_penyaluran" class="form-control" autofocus="autofocus" />
+										</div>
+									</div>
+
+									<!-- <div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;"
+										 name="program_penyaluran_div" id="program_penyaluran_div">
+										<label for="program_penyaluran" class="o_default_snippet_text">Program Penyaluran
+										</label>
+										<div style="overflow-x: scroll;overflow-x: hidden;max-height: 350px;">
+											<div id="containerDiv" />
+										</div>
+									</div> -->
+
+									<div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;"
+										 name="program_penyaluran_div_text" id="program_penyaluran_div_text">
+										<label for="program_penyaluran_text" class="o_default_snippet_text">Program
+											Penyaluran
+										</label>
+										<div  style="overflow-x: scroll;overflow-x: hidden;max-height: 350px;">
+											<table class="table" id="table_zakat">
+												<t t-foreach="program_penyalurans" t-as="program_penyaluran">
+													<tr>
+														<td><t t-esc="program_penyaluran.name"/><br/></td>
+													</tr>
+												</t>
+											</table>
+											<table class="table" id="table_infaq">
+												<t t-foreach="program_infaq" t-as="program_infaq">
+													<tr>
+														<td><t t-esc="program_infaq.name"/><br/></td>
+													</tr>
+												</t>
+											</table>
+										</div>
+									</div>
+
+									<t t-if="qurban_shows" >
+										<div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;"
+											 name="program_qurban_div" id="program_qurban_div">
+											<label for="program_qurban" class="o_default_snippet_text">Program Penyaluran
+											</label>
+											<div>
+												<t t-set="n" t-value="0"/>
+												<t t-foreach="program_qurbans" t-as="program_penyaluran">
+													<t t-set="n" t-value="n+1"/>
+													<t t-set="wilq" t-value="'wilq'+str(n)"/>
+													<t t-set="programq" t-value="'programq'+str(n)"/>
+													<input type="hidden" name="wilq"
+														   t-att-value="program_penyaluran.wilayah_id.name" t-att-id="wilq"/>
+													<div t-att-id="programq">
+														<input type="radio" name="program_qurban"
+															   t-att-value="str(program_penyaluran.id) + ' - ' + str(program_penyaluran.name)"
+															   autocomplete="off"/>
+														<t t-esc="program_penyaluran.name"/>
+														<br/>
+													</div>
+												</t>
+												<input type="hidden" name="numq" t-att-value="n" id="numq"/>
+											</div>
+										</div>
+									</t>
+
+									<t t-if="qurban_shows" >
+										<!-- <div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;"
+											 name="program_qurban_div_text" id="program_qurban_div_text">
+											<label for="program_qurban_text" class="o_default_snippet_text">Program
+												Penyaluran
+											</label>
+											<div>
+												<t t-foreach="program_qurbans" t-as="program_penyaluran">
+													<t t-esc="program_penyaluran.name"/>
+													<br/>
+												</t>
+											</div>
+										</div> -->
+									</t>
+
+								</div>
+							</div>
+							
+						</form>
+                    </div>
+                    
+                </div>
+                <!-- END: content -->
+            </div>
+            </div>
+        </t>
+    </template>
+    
+</odoo>
+

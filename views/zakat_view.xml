@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="zakat_tree" model="ir.ui.view">
+            <field name="name">Zakat tree</field>
+            <field name="model">ekoziska.zakat</field>
+            <field name="arch" type="xml">
+                <tree string="Hitung Zakat" >
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="akad_donasi_id"/>
+                    <field name="zakat_component_ids"/>
+                    <field name="nilai_nishab"/>
+                    <field name="zakat" />
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="zakat_form" model="ir.ui.view">
+            <field name="name">Zakat form</field>
+            <field name="model">ekoziska.zakat</field>
+            <field name="arch" type="xml">
+                <form string="Hitung Zakat" >
+                    <group>
+                        <field name="id"/>
+                        <field name="name"/>
+                        <field name="akad_donasi_id"/>
+                        <field name="zakat_component_ids"/>
+                        <field name="nilai_nishab"/>
+                        <field name="zakat"/>
+                        <field name="remark" />
+                        <!-- <field name="order" /> -->
+                        <field name="active"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_zakat" model="ir.actions.act_window">
+            <field name="name">Zakat</field>
+            <field name="res_model">ekoziska.zakat</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="zakat_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="zakat_tree" />
+            <field name="act_window_id" ref="action_zakat" />
+        </record>
+
+        <record id="zakat_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="zakat_form" />
+            <field name="act_window_id" ref="action_zakat" />
+        </record>
+
+        <menuitem id="action_zakat_menu" name="Hitung Zakat" parent="hitung_zakat_main_menu" sequence="10" action="action_zakat"/>
+    </data>
+</odoo>
+        

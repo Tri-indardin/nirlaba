@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+	<record id="whatsapp_tree" model="ir.ui.view">
+        <field name="name">whatsapp Tree</field>
+        <field name="model">zisindosat.whatsapp</field>
+        <field name="arch" type="xml">
+            <tree string="whatsapp">
+		        <field name="name"/>
+		        <field name="whatsapp"/>
+		        <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="whatsapp_form" model="ir.ui.view">
+        <field name="name">whatsapp form</field>
+        <field name="model">zisindosat.whatsapp</field>
+        <field name="arch" type="xml">
+            <form string="whatsapp">
+            	<sheet>
+            		<group>
+				        <field name="name" style="width:50%%"/>
+				        <field name="whatsapp"/>
+				        <field name="active"/>
+				    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+        
+    <record id="action_whatsapp_zisindosat" model="ir.actions.act_window">
+        <field name="name">whatsapp Template</field>
+        <field name="res_model">zisindosat.whatsapp</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="action_whatsapp_zisindosat_menu" name="whatsapp Donation Template" parent="base.send_whatsapp" sequence="1" action="action_whatsapp_zisindosat"/>
+
+</odoo>
+        

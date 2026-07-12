@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="tabungan_qurban_konfirmasi" >
+        <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/dropdown.css" />
+        <script src="/ekoziska/static/src/js/dropdown.js" />
+        <t t-call="website.layout">
+            <div id="bd" class="cmspage3 cms-index-index cms-home-v3">
+                <div id="yt_wrapper">
+                    <div class="yt-slideshow">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <!-- BEGIN: content -->
+                            <div id="main_wrapper"  style="width:auto;margin:auto;padding: 10px 0;">
+                                <div class="container-fluid">
+                                    <div class="oe_website_login_container text-center">
+                                        <p><t t-esc="jam()" /></p>
+                                        <h1>Tabungan Qurban</h1>
+										<p>Terima kasih <t t-esc="donasis[0].nama"/> telah bertransaksi <t t-esc="donasis[0].akad_donasi_id.name" />.</p>
+                                        <p>Silakan melakukan Transfer ke:</p>
+                                        <p>Bank      : <span t-field="donasis[0].bank_tujuan_id" /></p>
+                                        <p>Rekening  : <span t-esc="akad_donasi_rekening_id_text" /></p>
+                                        <p>Nominal   : <span t-field="donasis[0].mata_uang" /> <span t-field="donasis[0].nominal" /></p>
+                                        <!-- <form id="form_donasi_konfirmasi" role="form" action="/donasi_selesai" method="post" enctype="multipart/form-data">
+                                            
+                                            <input type="hidden" name="donasis" t-att-value="donasis"/>
+                                            <input type="hidden" name="donasis_id" t-att-value="donasis[0].id"/>
+
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="hidden" name="redirect" t-att-value="redirect"/>
+                                            <input type="hidden" name="token" t-att-value="token"/>
+                                            <div class="col-md-12" >
+                                                <div class="col-md-12" style="padding:20px 0;">
+                                                    <p style="float:left;"><b>Cara Transfer Bank</b></p>
+                                                    <t t-foreach="bank_metodas" t-as="metoda">
+                                                        <div t-att-title="metoda.bank_id.id">
+                                                            <div class="accordionButton mb-1" > 
+                                                                <img t-if="metoda.bank_logo" t-att-src="'data:image/png;base64,%s' % to_text(metoda.bank_logo)" class="pull-left" style="max-height: 30px; min-height: 30px;padding-right:10px;" />
+                                                                <p><t t-esc="metoda.metoda_bayar" /></p>
+                                                            </div>
+                                                            <div class="accordionContent mb-1">    
+                                                                <t t-raw="metoda.diskripsi" /><br/><br/>
+                                                            </div>
+                                                        </div>
+
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </form> -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END: content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
+

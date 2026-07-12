@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+      <record id="send_whatsapp_tree_view" model="ir.ui.view">
+          <field name="name">whatsappsend.list</field>
+          <field name="model">send_whatsapp</field>
+          <field name="arch" type="xml">
+              <tree string="whatsapp Send">
+                  <field name="name"/>
+                  <field name="model_id"/>
+                  <field name="whatsapp_to"/>
+              </tree>
+          </field>
+      </record>
+
+      <!-- <record id="send_whatsapp_fomm2_view" model="ir.ui.view">
+          <field name="name">whatsappsend form</field>
+          <field name="model">send_whatsapp</field>
+          <field name="arch" type="xml">
+              <header>
+                <button string="Send Whatsapp" name="action_send_whatsapp" states="draft"  type="object" class="oe_highlight" />
+                <button string="Set to draft" name="action_draft" states="sent"  type="object" />
+                <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>
+              </header>
+              <form string="SMS Whatsapp">
+                <group>
+                    <field name="name"/>
+                </group>
+                <group>
+                  <group>
+                      <field name="gateway_id"/>
+                      <field name="whatsapp_to" string="Field"/>
+                      <field name="model_id" options="{'no_create': True}" string="Database"/>
+                      <label for="whatsapp_domain_coloum" />
+                      <div>
+                        <div>
+                          <field name="whatsapp_domain_coloum"/>
+                        </div>
+                        <div>
+                          <field name="whatsapp_function"/>
+                        </div>
+                        <div>
+                          <field name="whatsapp_domain"/>
+                        </div>
+                      </div>
+                      <field name="limit"/>
+                      <field name="record"/>
+                  </group>
+                </group>
+                <group>
+                  <field name="image" filename="file_name" placeholder="Image"/>
+                  <field name="file_name" invisible="1"/>
+                  <field name="whatsapp_html"/>
+                </group>
+              </form>
+          </field>
+      </record> -->
+
+
+      <record id="action_send_whatsapp" model="ir.actions.act_window">
+        <field name="name">whatsapp Template</field>
+        <field name="res_model">send_whatsapp</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" eval="False"/>
+        <field name="context">{}</field>
+        <field name="help">use for send whatsapp</field>
+      </record>
+      <menuitem name="whatsapp" id="base.send_whatsapp" parent="konfigurasi_main_menu" sequence="15"  groups="base.group_system"/>
+      <menuitem name="whatsapp Broadcast" action="action_send_whatsapp" id="menu_action_send_whatsapp" parent="base.send_whatsapp" sequence="5" />
+</odoo>

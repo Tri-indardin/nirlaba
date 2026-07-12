@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="donasi_reconcile_tree" model="ir.ui.view">
+            <field name="name">Donasi tree</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <tree string="Donasi">
+                    <field name="tanggal"/>
+                    <field name="nama"/>
+                    <field name="telepon_donatur"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="bank_tujuan_id"/>
+                    <field name="akad_donasi_rekening_id"/>
+                    <field name="tanggal_bayar"/>
+                    <field name="tanggal_akhir_bayar" string="Expired Date"/>
+                    <field name="source"/>
+                    <field name="manual_reconcile"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="donasi_reconcile_form" model="ir.ui.view">
+            <field name="name">Donasi form</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <form string="Donasi" create="false" edit="true" delete="false">
+                    <header>
+                       <button name="action_reconcile" type="object" string="Reconcile" class="oe_highlight" groups="" attrs="{'invisible': [('manual_reconcile', '=', False)]}" />
+                    </header>
+                	<sheet>
+                		<div>
+                			<h2><field name="nama" readonly="1"/></h2>
+                		</div>
+                		<group>
+		                    <group>
+		                        <field name="no_transaksi" readonly="1"/>
+		                        <field name="tanggal" readonly="1"/>
+		                        <field name="donatur_id" readonly="1"/>
+		                        <field name="email_donatur" readonly="1"/>
+		                        <field name="telepon_donatur" readonly="1"/>
+		                    </group>
+		                    <group>
+		                        <field name="bank_tujuan_id" readonly="1"/>
+                                <field name="akad_donasi_rekening_id" readonly="1"/>
+                                <field name="tanggal_bayar" required="1"/>
+                                <field name="mata_uang" readonly="1"/>
+                                <field name="nominal"/>
+                                <field name="rate" readonly="1"/>
+                                <field name="idr_nominal" readonly="1"/>
+                                <field name="manual_reconcile" invisible="1"/>
+		                    </group>
+	                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record> 
+
+        <record id="view_donasi_reconcile_search" model="ir.ui.view">
+            <field name="name">donasi_reconcile.Search</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Donasi">
+                    <field name="donatur_id" />
+                    <group>
+                        <filter string="Tanggal" name="tanggal" context="{'group_by':'tanggal'}"/>
+                        <filter string="Nama" name="donaturs_id" context="{'group_by':'donatur_id'}"/>
+                        <filter string="Akad Donasi" name="akad_donasi_id" context="{'group_by':'akad_donasi_id'}"/>
+                        <filter string="Bank" name="bank_tujuan_id" context="{'group_by':'bank_tujuan_id'}"/>
+                        <filter string="Source" name="source" context="{'group_by':'source'}"/>
+                        <filter string="Program" name="program_penyaluran_id" context="{'group_by':'program_penyaluran_id'}"/>
+                        <filter string="Status" name="state" context="{'group_by':'state'}"/>
+                        <filter string="Manual Reconcile" name="manual_reconcile" context="{'group_by':'manual_reconcile'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_donasi_reconcile" model="ir.actions.act_window">
+            <field name="name">Donasi Reconcile</field>
+            <field name="res_model">donasi.receivable.virtual.account</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('manual_reconcile','=', True)]</field>
+            <field name="search_view_id" ref="view_donasi_reconcile_search"/>
+            <field name="context"></field>
+        </record>
+
+        <record id="donasi_reconcile_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="donasi_reconcile_tree" />
+            <field name="act_window_id" ref="action_donasi_reconcile" />
+        </record>
+
+        <record id="donasi_reconcile_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="donasi_reconcile_form" />
+            <field name="act_window_id" ref="action_donasi_reconcile" />
+        </record>
+
+        <!-- <menuitem id="action_donasi_reconcile_menu" name="Reconcile Donasi" parent="donasi_main_menu" sequence="21" action="action_donasi_reconcile"/> -->
+
+</odoo>
+        

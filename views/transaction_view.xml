@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="transaction_tree" model="ir.ui.view">
+        <field name="name">Transaction Log tree</field>
+        <field name="model">pgw.transaction</field>
+        <field name="arch" type="xml">
+            <tree string="Transaction Log" >
+                <field name="business_cycle"/>
+                <field name="rqtimestampinfo" />
+                <field name="rptimestamp"/>
+                <field name="code"/>
+                <field name="partner_id"/>
+                <field name="account_no"/>
+                <field name="account_name"/>
+                <field name="signature"/>
+                <field name="va_name"/>
+                <field name="resp_code"/>
+                <field name="resp_message"/>
+                <field name="billing_amount"/>
+                <field name="fee_amount"/>
+                <field name="net_amount"/>
+                <field name="currency_code"/>
+                <field name="trace_no"/>
+            </tree>
+        </field>
+    </record>
+    <record id="transaction_form" model="ir.ui.view">
+        <field name="name">Transaction Log form</field>
+        <field name="model">pgw.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Transaction Log" >
+	            <sheet>
+	            	<label for="account_name" />
+                	<div style="width:50%%;">
+                		<h2><field name="account_name"/></h2>
+                	</div>
+	                <group>
+	                	<group>
+		                    <field name="business_cycle"/>
+			                <field name="rqtimestampinfo" />
+			                <field name="rptimestamp"/>
+			                <field name="code"/>
+			                <field name="partner_id"/>
+			                <field name="account_no"/>
+			                <field name="signature"/>
+			            </group>
+	                    <group>
+	                    	<field name="va_name"/>
+			                <field name="resp_code"/>
+			                <field name="resp_message"/>
+			                <field name="billing_amount"/>
+			                <field name="fee_amount"/>
+			                <field name="net_amount"/>
+			                <field name="currency_code"/>
+			                <field name="trace_no"/>
+	                    </group>
+	                </group>
+	            </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_transaction" model="ir.actions.act_window">
+        <field name="name">PGW Transaction Log</field>
+        <field name="res_model">pgw.transaction</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="action_transaction_menu" name="Transaction Log" parent="konfigurasi_main_menu" sequence="10" action="action_transaction"/>
+
+</odoo>
+        

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="hitung_nilai_zakat_pop_page" >
+        <head>
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/index.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_common.0.css"/>
+            <link href="/ekoziska/static/src/css/css" rel="stylesheet"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.0.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.1.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.2.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web_editor.summernote.0.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web_editor.assets_editor.0.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/website.assets_editor.0.css"/>
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+
+            <script type="text/javascript" src="/web/content/4172-cd05065/web.assets_common.js"></script>
+            <script type="text/javascript" src="/web/content/4172-cd05065/web.assets_frontend.js"></script>
+            <script type="text/javascript" src="/web/content/4172-cd05065/en_US"></script>
+            
+            <script src="/ekoziska/static/src/js/jquery-2.2.1.js" />
+            <script type="text/javascript">
+                
+                function HitungZakat() {
+                    var zakat = document.getElementById("zakat_name_id").selectedIndex;
+                    
+                    var hartas = document.getElementsByName('harta_'+zakat);
+                    var multipliers = document.getElementsByName('multiplier_'+zakat);
+                    
+                    var total=0;
+                    var x,y,i;
+                    for (i = 0; i &lt; hartas.length; i++) {
+                        total = total + (1 * hartas[i].value * multipliers[i].value);
+                    }
+                    document.getElementsByName('total_harta_'+zakat)[0].value = parseFloat(total).toLocaleString('de-DE');
+
+                    var harta = document.getElementsByName('total_harta_'+zakat)[0].value.split('.').join('');
+                    var nishab_nilai = document.getElementById('nishab_nilai_'+zakat).value.split('.').join('');
+                    var zakat_val = parseFloat(document.getElementById('zakat_'+zakat).value)/10000;
+                    if (parseInt(harta) >= parseInt(nishab_nilai)){
+                        document.getElementById('bayar_zakat_'+zakat).value = "Bayar Zakat";
+                        document.getElementById('nilai_zakat_'+zakat).value = parseInt(parseInt(harta) * parseFloat(zakat_val)).toLocaleString('de-DE');
+                    }else{
+                        document.getElementById('bayar_zakat_'+zakat).value = "Tidak";
+                        document.getElementById('nilai_zakat_'+zakat).value = 0;
+                    }
+                    document.getElementById("nilai_zakat").value = document.getElementById('nilai_zakat_'+zakat).value;
+                    document.getElementById("nominal").value = document.getElementById('nilai_zakat').value;
+                }
+                window.onload = function () {
+                    document.getElementById("zakat_name_id").addEventListener('change', doAtasNama);
+                    function doAtasNama(){
+                        var s = this;
+                        for (i = 0; i &lt; s.length; i++) {
+                            var x = document.getElementById("pilihan_" + i.toString());
+                            var y = document.getElementById("remark_" + i.toString());
+                            if (s.selectedIndex == i.toString()) {
+                                x.style.display = "block";
+                                y.style.display = "block";
+                                HitungZakat();
+                            } else {
+                                x.style.display = "none";
+                                y.style.display = "none";
+                            }
+                        }
+                    }
+                    
+                }
+
+            </script>
+            <!--
+             document.getElementById('cek_hasil').innerHTML = 'hartas length: ' + hartas.length + '&lt;br/&gt;';
+             document.getElementById('cek_hasil').innerHTML += hartas[i].value + '&lt;br/&gt;';
+             document.getElementById('cek_hasil').innerHTML += multipliers[i].value + '&lt;br/&gt;';
+             document.getElementById('cek_hasil').innerHTML += 'Total i : ' + total + '&lt;br/&gt;';
+             
+             document.getElementById('cek_hasil').innerHTML += "ok" + '&lt;br/&gt;';
+             document.getElementById('cek_hasil').innerHTML += "harta: " + harta + ' / ' + nishab_nilai + '&lt;br/&gt;';
+             var nishab_nilai = document.getElementById('nishab_nilai').value.replace(/./g, '');
+             document.getElementById('cek_hasil').innerHTML = harta + "<br/>" + nishab_nilai + "<br/>" + zakat + "<br/>";
+             document.getElementById('cek_hasil').innerHTML = harta + "<br/>" + nishab_nilai + "<br/>" + zakat + "<br/>"+ document.getElementById('bayar_zakat').value + "<br/>" + document.getElementById('nilai_zakat').value + "<br/>";
+alert ("Zakat: "+ harta + " / " +nishab_nilai + "<br/>" + zakat + "<br/>"+ document.getElementById('bayar_zakat').value + "<br/>" + document.getElementById('nilai_zakat').value + "<br/>");
+             -->
+
+        </head>
+        
+            <t t-set="title">Hitung Zakat</t>
+            <div id="wrap">
+            <div class="oe_structure">
+                <!-- BEGIN: content -->
+                <div class="ml-0 mr-0" style="padding:10px 30px 30px 30px;">
+                    <a class="logo" href="https://zisindosat.org">
+                        <span itemprop="image">
+                            <img src="/web/image/res.company/1/logo?unique=6e6992c"
+                                 class="img img-responsive logo_img"/>
+                        </span>
+                    </a>
+                    <div class="row">
+                        <div class="col-md-6 pt-3" >
+                            <form id="form_hitung_zakat" role="form" action="/donasi" method="post" enctype="multipart/form-data" >
+                                <div class="form-group field-name">
+                                    <h3>Jenis Zakat</h3>
+                                    <div class="wrap-input100 validate-input bg1" name="zakat_name_div" id="zakat_name_div">
+                                         <!--<label for="zakat_name" class="o_default_snippet_text">Pilihan Zakat</label>-->
+                                         <div>
+                                             <select name="zakat_name" id="zakat_name_id" class="form-control" autofocus="autofocus" required="required">
+                                                 <t t-set="i" t-value="0" />
+                                                 <t t-foreach="zakat" t-as="z_nm">
+                                                     <t t-if="i==0">
+                                                         <option t-att-value="i" t-att-selected="1"><t t-esc="z_nm.name" /></option>
+                                                     </t>
+                                                     <t t-if="i != 0">
+                                                        <option t-att-value="i" ><t t-esc="z_nm.name" /></option>
+                                                     </t>
+                                                     <t t-set="i" t-value="i+1" />
+                                                 </t>
+                                             </select>
+                                         </div>
+                                     </div>
+                                    <t t-set="i" t-value="0" />
+                                    <t t-foreach="zakat" t-as="z_nm">
+                                        <t t-set="pilihan" t-value="zakat_i" />
+                                        <div t-att-id="'remark_'+str(i)" t-att-name="'remark_'+str(i)">
+                                            <span t-esc="z_nm.remark"/><br/><br/>
+                                        </div>
+                                        <div t-att-id="'pilihan_'+str(i)" t-att-name="'pilihan_'+str(i)">
+                                            <h3>Komponen Zakat</h3>
+                                            <!--<br/>-->
+                                            <div class="wrap-input100 validate-input bg1">
+                                                <table style="width:100%">
+                                                    <t t-foreach="zakat[i].zakat_component_ids" t-as="zc_id">
+                                                        <t t-if="zc_id.active">
+                                                            <tr>
+                                                                <th>
+                                                                    <label t-att-for="zc_id.name" class="o_default_snippet_text"><span t-esc="zc_id.name" /></label>
+                                                                </th>
+                                                                <td>
+                                                                    <input type="text" t-att-name="'harta_'+str(i)" t-att-value="0" t-att-id="zc_id.name" class="form-control" onkeyup="HitungZakat()" />
+                                                                    <input type="hidden" t-att-name="'multiplier_'+str(i)" t-att-value="zc_id.multiplier" t-att-id="zc_id.multiplier" class="form-control" onkeyup="HitungZakat()" />
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </t>
+                                                </table>
+                                                <!--<label t-att-for="'total_harta_'+str(i)" class="o_default_snippet_text">Total Harta</label>
+                                                <input type="text" t-att-name="'total_harta_'+str(i)" t-att-value="0" class="form-control" readonly="1" />-->
+                                                <!--label t-att-for="'pilihan_zakat_'+str(i)" class="control-label">Pilihan Zakat</label>
+                                                <input type="text" t-att-name="'pilihan_zakat_'+str(i)" t-att-value="zakat[i].akad_donasi_id.name" t-att-id="'pilihan_zakat_'+str(i)" class="form-control" readonly="1"/-->
+                                            </div>
+                                            <h3>Nilai Zakat</h3>
+                                            <!--<br/>-->
+                                            <div class="wrap-input100 validate-input bg1">
+                                                <table style="width:100%">
+                                                    <tr>
+                                                        <th>
+                                                            <label t-att-for="'total_harta_'+str(i)" class="o_default_snippet_text">Total Harta</label>
+                                                        </th>
+                                                        <th>
+                                                            <input type="text" t-att-name="'total_harta_'+str(i)" t-att-value="0" class="form-control" readonly="1" />
+                                                        </th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <label t-att-for="'nishab_nilai_'+str(i)" class="o_default_snippet_text">Nisab</label>
+                                                        </th>
+                                                        <th>
+                                                            <input type="text" t-att-name="'nishab_nilai_'+str(i)" t-att-value="'{0:,.0f}'.format(zakat[i].nilai_nishab).replace(',', 'X').replace('.', ',').replace('X', '.')" t-att-id="'nishab_nilai_'+str(i)" class="form-control"  readonly="1" />
+                                                        </th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <!--<label t-att-for="'bayar_zakat_'+str(i)" class="o_default_snippet_text">Bayar Zakat / Tidak</label>-->
+                                                            <input type="hidden" t-att-name="'bayar_zakat_'+str(i)" t-att-value="tidak" t-att-id="'bayar_zakat_'+str(i)" class="form-control" readonly="1" />
+                                                            <!--label t-att-for="'zakat_'+str(i)" class="o_default_snippet_text">Zakat</label-->
+                                                            <input type="hidden" t-att-name="'zakat_'+str(i)" t-att-value="'{:.1%}'.format(zakat[i].zakat)" t-att-id="'zakat_'+str(i)" class="form-control" readonly="1" />
+                                                            <label t-att-for="'nilai_zakat_'+str(i)" class="o_default_snippet_text">Nilai Zakat</label>
+                                                        </th>
+                                                        <th>
+                                                            <input type="text" t-att-name="'nilai_zakat_'+str(i)" t-att-value="0" t-att-id="'nilai_zakat_'+str(i)" class="form-control" readonly="1" />
+                                                        </th>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <t t-set="i" t-value="i+1" />
+                                    </t>
+                                </div>
+                                
+                                <input type="hidden" name="nilai_zakat" t-att-value="0" id="nilai_zakat" />
+                                <input type="hidden" name="nominal" t-att-value="0" id="nominal" />
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="redirect" t-att-value="redirect"/>
+                                <input type="hidden" name="token" t-att-value="token"/>
+                                <div class="clearfix oe_login_buttons">
+                                    <div class="col-sm-12">
+                                        <button id="form_button_close" type="submit" class="btn btn-success pull-left" >Salurkan Zakat</button>
+                                    </div>
+                                    <!--div class="col-sm-3">
+                                                            <button type="button" onclick="formReset()"  class="btn btn-warning  pull-left">Ulang</button>
+                                                      </div-->
+                                </div>
+                            </form>
+                            <!--div class="col-sm-3">
+                                                <button id="form_button_hitung" class="btn btn-primary pull-left" onclick="HitungZakat()" >Hitung</button>
+                                          </div-->
+                        </div>
+                        <div id="cek_hasil">
+                        </div>
+                        <div class="col-sm-6">
+                            <t t-if="len(tampil)" >
+                                <div t-field="tampil[0].tampilan_tengah"/>
+                            </t>
+                        </div>
+                    </div>
+                    
+                </div>
+                <!-- END: content -->
+            </div>
+            </div>
+            <script type="text/javascript">
+                var s = document.getElementById("zakat_name_id");
+                for (i = 0; i &lt; s.length; i++) {
+                    var x = document.getElementById("pilihan_" + i.toString());
+                    if (s.selectedIndex == i.toString()) {
+                        x.style.display = "block";
+                    } else {
+                        x.style.display = "none";
+                    }
+                }
+
+            </script>
+            <!-- <div class="text-muted text-center hidden-sm hidden-xs" style="background:#fff;">
+              <span>Visits:
+                  <span t-esc="website.get_page_view_count_zakat()"/>
+              </span>
+          </div> -->
+    </template>
+    
+</odoo>
+

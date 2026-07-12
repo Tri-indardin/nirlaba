@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="donatur_reg_tree" model="ir.ui.view">
+            <field name="name">Donatur Register tree</field>
+            <field name="model">ekoziska.donatur_reg</field>
+            <field name="arch" type="xml">
+                <tree string="Pendaftaran Donatur" >
+                    <field name="name"/>
+                    <field name="nik"/>
+                    <field name="alamat"/>
+                    <field name="no_tlp"/>
+                    <field name="email"/>
+                    <field name="npwp"/>
+                    <field name="pekerjaan"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="donatur_reg_form" model="ir.ui.view">
+            <field name="name">Donatur Register Form</field>
+            <field name="model">ekoziska.donatur_reg</field>
+            <field name="arch" type="xml">
+                <form string="Pendaftaran Donatur" >
+                    <group>
+                        <field name="name"/>
+                        <field name="nik"/>
+                        <field name="alamat"/>
+                        <field name="no_tlp"/>
+                        <field name="email"/>
+                        <field name="npwp"/>
+                        <field name="pekerjaan"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_donatur_reg" model="ir.actions.act_window">
+            <field name="name">Pendaftaran Donatur</field>
+            <field name="res_model">ekoziska.donatur_reg</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="donatur_reg_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="donatur_reg_tree" />
+            <field name="act_window_id" ref="action_donatur_reg" />
+        </record>
+
+        <record id="donatur_reg_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="donatur_reg_form" />
+            <field name="act_window_id" ref="action_donatur_reg" />
+        </record>
+
+        <menuitem id="action_donatur_reg_menu" name="Pendaftaran Donatur" parent="donasi_main_menu" sequence="31" action="action_donatur_reg" groups="base.group_system"/>
+
+</odoo>
+        

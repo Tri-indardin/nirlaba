@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <menuitem id="donasi_main_menu" name="Donasi" web_icon="ekoziska,static/img/icon/donasi.jpeg" groups="base.group_user"/>
+<!--         <menuitem id="iuran_main_menu" name="Anggota" web_icon="ekoziska,static/img/icon/anggota.png" groups="base.group_user"/> -->
+        <menuitem id="penyaluran_main_menu" name="Penggalangan Dana" web_icon="ekoziska,static/img/icon/penggalangan_dana.jpeg" groups="base.group_user"/>
+        <menuitem id="distribusi_main_menu" name="Distribusi Dana" sequence="130" web_icon="ekoziska,static/img/icon/distribusi_dana.jpeg" groups="base.group_user"/>
+        <menuitem id="hitung_zakat_main_menu" name="Zakat" web_icon="ekoziska,static/img/icon/zakat.jpeg" groups="base.group_user"/>
+        <menuitem id="kurban_main_menu" name="Qurban" web_icon="ekoziska,static/img/icon/kurban.jpg" groups="base.group_user"/>
+        <menuitem name="Berita" id="menu_website_blog_root2" web_icon="ekoziska,static/img/icon/berita.jpeg" groups="base.group_user"/>
+        <menuitem id="konfigurasi_main_menu" name="Konfigurasi" web_icon="ekoziska,static/img/icon/konfigurasi.jpeg" groups="base.group_user"/>
+</odoo> 
+        
+ 

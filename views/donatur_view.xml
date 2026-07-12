@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="donatur_tree" model="ir.ui.view">
+            <field name="name">Donatur tree</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree string="Donatur" >
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="no_virtual_account"/>
+                    <field name="is_donatur"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="donatur_form" model="ir.ui.view">
+            <field name="name">Donatur Form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Donatur" >
+                    <group>
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="no_virtual_account"/>
+                        <field name="is_donatur"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_donatur" model="ir.actions.act_window">
+            <field name="name">Donatur</field>
+            <field name="res_model">res.partner</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('is_donatur','=',True)]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="donatur_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="donatur_tree" />
+            <field name="act_window_id" ref="action_donatur" />
+        </record>
+
+        <record id="donatur_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="donatur_form" />
+            <field name="act_window_id" ref="action_donatur" />
+        </record>
+
+        <menuitem id="action_donatur_menu" name="Donatur" parent="donasi_main_menu" sequence="30" action="action_donatur" groups="base.group_system"/>
+
+</odoo>
+        

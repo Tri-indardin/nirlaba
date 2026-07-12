@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+	<data>
+    <template id="backend_css" name="Backend css" inherit_id="web.assets_backend">
+        <xpath expr=".">
+          <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/backend.css" />
+        </xpath>
+    </template>
+	</data>
+</odoo>

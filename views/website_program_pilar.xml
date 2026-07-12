@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="list_pilar_page" >
+        <t t-call="website.layout">
+            <t t-set="title">Daftar Pilar</t>
+            <div id="wrap">
+                <div class="oe_structure oe_empty"></div>
+                <section class="container">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h2>Daftar Pilar</h2>
+                        </div>
+                    </div>
+                </section>
+                <section class="container">
+                    <div class="row mt-4">
+                        <t t-foreach="pilars" t-as="pilar">
+                            <div class="text-center col-md-4">
+                                <a t-attf-href="/pilar/{{ int(pilar.id) }}/">
+                                    <div class="photobox style2">
+                                        <div class="photobox-img">
+                                            <img t-field="pilar[0].image" class="img-responsive"/>
+                                        </div>
+                                    </div>
+                                    <div class="photobox-content">
+                                        <h4 class="o_default_snippet_text"><t t-esc="pilar.name"/></h4>
+                                    </div>
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="sub_program_pilar_page" >
+
+
+        <div t-att-id="s" >
+            <t t-set="count" t-value="0"/>
+            <t t-set="label" t-value="0"/>
+            <t t-foreach="programs" t-as="program">
+                <t t-set="wil" t-value="'wil_'+str(count)"/>
+                <t t-if="program.wilayah_id.id == n">
+                    <h4 t-if="label == 0" style="margin: 0 15px 15px;border-bottom: 2px solid silver;padding: 5px 10px;"><t t-esc="program.wilayah_id.name"/></h4>
+
+                    <div class="text-center col-md-6" t-att-id="wil" style="padding-bottom:20px;">
+                        <a t-attf-href="/program/{{ str(program.url) }}">
+                            <div class="hidden-xs hidden-sm">
+                                <div class="photobox-img" style="height:409px!important;background-color:#ffffff;overflow:hidden;border: 2px solid #f0ba30; border-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;">
+                                    <img t-field="program[0].image" class="img-responsive"></img>
+                                </div>
+                            </div>
+                            <div class="hidden-md hidden-lg">
+                                <div class="photobox-img" style="height:auto;background-color:#ffffff;overflow:hidden;border: 2px solid #f0ba30; border-bottom: 0px;border-bottom-left-radius: 0px;border-bottom-right-radius: 0px;border-top-left-radius: 5px;border-top-right-radius: 5px;">
+                                    <img t-field="program[0].image" class="img-responsive"></img>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="photobox-content bg-secondary" style="padding:10px 10px;border: 2px solid #f0ba30; border-top: 0px;">
+                            <div style="min-height:75px;max-height:75px;">
+                                <p class="o_default_snippet_text"><t t-esc="program.wilayah_id.name"/></p>
+                                <h4 class="o_default_snippet_text"><t t-esc="program.name"/></h4>
+                            </div>
+                            <div style="text-align:left;max-height:100px;min-height:100px;">
+                                <p class="" ><t t-if="program.deskripsi" t-esc="program.deskripsi[0:100]"/> ....
+                                <a style="color:blue;" t-attf-href="/program/{{ str(program.url) }}"> read more</a></p>
+                            </div>
+                            <t t-set="pro_donasi"  t-value="'/program/'+str(program.url)+'/donasi'" />
+                            <a t-att-href="pro_donasi" class="btn-secondary" style="padding:10px 15px;;" target="_blank">Donasi Sekarang</a>
+                            <div id="wrap" class="o_blog_post_complete o_sharing_links bg-secondary js_blog website_blog">
+                                <a class="fa fa-twitter-square o_twitter_complete" id="o_twitter_complete"></a>
+                                <a class="fa fa-facebook-square o_facebook_complete" id="o_facebook_complete"></a>
+                                <a class="fa fa-linkedin-square o_linkedin_complete" id="o_linkedin_complete"></a>
+                                <a class="fa fa-google-plus-square o_google_complete" id="o_google_complete"></a>
+                                <a target="_blank" t-attf-href="https://api.whatsapp.com/send?text={{ program.name }}%0A{{ program.deskripsi }}%0Ahttps://zisindosat.org/program/{{ str(program.url) }}">
+                                    <i class="fa fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <t t-set="label" t-value="label+1"/>
+                </t>
+                <!-- <t t-set="count" t-value="count+1"/>
+                <div class="clearfix" t-if="(count % 2) == 0"/> -->
+                <div class="clearfix" t-if="label == 0"/>
+            </t>
+            <input type="hidden" name="num" t-att-value="count + 1" id="num"/>
+        </div>
+
+    </template>
+
+    <template id="program_pilar_page" >
+        
+        <!-- <head>
+            <script src="/ekoziska/static/src/js/pilar.js" />
+        </head> -->
+
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="pilar.name"/></t>
+
+            <div class="oe_structure">
+                <section class="container">
+                    <div class="pb-0 pt-2">
+                        <div class="">
+                            <div class="text-center">
+                              <div class="heading-block mb-0">
+                                <h2 style="margin-bottom:0px;">Pilar <t t-esc="pilar.id"/></h2>
+                                <div class="sub-heading"><t t-esc="pilar.name"/></div>
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container" style="padding: 0;">
+                    <div class="col-md-9 column">
+                        <section class="section-md pt-0">
+                            <div class="row">
+                                <t t-foreach="wilayahs_n" t-as="wil_n"> 
+                                    <input type="hidden" name="wil_num" t-att-value="wil_n.id" id="wil_num"/>
+                                </t>
+                                <t t-foreach="wilayahs" t-as="wil">
+                                    <t t-set="n" t-value="int(wil.id)"/>
+                                    <t t-set="s" t-value="'wilayah_'+str(n)"/>
+                                    <t t-call="ekoziska.sub_program_pilar_page" />
+                                </t>
+                            </div>
+                        </section>
+                    </div>
+                    <aside class="col-md-3 sidebar column">
+                        <div class="mb32r" style="padding:0 10px;">
+                            <div class="widget-title " style="margin-bottom:10px;padding: 0;border-bottom:2px solid silver;"><a t-attf-href="/pilar/{{ int(pilar.id) }}"><h4>PROGRAM WILAYAH<span></span></h4></a></div>
+                            <!-- <ul class="li-ctg"> -->
+                            <ul class="nav nav-pills nav-stacked">
+                                <t t-foreach="wilayahs" t-as="wilayah">
+                                <li style="width:100%">
+                                    <a style="color: #337ab7!important;padding-left: 10px" itemprop="url" t-att-id="wilayah.id" t-attf-href="/pilar/{{ int(pilar.id) }}/#{wilayah.name}" t-att-title="str(wilayah.name)"><t t-esc="wilayah.name"/> 
+
+                                    <span class="pull-right badge" t-if="pilar.id == 1" t-field="wilayah.pilar1_sum_zisindosat"/>
+
+
+                                    <span class="pull-right badge" t-if="pilar.id == 2" t-field="wilayah.pilar2_sum_zisindosat"/>
+
+                                    <span class="pull-right badge" t-if="pilar.id == 3" t-field="wilayah.pilar3_sum_zisindosat"/>
+
+                                    <span class="pull-right badge" t-if="pilar.id == 4" t-field="wilayah.pilar4_sum_zisindosat"/>
+
+                                    <span class="pull-right badge" t-if="pilar.id == 5" t-field="wilayah.pilar5_sum_zisindosat"/></a>
+                                </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+                <div class="container text-center" >
+                    <t t-call="website.pager" />
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="program_page" >
+
+         <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/index.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+            <script src="/ekoziska/static/src/js/program_detail.js" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+
+           <!--  <t  t-foreach="program" t-as="prog"> -->
+            <title><t t-esc="program['name']"/></title> 
+            <meta property="og:locale" content="en_US" />
+            <meta property="og:type" content="article" />
+            <meta property="og:title" t-att-content="program.name" />
+            <meta property="og:description" t-att-content="program.deskripsi" />
+            <meta property="og:url" t-att-content="request.httprequest.url" />
+            <meta property="og:site_name" content="zisindosat.org" />
+
+            <meta property="article:publisher" content="https://www.facebook.com/zisindosat.org/" />
+            <meta property="article:section" content="Facebook Marketing" />
+            <meta property="article:published_time" content="2019-02-10T14:13:48+00:00" />
+            <meta property="article:modified_time" content="2019-02-10T14:18:35+00:00" />
+            <meta property="og:updated_time" content="2019-02-10T14:18:35+00:00" />
+            
+            <meta property="og:image" t-attf-content="{{ program.image_social }}" />
+            <meta property="og:image:secure_url" t-attf-content="{{ program.image_social }}" />
+
+            <!-- <meta property="og:image" t-attf-content="#{request.httprequest.url_root+blog_post[0].image_social }"/>
+            <meta property="og:image:secure_url" t-attf-content="#{request.httprequest.url_root+blog_post[0].image_social }"/> -->
+            
+            <meta property="og:image:width" content="640" />
+            <meta property="og:image:height" content="426" />
+
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:description" t-att-content="program.deskripsi" />
+            <meta name="twitter:title" t-att-content="program.name" />
+            <meta name="twitter:site" t-attf-content="@#{res_company.name}" />
+            <meta name="twitter:image" t-attf-content="{{ program.image_social }}" />
+            <!-- <meta name="twitter:image" t-attf-content="#{request.httprequest.url_root+blog_post[0].image_social }" />
+            <meta name="twitter:image:secure_url" t-attf-content="#{request.httprequest.url_root+blog_post[0].image_social }" /> -->
+            <meta name="twitter:creator" content="@zisindosat.org" />
+            <!-- </t> -->
+
+        </head>
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="program.name"/></t>
+            <div id="wrap" class="oe_structure oe_empty">
+                <img t-field="program.image" class="img-responsive"></img>
+                <section> 
+                    <div class="container ">
+                      <div class="row valign">
+
+
+                        <div class="col-md-8">
+                            <div >
+                                <div id="wrap" class="o_blog_post_complete o_sharing_links js_blog website_blog">
+                                    <span t-attf-content="{{ program.image_social }}" />
+                                    <a class="fa fa-twitter-square o_twitter_complete" id="o_twitter_complete"></a>
+                                    <a class="fa fa-facebook-square o_facebook_complete" id="o_facebook_complete"></a>
+                                    <a class="fa fa-linkedin-square o_linkedin_complete" id="o_linkedin_complete"></a>
+                                    <a class="fa fa-google-plus-square o_google_complete" id="o_google_complete"></a>
+                                    <a target="_blank" t-attf-href="https://api.whatsapp.com/send?text={{ program.name }}%0A{{ program.deskripsi }}%0Ahttps://zisindosat.org/program/{{ str(program.url) }}">
+                                        <i class="fa fa-whatsapp"></i>
+                                    </a>
+
+
+                                </div>
+                                <div class="heading-block">
+                                    <div class="sub-heading o_default_snippet_text">
+                                        <p><t t-esc="program.pilar_id.name"/> || <t t-esc="program.wilayah_id.name"/> || <t t-esc="program.mulai" t-options='{"widget": "date"}'/></p>
+                                    </div>
+                                    <h2 class="title o_default_snippet_text"><t t-esc="program.name"/></h2>
+                                </div>
+                            </div>
+                        
+                            <p class="lead o_default_snippet_text"><div t-field="program[0].deskripsi_html"/></p>
+
+                            <div t-if="program.akad_donasi_id.name == 'Qurban'" class="col-md-12 mb-3" style="background-color:#f0f0f0;">
+                                <p class="lead o_default_snippet_text" style="margin-bottom:5px;"><b>Hewan Qurban</b></p>
+                                <t t-foreach="program.wilayah_qurban_ids" t-as="jenis_qurban">
+                                    <div class="col-md-12 mb-1"  >
+                                        <span t-esc="jenis_qurban.name.name" class="accordionButton mb-1" style="color: black;" />
+                                        <div class="accordionContent mb-1 mt-1" >
+                                            <t t-foreach="jenis_qurban.product_hewan_ids" t-as="hewan">
+                                                <div class="col-xs-12 pt5 mb-2 mt-1">
+                                                    <div class="col-xs-4" style="border-top:1px solid black;">
+                                                        <span t-esc="hewan.name" />
+                                                    </div>
+                                                    <!-- <div class="col-xs-4" style="border-top:1px solid black;">
+                                                        <span t-esc="hewan.weight" /> Kg
+                                                    </div> -->
+                                                    <div class="col-xs-4" style="border-top:1px solid black;">
+                                                        <t t-esc="'{0:,}'.format(int(hewan.list_price))"/>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <aside class="col-md-4 sidebar column">
+                            <div class="mt64 mb32 ">
+                                <div class="m-card__stats">
+                                    <span style="font-size:30px;"><b>Rp. <t t-esc="'{0:,}'.format(int(program['donasi']))" /></b></span><br/>
+                                    <span><b>Target Rp. <t t-esc="'{0:,}'.format(int(program['nominal']))" /></b></span>
+                                </div>
+
+                                <t t-set="bar" t-value="'width:'+str(program['progress_donasi'])+'%;'" />
+                                <div class="progress mt-1" style="margin-bottom:5px;height: 7px;" ><div class="progress-bar" t-att-style="bar"></div></div>
+
+                                <div class="pt-2">
+                                    <div class="col-xs-5" style="padding-left:0px;">
+                                        <span><t t-esc="program['progress_donasi']" />% Tercapai</span>
+                                    </div>
+                                    <div t-if="program['sisa_hari'] != 'False'" class="col-xs-7" style="padding-right:0px;">
+                                        <span>Sisa <t t-esc="program['sisa_hari']" /></span>
+                                    </div>
+                                </div>
+                                
+                                <!-- <t t-esc="program['name']"/> -->
+                                <div t-if="program['name'] == 'Malam Amal Maher Zain, dkk'" class="pt-2">
+                                    <div class="col-xs-5" style="padding-left:0px;">
+                                        <t  t-foreach="quota" t-as="quo">
+                                            <span>Sisa Quota : <span t-esc="quo['sisa_quota']" /></span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-3">
+                                <a t-attf-href="/program/{{ str(program['url']) }}/donasi/" class="contact100-form-btn" style="border-radius:5px;">Donasi Sekarang</a>  
+                            </div>
+                            <div class="mt12 mb32" style="padding: 10px 10px 0px;border-bottom:2px solid black; text-align: center;">
+                                <p>Penggalangan dimulai : <b><t t-esc="program.mulai" t-options='{"widget": "date"}'/></b></p> 
+                                <!-- <t t-esc="program.name"/> -->
+                                <t t-if="program.name == 'Malam Amal Maher Zain, dkk'" t-foreach="quota" t-as="quo">
+                                    <p>Sisa Quota : <span t-esc="quo.sisa_quota" /></p>
+                                </t> 
+                            </div> 
+                            <div class="pt-3 pb-1">
+                                <div class="pb-1" style="font-size:18px;"><b>Program :</b></div>
+                                <t  t-foreach="program_list" t-as="prolist">
+                                    <ul>
+                                        <li><a t-attf-href="/program/{{ str(prolist['url']) }}" ><t t-esc="prolist['name']"/></a></li>
+                                    </ul>
+                                </t>  
+                            </div>
+                        </aside>
+                      </div>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="program_donasi_page" >
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/index.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+            <script src="/ekoziska/static/src/js/program_donasi3.js" />
+            
+        </head>
+        <t t-call="website.layout">
+            <t t-set="title">Donasi Program <t t-esc="program.name"/></t>
+            <div id="wrap">
+            <div class="oe_structure">
+                <section class="container">
+                    <div class="row">
+                        <div class="col-md-12 text-center" style="padding-top:20px;">
+                            <h2>Donasi Program <t t-esc="program.name"/></h2>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container">
+                    <div class="row">
+                        <!--<form id="form_pemberian_donasi" role="form" action="/pemberian_donasi_get" method="get" enctype="multipart/form-data" >-->
+                        <form id="form_pemberian_donasi" role="form" action="/pemberian_donasi" method="post" enctype="multipart/form-data" onsubmit="form_button.disabled = true; return true;">
+                            <div class="col-xs-12" >
+                                <div class="col-sm-8" >
+                                    <div class="form-group field-name">
+                                        <br/>
+                                        <t t-if="curr_user.active == False">
+                                            <div class="wrap-input100 validate-input bg1" data-validate="Silahkan Ketik Name">
+                                                <label for="distribusi" class="o_default_snippet_text">NAMA *</label>
+                                                <input class="input100" type="text" name="nama1" t-if="curr_user.name != 'Public user'" t-att-value="curr_user.name" id="nama" autofocus="autofocus" required="required" placeholder=""/>
+
+                                                <input class="input100" type="text" name="nama" t-if="curr_user.name == 'Public user'" id="nama" autofocus="autofocus" required="required" placeholder=""/>
+                                            </div>
+
+                                            <div class="wrap-input100 validate-input bg1" data-validate="Silahkan Email/WA">
+                                                <label for="distribusi" class="o_default_snippet_text">WA *</label>
+                                                <input class="input100" type="text" name="email_wa" t-if="curr_user.phone != 'Public user'" t-att-value="curr_user.phone" id="email_wa" autofocus="autofocus" required="required" placeholder=""/>
+
+                                                <input class="input100" type="text" name="email_wa" t-if="curr_user.phone == 'Public user'" id="email_wa" autofocus="autofocus" required="required" placeholder=""/>
+                                            </div>
+                                        
+                                        
+                                            <div class="wrap-input100 validate-input bg1 rs1-wrap-input100 hidden" data-validate="Masukan Email Anda(e@a.x)" style="float:left;">
+                                                <label for="distribusi" class="o_default_snippet_text">Email *</label>
+                                                <input class="input100" type="text" name="email" t-att-value="curr_user.email" id="email" autofocus="autofocus" required="required" placeholder=""/>
+                                            </div>
+                            
+                                            <div class="wrap-input100 bg1 rs1-wrap-input100 hidden" style="float:right;">
+                                                <label for="distribusi" class="o_default_snippet_text">Telepon *</label>
+                                                <input class="input100" type="text" name="telepon" t-att-value="curr_user.phone" id="telepon" autofocus="autofocus" required="required" placeholder=""/>
+                                            </div>
+                                        </t>
+
+                                        <t t-if="curr_user.active == True">
+                                                <input class="input100" type="hidden" name="nama" t-att-value="curr_user.name"
+                                                       id="nama"
+                                                       autofocus="autofocus" required="required" placeholder=""/>
+                                                <input class="input100" type="hidden" name="email"
+                                                       t-att-value="curr_user.email" id="email"
+                                                       autofocus="autofocus" required="required" placeholder=""/>
+                                                <input class="input100" type="hidden" name="telepon"
+                                                       t-att-value="curr_user.phone"
+                                                       id="telepon" autofocus="autofocus" required="required"
+                                                       placeholder=""/>
+                                        </t>
+
+                                        <div class="wrap-input100 validate-input bg1 hidden" style="float:left;">
+                                            <label for="distribusi" class="o_default_snippet_text">Atas Nama</label>
+                                            <input class="input100" type="text" name="atas_nama" id="atas_nama" autofocus="autofocus" placeholder=""/>
+                                        </div>
+    <!-- ================================== hidden akad ====================================== -->
+                                        <div class="hidden !important">
+                                            <label for="akad_donasi" class="o_default_snippet_text">Akad Donasi</label>
+                                            
+                                            <fieldset id="akad_donasi">
+                                           <!--  <div data-toggle="buttons"> -->
+                                                <t  t-foreach="akad_donasis" t-as="akad">
+                                                    <label class="radio_btn btn-secondary" style="margin-top:10px;width:150px;">
+                                                        <t t-if="akad.active==True">
+                                                            <!--<t t-if="akad.name=='Crowd Funding'">-->
+                                                                <input type="radio" checked="checked" required="required" name="akad_donasi" id="akad_donasi" t-att-value="str(akad.name)" autocomplete="off" />  <t t-esc="akad.name" />
+                                                            <!--</t>-->
+                                                            <!--<t t-if="akad.name !='Crowd Funding'">-->
+                                                                <!--<input type="radio" required="required" name="akad_donasi" id="akad_donasi" t-att-value="str(akad.name)" autocomplete="off" />  <t t-esc="akad.name" />-->
+                                                            <!--</t>-->
+                                                        </t>
+                                                    </label>
+                                                </t>
+                                            <!-- </div> -->
+                                            </fieldset>
+                                        </div>
+    <!-- ================================== hidden akad ====================================== -->
+                                        
+   <!-- ================================== Qurban ====================================== -->
+ 
+                                         <div t-if="program.akad_donasi_id.name == 'Qurban'" class="col-xs-12" style="padding: 0px;">
+                                            <div id="jenis_kurban_div" name="jenis_kurban_div" class="wrap-input100 validate-input bg1" style="float:left;">
+                                                <!-- <div class="col-sm-12" style="padding-left: 0px;">
+                                                    <label for="product_qurban" class="o_default_snippet_text">Qurban</label><br/>
+                                                    <select name="product_qurban" id="product_qurban" class="form-control" autofocus="autofocus">
+                                                        <option t-att-value="program.hewanqurban.id" t-att-selected="1">
+                                                            <t t-esc="program.hewanqurban.name"  />
+                                                        </option>
+                                                    </select>
+                                                    <input type="hidden" name="hargahewan" id="hargahewan" t-att-value="program.hargahewan"/>
+                                                </div> -->
+
+                                                <p/>
+                                                <div class="col-xs-12" style="padding: 10px 0 0;">
+                                                    <div class="col-sm-6" style="padding-left: 0px;">
+                                                        <label for="btk_qurban" class="o_default_snippet_text">Bentuk Qurban</label>
+                                                        <div>
+                                                            <select name="btk_qurban" id="btk_qurban" class="form-control" autofocus="autofocus">
+                                                                <t t-foreach="bentuk_kurban" t-as="bentuk">
+                                                                    <option t-att-value="bentuk.bentuk_id.id" t-att-selected="1">
+                                                                        <t t-esc="bentuk.bentuk_id.name" />
+                                                                    </option>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6" style="padding-left: 0px;">
+                                                        <label for="jumlah_kurban" class="o_default_snippet_text">Jumlah</label>
+                                                        <div>
+                                                            <input class="input100" type="number" name="jumlah_kurban"
+                                                                   id="jumlah_kurban" autofocus="autofocus" placeholder="0"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12" style="padding: 20px 0 20px;">
+                                                    <div class="col-sm-6" style="padding-left: 0px;">
+                                                        <label for="kado_idul_adha" class="o_default_snippet_text">Infaq daging untuk ketahanan pangan</label>
+                                                        <div>
+                                                            <input type="checkbox" name="kado_idul_adha"
+                                                                       id="kado_idul_adha" autocomplete="off"/>
+                                                            <span>250.000/paket</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6" style="padding-left: 0px;" id="jumlah_paket_div">
+                                                        <label for="jumlah_paket" class="o_default_snippet_text">Jumlah Paket</label>
+                                                        <div>
+                                                            <input class="input100" type="number" name="jumlah_paket"
+                                                                   id="jumlah_paket" autofocus="autofocus" placeholder="0"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+   <!-- ================================== Qurban end ====================================== -->
+                                        
+
+                                        <br/>
+                                        
+                                        <!-- <t  t-foreach="metoda_pembayarans" t-as="metoda_pembayaran">
+                                            <t t-if="metoda_pembayaran.name=='Virtual Account'">
+                                                <input type="hidden"  name="metoda_pembayaran" id="metoda_pembayaran" t-att-value="str(metoda_pembayaran.id) + ' - ' + metoda_pembayaran.name" autocomplete="off" />
+                                            </t>
+                                        </t>
+                                        <div class="wrap-input100 validate-input bg1" style="float:left;">
+                                            <label for="bank_tujuan" class="o_default_snippet_text">Bank Tujuan</label>
+                                            <p style="font-size:12px;padding:0 20px;">- Bank Mandiri, silahkan pilih "Transfer Bank" atau "Virtual Account".<br/>
+                                        - BCA, silahkan pilih "Transfer Bank".<br/>- Bank lainnya, dapat menggunakan "Virtual Account" jika mempunyai account di bank tersebut. Jika tidak, pilih "Transfer Bank"</p>
+                                            <div>
+                                                <select name="bank_tujuan" id="bank_tujuan" class="form-control"
+                                                        autofocus="autofocus" required="required">
+                                                    <option value="">Pilih Bank</option>
+                                                    <t t-foreach="banks" t-as="bank">
+                                                        <option t-att-value="bank.name">
+                                                            <t t-esc="bank.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div> -->
+
+                                        <div class="col-xs-12" style="padding: 0px;">
+                                        <p style="font-size:12px;padding:0 20px;">- Bank Mandiri, silahkan pilih "Transfer Bank" atau "Virtual Account".<br/>
+                                        - BCA, silahkan pilih "Transfer Bank".<br/>- Bank lainnya, dapat menggunakan "Virtual Account" jika mempunyai account di bank tersebut. Jika tidak, pilih "Transfer Bank"</p>
+                                        <div class="col-sm-6" style="padding-left: 0px;">
+                                            <div class="wrap-input100 validate-input bg1">
+                                            <!-- <t t-foreach="metoda_pembayarans" t-as="metoda_pembayaran">
+                                                <t t-if="metoda_pembayaran.name=='Virtual Account'">
+                                                    <input type="text" name="metoda_pembayaran" id="metoda_pembayaran"
+                                                           t-att-value="str(metoda_pembayaran.id) + ' - ' + metoda_pembayaran.name"
+                                                           autocomplete="off"/>
+                                                </t>
+                                            </t> -->
+                                                <label for="metoda_pembayaran" class="o_default_snippet_text">Metoda Pembayaran</label>
+                                                <div>
+                                                    <select name="metoda_pembayaran" id="metoda_pembayaran" class="form-control"
+                                                            autofocus="autofocus" required="required">
+                                                        <t t-foreach="metoda_pembayarans" t-as="metoda_pembayaran">
+                                                            <option t-att-value="str(metoda_pembayaran.id)" t-att-selected="metoda_pembayaran.default">
+                                                                <t t-esc="metoda_pembayaran.name"/>
+                                                            </option>
+
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6" style="padding: 0px;">
+                                            <div class="wrap-input100 validate-input bg1">
+                                                <label for="bank_tujuan" class="o_default_snippet_text">Bank Tujuan</label>
+                                                <div>
+                                                    <select name="bank_tujuan" id="bank_tujuan" class="form-control"
+                                                            autofocus="autofocus" required="required">
+                                                        <t t-foreach="banks" t-as="bank">
+                                                            <!--<t t-if="bank.bic_va=='8703'">-->
+                                                            <!--<input type="text" name="bank_tujuan" id="bank_tujuan"
+                                                                   t-att-value="bank.name" autocomplete="off"/>-->
+                                                            <!--</t>-->
+                                                            <option t-att-value="bank.id">
+                                                                <t t-esc="bank.name"/>
+                                                            </option>
+
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                        
+                                        <div class="col-sm-12" style="padding: 0px;">
+                                            <div class="col-xs-6 hidden" style="padding-left: 0px;">
+                                                <div class="wrap-input100 validate-input bg1">
+                                                    <label for="mata_uang" class="o_default_snippet_text">Mata Uang</label>
+                                                    <div>
+                                                        <select name="mata_uang" id="mata_uang" class="form-control" autofocus="autofocus" required="required">
+                                                            <t  t-foreach="currencies" t-as="currency">
+                                                                <option t-att-value="currency.id"><t t-esc="currency.name + ' - ' + currency.symbol" /></option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 pr-0 pl-0" style="padding-bottom: 10px;">
+                                                <fieldset id="nominal_select">
+                                                    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+                                                        <input type="radio"  name="nominal1" id="nominal1" value="50000" autocomplete="off"/>
+                                                        <label>50.000</label>
+                                                    </label>
+                                                    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+                                                        <input type="radio" name="nominal1" id="nominal2" value="100000" autocomplete="off"/>
+                                                        <label>100.000</label>
+                                                    </label>
+                                                    <label class="radio_btn btn-secondary" style="margin-top:10px;">
+                                                        <input type="radio" name="nominal1" id="nominal3" value="150000" autocomplete="off"/>
+                                                        <label>150.000</label>
+                                                    </label>
+                                                </fieldset>
+                                            </div>
+                                            <br/>
+
+                                            <div class="col-xs-12" style="padding: 0px;">
+                                                <div class="wrap-input100 validate-input bg1">
+                                                    <label for="nominal" class="o_default_snippet_text">Nominal Rp.</label>
+                                                    <input class="input100" type="number" pattern="(d{3})([.])(d{2})" name="nominal" id="nominal" autofocus="autofocus" required="required"/>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+
+                                        <t  t-foreach="program_penyaluran" t-as="prog">
+                                            <div class="col-sm-12" style="padding: 0px;" t-if="prog.nominal_min > 0">
+                                                <div class="wrap-input100 validate-input bg1">
+                                                    <label for="idr_nominal" class="o_default_snippet_text">Minimum Donasi</label>
+                                                    <input class="input100" type="hidden" name="nominal_min" id="nominal_min" t-att-value="int(float(prog.nominal_min))"/>
+                                                    <br/>
+                                                    <t t-esc="prog.mata_uang.name"/>  <t t-esc="'{0:,}'.format(int(float(prog.nominal_min)))"/> 
+                                                </div>
+                                            </div>
+                                        </t>
+
+
+                                        <div class="wrap-input100 validate-input bg1" name="jemput_donasi_div" id="jemput_donasi_div" style="display:none">
+                                            <label for="jemput_donasi" class="o_default_snippet_text">Lokasi Jemput Donasi</label>
+                                            <input type="text" name="jemput_donasi" t-att-value="jemput_donasi" id="jemput_donasi" class="input100" autofocus="autofocus" />
+                                        </div>
+                                    </div>
+                            </div>
+                            <br/>
+                            <div class="col-sm-4" >
+                                <div class="col-xs-12" style="background-color: #f7f7f7;border-top-left-radius: 13px;
+            border-top-right-radius: 13px; border: 1px solid #e6e6e6;margin-bottom: 10px;">
+                                  <div class="hidden !important">
+            
+                                    <h3 class="text-center o_default_snippet_text">PROGRAM DONASI</h3>
+                                    <t t-set="akad_name" t-value="0"/>
+                                    <t t-set="akad_is_distribusi_manual" t-value="0"/>
+                                    <t t-set="inc" t-value="0"/>
+                                    <t  t-foreach="akad_donasis" t-as="akad">
+                                        <t t-set="inc" t-value="inc+1"/>
+                                        <t t-set="akad_nm" t-value="'akad_nm'+str(inc)"/>
+                                        <t t-set="is_distribusi_man" t-value="'is_distribusi_man'+str(inc)"/>
+                                        <input type="hidden" name="akad_name" t-att-value="akad.name" t-att-id="akad_nm"/>
+                                        <input type="hidden" name="akad_is_distribusi_manual" t-att-value="akad.is_distribusi_manual" t-att-id="is_distribusi_man"/>
+                                    </t>
+                                    
+                                    <div class="wrap-input100 input100-select bg1" name="distribusi_div" id="distribusi_div">
+                                        <label for="distribusi" class="o_default_snippet_text">Alokasi Donasi</label>
+                                        <div>
+
+                                            <select name="distribusi" id="distribusi" class="form-control" autofocus="autofocus" >
+                                                   <t  t-foreach="alokasi_donasies" t-as="alokasi_donasi">
+                                                       <option t-att-value="str(alokasi_donasi.id) + ' - ' + alokasi_donasi.name" t-att-selected="alokasi_donasi.default"><t t-esc="alokasi_donasi.name" /></option>
+                                                   </t>
+                                               </select>
+                                        </div>
+                                    </div>  
+                                    
+                                    <div class="wrap-input100 input100-select bg1" name="wilayah_div" id="wilayah_div">
+                                        <label for="wilayah" class="o_default_snippet_text">Wilayah</label>
+                                        <div>
+                                            <input type="text" name="wilayah" t-att-id="wilayah" class="form-control" t-att-value="program.wilayah_id.name"/>
+                                        </div>
+                                    </div>                              
+                                    
+                                    <div class="wrap-input100 validate-input bg1" style="background-color: #ffffff;" name="program_penyaluran_div" id="program_penyaluran_div">
+                                        <label for="program_penyaluran" class="o_default_snippet_text">Program Penyaluran</label>
+                                        <input type="text" t-att-id="program_penyaluran" class="form-control" name="program_penyaluran"  t-att-value="str(program.id)"/>
+                                    </div>
+                                  </div>
+                                    <h3 class="text-center o_default_snippet_text pt-1">Detail Program</h3>
+                                    <div class="wrap-input100 input100-select bg1" name="distribusi_div" id="distribusi_div">
+                                        <label class="o_default_snippet_text">Nama Program</label>
+                                        <div>
+                                            <h4><t t-esc="program.name"/></h4>
+                                        </div>
+                                        <label class="o_default_snippet_text">Pilar</label>
+                                        <div>
+                                            <h4><t t-esc="program.pilar_id.name"/></h4>
+                                        </div>
+                                        <label class="o_default_snippet_text">Wilayah</label>
+                                        <div>
+                                            <h4><t t-esc="program.wilayah_id.name"/></h4>
+                                        </div>
+                                        <label class="o_default_snippet_text">Tanggal</label>
+                                        <div>
+                                            <h4><t t-esc="program.mulai" t-options='{"widget": "date"}'/></h4>
+                                        </div>
+                                    </div>  
+                                    <div class="wrap-input100 input100-select" style="min-height:230px;border:0px;padding:0px;">
+                                        <img t-if="program[0].image"  t-field="program[0].image" class="pull-left" style="width:100%;border-radius: 13px;"/>
+                                    </div>  
+                                    
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-xs-12 pt-2" style="padding-bottom:10px;" >
+                            <input type="hidden" name="status_donasi" t-att-value="draft"/>
+                               <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                               <input type="hidden" name="redirect" t-att-value="redirect"/>
+                               <input type="hidden" name="token" t-att-value="token"/>
+                               <div class="clearfix oe_login_buttons">
+                                   <div class="col-md-8" >
+                                       <button id="form_button" name="form_button" type="submit" class="contact100-form-btn">Donasi</button>
+                                   </div>
+                               </div>
+                        </div>
+                        </form>
+                    </div>
+                    
+                </div>
+                <!-- END: content -->
+            </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
+

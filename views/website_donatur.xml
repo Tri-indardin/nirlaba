@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="donatur_page" >
+        <head>
+            <!-- <script src="/ekoziska/static/src/js/program.js" /> -->
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+        </head>
+
+        <t t-call="portal.frontend_layout">
+            <t t-set="title">Donasi Ku</t>
+            
+            <div id="wrap" class='container mt16 o_portal'>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead style="background-color:black;color:white;">
+                            <tr><!-- 
+                                <th>No Transaksi</th> -->
+                                <th>Tanggal</th>
+                                <!-- <th>Nama</th> -->
+                                <th>Akad Donasi</th>
+                                <th>Mata Uang</th>
+                                <th>nominal</th>
+                                <!-- <th>rate</th>
+                                <th>IDR nominal</th> -->
+                                <th>Bank Tujuan</th>
+                                <th>Rekening</th>
+                                <th>Program</th>
+                                <th>Tgl Bayar</th>
+                                <!-- <th>Tgl Akhir Bayar</th> -->
+                                <th>Qurban</th>
+                                <th>State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="donasis" t-as='don' >
+                                <tr>
+                                    <!-- <td><t t-esc="don.no_transaksi" /></td> -->
+                                    <td><t t-esc="don.tanggal" /></td>
+                                    <!-- <td><t t-esc="don.nama" /></td> -->
+                                    <td><t t-esc="don.akad_donasi_id.name" /></td>
+                                    <td><t t-esc="don.mata_uang.name" /></td>
+                                    <td><t t-esc="'{0:,}'.format(int(don.nominal))"/></td>
+                                    <!-- <td><t t-esc="don.rate" /></td>
+                                    <td><t t-esc="don.idr_nominal" /></td> -->
+                                    <td><t t-esc="don.bank_tujuan_id" /></td>
+                                    <td><t t-esc="don.akad_donasi_rekening_id" /></td>
+                                    <td><t t-if="don.program_penyaluran_id.name" t-esc="don.program_penyaluran_id.name" /></td>
+                                    <td><t t-esc="don.tanggal_bayar" /></td>
+                                    <!-- <td><t t-esc="don.tanggal_akhir_bayar" /></td> -->
+                                    <td><span t-if="don.hewan_qurban" t-field="don.hewan_qurban" class="o_not_editable" style="display:inline" t-field-options='{"widget": "image", "class": "img-circle o_author_avatar_little "}' /></td>
+                                    <td><t t-esc="don.state" /></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+
+
+    </template>
+
+
+</odoo>
+

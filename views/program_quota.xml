@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="program_quota_tree" model="ir.ui.view">
+            <field name="name">Program quota tree</field>
+            <field name="model">program.quota</field>
+            <field name="arch" type="xml">
+                <tree string="Program Quota" >
+                    <field name="id" invisible="1"/>
+                    <field name="name"/>
+                    <field name="quota"/>
+                    <field name="quantity_donasi"/>
+                    <field name="sisa_quota"/>
+                </tree>
+            </field>
+        </record>
+
+    <record id="program_quota_form" model="ir.ui.view">
+        <field name="name">Program quota form</field>
+        <field name="model">program.quota</field>
+        <field name="arch" type="xml">
+            <form string="Program Quota" >
+	            <sheet>
+	                <group>
+	                	<group>
+		                    <field name="id"/>
+		                    <field name="name"/>
+                            <field name="quota"/>
+                            <field name="quantity_donasi"/>
+                            <field name="sisa_quota"/>
+	                    </group>
+	                    <group></group>
+	                </group>
+	            </sheet>
+            </form>
+        </field>
+    </record>
+
+        <record id="action_program_quota" model="ir.actions.act_window">
+            <field name="name">Program Quota</field>
+            <field name="res_model">program.quota</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="program_quota_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_quota_tree" />
+            <field name="act_window_id" ref="action_program_quota" />
+        </record>
+
+        <record id="program_quota_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="program_quota_form" />
+            <field name="act_window_id" ref="action_program_quota" />
+        </record>
+
+        <menuitem id="action_program_quota_menu" name="Quota Program" parent="penyaluran_main_menu" sequence="50" action="action_program_quota"/>
+</odoo>
+        

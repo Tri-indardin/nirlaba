@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="donasi_receivable_tree" model="ir.ui.view">
+            <field name="name">Donasi tree</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <tree string="Donasi">
+                    <field name="tanggal"/>
+                    <field name="nama"/>
+                    <field name="telepon_donatur"/>
+                    <field name="akad_donasi_id"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="bank_tujuan_id"/>
+                    <field name="akad_donasi_rekening_id"/>
+                    <field name="tanggal_akhir_bayar" string="Expired Date"/>
+                    <field name="source"/>
+                    <field name="program_penyaluran_id"/>
+                    <!-- <field name="jns_qurban"/>
+                    <field name="product_qurban"/>
+                    <field name="val_qurban"/>
+                    <field name="jml_qurban"/>
+                    <field name="btk_qurban"/>
+                    <field name="kado"/> -->
+                    <field name="manual_reconcile"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="donasi_receivable_form" model="ir.ui.view">
+            <field name="name">Donasi form</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <!-- <field name="groups_id" eval="[(6, 0, [ref('group_zisindosat_admin')]),
+                                           (6, 0, [ref('group_zisindosat_admin_wilayah')]),
+                                           (6, 0, [ref('group_matahatimu_program')])]"/> -->
+            <field name="arch" type="xml">
+                <form string="Donasi" create="false" edit="false" delete="false">
+                    <header>
+                       <button name="open_reconcile" type="object" string="Manual Reconcile" class="oe_highlight" groups="" attrs="{'invisible': [('manual_reconcile', '=', False)]}" />
+                    </header>
+                
+                	<sheet>
+                		<div>
+                			<h2><field name="nama"/></h2>
+                		</div>
+                		<group>
+		                    <group>
+		                        <field name="no_transaksi"/>
+		                        <field name="tanggal"/>
+		                        <field name="donatur_id"/>
+		                        <field name="email_donatur"/>
+		                        <field name="telepon_donatur"/>
+		                        <field name="atas_nama"/>
+		                        <field name="akad_donasi_id"/>
+                                <field name="zakat_id"/>
+		                        <field name="mata_uang"/>
+		                        <field name="nominal"/>
+                                <field name="rate"/>
+                                <field name="idr_nominal"/>
+		                        <field name="validity"/>
+		                    </group>
+		                    <group>
+		                        <field name="metoda_pembayaran_id"/>
+		                        <field name="lokasi_jemput_zakat"/>
+		                        <field name="bank_tujuan_id"/>
+		                        <field name="nama_pemilik_rekening"/>
+		                        <field name="akad_donasi_rekening_id"/>
+		                        <field name="tanggal_bayar"/>
+		                        <field name="tanggal_akhir_bayar"/>
+		                        <!--<field name="tanggal_aktual_bayar"/>-->
+		                        <field name="alokasi_donasi_id"/>
+		                        <field name="program_penyaluran_id"/>
+		                        <field name="source"/>
+		                        <field name="state"/>
+                                <field name="manual_reconcile" attrs="{'invisible': [('manual_reconcile', '=', False)]}"/>
+		                    </group>
+	                    </group>
+                        <group>
+                            <field name="jns_qurban"/>
+                            <field name="product_qurban"/>
+                            <field name="val_qurban"/>
+                            <field name="jml_qurban"/>
+                            <field name="btk_qurban"/>
+                            <field name="kado"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record> 
+
+        <record id="view_donasi_receivable_search" model="ir.ui.view">
+            <field name="name">donasi_receivable.Search</field>
+            <field name="model">donasi.receivable.virtual.account</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Donasi">
+                    <field name="donatur_id" />
+                    <group>
+                        <filter string="Tanggal" name="tanggal" context="{'group_by':'tanggal'}"/>
+                        <filter string="Nama" name="donaturs_id" context="{'group_by':'donatur_id'}"/>
+                        <filter string="Akad Donasi" name="akad_donasi_id" context="{'group_by':'akad_donasi_id'}"/>
+                        <filter string="Bank" name="bank_tujuan_id" context="{'group_by':'bank_tujuan_id'}"/>
+                        <filter string="Source" name="source" context="{'group_by':'source'}"/>
+                        <filter string="Program" name="program_penyaluran_id" context="{'group_by':'program_penyaluran_id'}"/>
+                        <filter string="Status" name="state" context="{'group_by':'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_donasi_receivable" model="ir.actions.act_window">
+            <field name="name">Donasi Receivable</field>
+            <field name="res_model">donasi.receivable.virtual.account</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="search_view_id" ref="view_donasi_receivable_search"/>
+            <field name="context"></field>
+        </record>
+
+        <!-- <record id="donasi_receivable_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="donasi_receivable_tree" />
+            <field name="act_window_id" ref="action_donasi_receivable" />
+        </record>
+
+        <record id="donasi_receivable_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="donasi_receivable_form" />
+            <field name="act_window_id" ref="action_donasi_receivable" />
+        </record> -->
+
+        <menuitem id="action_donasi_receivable_menu" name="Rencana Donasi" parent="donasi_main_menu" sequence="20" action="action_donasi_receivable"/>
+
+</odoo>
+        

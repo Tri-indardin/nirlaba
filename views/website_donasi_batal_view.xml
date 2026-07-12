@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="donasi_batal" >
+        <t t-call="website.layout">
+            <div id="bd" class="cmspage3 cms-index-index cms-home-v3">
+                <div id="yt_wrapper">
+                    <div class="yt-slideshow">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <!-- BEGIN: content -->
+                            <div id="main_wrapper"  style="width:auto;margin:auto;padding: 10px 0;">
+                                <div class="container-fluid">
+                                    <div class="oe_website_login_container">
+                                        <p><t t-esc="jam()" /></p>
+                                        <h1>Batal Donasi</h1>
+                                        <p>Anda <t t-esc="donasis[0].nama"/> ( <t t-esc="donasis[0].email_donatur"/> ) melakukan pembatalan transaksi ( <t t-esc="donasis[0].akad_donasi_id.name" /> ) di zisindosat.</p>
+                                        
+                                        <form id="form_donasi_konfirmasi" role="form" action="/donasi_selesai" method="post" enctype="multipart/form-data">
+                                            
+                                            <input type="hidden" name="donasis" t-att-value="donasis"/>
+                                            <input type="hidden" name="donasis_id" t-att-value="donasis[0].id"/>
+
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="hidden" name="redirect" t-att-value="redirect"/>
+                                            <input type="hidden" name="token" t-att-value="token"/>
+                                            <div class="clearfix oe_login_buttons">
+                                                <button type="submit" class="btn btn-primary pull-left">Selesai</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END: content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
+

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="zisindosat_view_company_form" model="ir.ui.view">
+        <field name="name">res.company.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='social_media']" position="after">
+                <group string="Setting">
+                    <field name="tv_url"/>
+                    <field name="home_report_text"/>
+                    <field name="home_report_attach_url"/>
+                    <field name="home_report_video_url"/>
+                    <field name="video_url" readonly="1"/>
+                    <field name="beasiswa_show"/>
+                    <field name="qurban_show"/>
+                    <field name="hellobar_show"/>
+                    <field name="website_page_visit_count"/>
+                </group>
+            </xpath>
+            <field name="phone" position="after">
+                <field name="whatsapp"/>
+            </field>
+        </field>
+    </record>
+</odoo>

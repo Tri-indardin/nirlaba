@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="donasi_reconcile_bank_tree" model="ir.ui.view">
+            <field name="name">Donasi Reconcile tree</field>
+            <field name="model">donasi.reconcile</field>
+            <field name="arch" type="xml">
+                <tree string="Donasi Reconcile">
+                    <field name="number"/>
+                    <field name="waktu_transaksi"/>
+                    <field name="referensi"/>
+                    <field name="nama_pengirim"/>
+                    <field name="bank_pengirim"/>
+                    <field name="nama_penerima"/>
+                    <field name="bank_penerima"/>
+                    <field name="deskripsi"/>
+                    <field name="debet" widget='monetary'/>
+                    <field name="kredit" widget='monetary'/>
+                    <field name="saldo_riil" widget='monetary'/>
+                    <field name="kode"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="donasi_reconcile_bank_form" model="ir.ui.view">
+            <field name="name">Donasi Reconcile tree</field>
+            <field name="model">donasi.reconcile</field>
+            <field name="arch" type="xml">
+                <form string="Donasi Reconcile">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="number"/>
+                                <field name="waktu_transaksi"/>
+                                <field name="referensi"/>
+                                <field name="nama_pengirim"/>
+                                <field name="bank_pengirim"/>
+                                <field name="nama_penerima"/>
+                                <field name="bank_penerima"/>
+                                <field name="deskripsi"/>
+                            </group>
+                            <group>
+                                <field name="debet" widget='monetary'/>
+                                <field name="kredit" widget='monetary'/>
+                                <field name="saldo_riil" widget='monetary'/>
+                                <field name="kode"/>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- <record id="donasi_form" model="ir.ui.view">
+            <field name="name">Donasi form</field>
+            <field name="model">donasi</field>
+            <field name="arch" type="xml">
+                <form string="Donasi">
+                	<sheet>
+                		<div>
+                			<h2><field name="nama"/></h2>
+                		</div>
+                		<group>
+		                    <group>
+		                        <field name="no_transaksi"/>
+		                        <field name="tanggal"/>
+		                        <field name="donatur_id"/>
+		                        <field name="email_donatur"/>
+		                        <field name="telepon_donatur"/>
+		                        <field name="atas_nama"/>
+		                        <field name="akad_donasi_id"/>
+                                <field name="zakat_id"/>
+		                        <field name="mata_uang"/>
+		                        <field name="nominal"/>
+                                <field name="rate"/>
+                                <field name="idr_nominal"/>
+                                <field name="va_fee"/>
+                                <field name="net_nominal"/>
+		                        <field name="validity"/>
+		                    </group>
+		                    <group>
+		                        <field name="metoda_pembayaran_id"/>
+		                        <field name="lokasi_jemput_zakat"/>
+		                        <field name="bank_tujuan_id"/>
+		                        <field name="nama_pemilik_rekening"/>
+		                        <field name="akad_donasi_rekening_id"/>
+		                        <field name="tanggal_bayar"/>
+		                        <field name="tanggal_akhir_bayar"/>
+		                        <field name="alokasi_donasi_id"/>
+		                        <field name="program_penyaluran_id"/>
+                                <field name="source"/>
+		                        <field name="state"/>
+		                    </group>
+	                    </group>
+                        <group>
+                            <field name="jns_qurban"/>
+                            <field name="product_qurban"/>
+                            <field name="val_qurban"/>
+                            <field name="jml_qurban"/>
+                            <field name="btk_qurban"/>
+                            <field name="kado"/>
+                            <field name="hewan_qurban"  widget="image" class="oe_left oe_avatar" style="padding-right:10px;"/>
+                        </group>
+                    </sheet>
+                </form>
+                
+            </field>
+        </record> -->
+
+        <!-- <record id="view_donasi_search" model="ir.ui.view">
+            <field name="name">donasi.Search</field>
+            <field name="model">donasi</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Donasi">
+                    <field name="donatur_id" />
+                    <filter domain="[('state','=','paid')]" string="Paid" name="paid"/>
+                    <filter domain="[('state','=','confirm')]" string="Confirm" name="confirm"/>
+                    <filter domain="[('state','=','draft')]" string="Draft" name="draft"/>
+                    <filter domain="[('state','=','cancel')]" string="Cancel" name="cancel"/>
+                    <group>
+                        <filter string="Tanggal" name="tanggal" context="{'group_by':'tanggal:day'}"/>
+                        <filter string="Bulan" name="bulan" context="{'group_by':'tanggal:month'}"/>
+                        <filter string="Tahun" name="tahun" context="{'group_by':'tanggal:year'}"/>
+
+                        <filter string="Tanggal Bayar" name="tanggal_bayar" context="{'group_by':'tanggal_bayar:day'}"/>
+                        <filter string="Bulan Bayar" name="bulan_bayar" context="{'group_by':'tanggal_bayar:month'}"/>
+                        <filter string="Tahun Bayar" name="tahun_bayar" context="{'group_by':'tanggal_bayar:year'}"/>
+
+                        <filter string="Nama" name="donaturs_id" context="{'group_by':'donatur_id'}"/>
+                        <filter string="Akad Donasi" name="akad_donasi_id" context="{'group_by':'akad_donasi_id'}"/>
+                        <filter string="Bank" name="bank_tujuan_id" context="{'group_by':'bank_tujuan_id'}"/>
+                        <filter string="Source" name="source" context="{'group_by':'source'}"/>
+                        <filter string="Program" name="program_penyaluran_id" context="{'group_by':'program_penyaluran_id'}"/>
+                        <filter string="Status" name="state" context="{'group_by':'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record> -->
+
+        <record id="action_donasi_reconcile_bank" model="ir.actions.act_window">
+            <field name="name">Reconcile</field>
+            <field name="res_model">donasi.reconcile</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <!-- <field name="search_view_id" ref="view_donasi_search"/> -->
+            <!-- <field name="context">{'search_default_paid':1}</field> -->
+        </record>
+
+        <!-- <record id="donasi_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="donasi_tree" />
+            <field name="act_window_id" ref="action_donasi" />
+        </record> -->
+
+        <!-- <record id="donasi_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="donasi_form" />
+            <field name="act_window_id" ref="action_donasi" />
+        </record> -->
+
+        <menuitem id="action_reconcile_menu" name="Reconcile" parent="donasi_main_menu" sequence="22" action="action_donasi_reconcile_bank"/>
+
+
+</odoo>
+        

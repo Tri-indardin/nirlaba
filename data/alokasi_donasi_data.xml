@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo >
+<data noupdate="1">
+    <record model="ekoziska.alokasi.donasi" id="alokasi_donasi_zisindosat_1">
+        <field name="name">Alokasi Oleh ZIS Indosat</field>
+        <field name="default">1</field>
+        <field name="active">1</field>
+    </record>
+    <record model="ekoziska.alokasi.donasi" id="alokasi_donasi_manual_2">
+        <field name="name">Alokasi Manual</field>
+        <field name="default">0</field>
+        <field name="active">1</field>
+    </record>
+</data>
+</odoo>

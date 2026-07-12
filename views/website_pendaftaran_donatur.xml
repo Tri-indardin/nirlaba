@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <template id="daftar_donatur" >
+        <head>
+            <script src="/ekoziska/static/src/js/tambah_program.js" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+            <script src="https://www.googletagmanager.com/gtag/js?id=AW-812217189"></script>
+            <script>
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              gtag('config', 'AW-812217189');
+            </script>
+        </head>
+
+        <t t-call="website.layout">
+            <t t-set="title">Form Pendaftaran Donatur</t>
+            
+            
+            <div class="oe_structure" >
+                <div class="container" style="padding: 10px 0 0 0;">
+
+                    <form id="form_member" role="form" action="/register_donatur" method="post"
+                          enctype="multipart/form-data">
+
+                        <div class="container mb-3 mt-3" style="background:#FFF;border-radius:5px;max-width:900px;">
+                            <p><center><h3>Form Pendaftaran Donatur</h3></center></p>
+                            <div class="form-group field-name">
+                                <br/>
+                                <div class="form-group field-name col-sm-12" >
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="nik" class="control-label">NIK</label>
+                                        <input type="text" placeholder="" name="nik" id="nik" class="form-control"
+                                               autofocus="autofocus" required="required"/>
+                                    </div>
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="nama" class="control-label">Nama *</label>
+                                        <input type="text" placeholder="Nama" name="nama" id="nama"
+                                           class="form-control" autofocus="autofocus" required="required"/>
+                                    </div>
+                                </div>
+                                <div class="form-group field-name col-sm-12">
+                                    <label for="alamat" class="control-label">Alamat</label>
+                                        <textarea placeholder="" name="alamat" id="alamat"
+                                               class="form-control" autofocus="autofocus" required="required"/>
+                                </div>
+
+                                <div class="form-group field-name col-sm-12" >
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="no_tlp" class="o_default_snippet_text">Telepone</label>
+                                        <input type="number" placeholder="" name="no_tlp" id="no_tlp"
+                                               class="form-control" autofocus="autofocus" required="required"/>
+                                    </div>
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="email" class="o_default_snippet_text">Email</label>
+                                        <input type="text" placeholder="" name="email" id="email"
+                                               class="form-control" autofocus="autofocus" required="required"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group field-name col-sm-12" >
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="npwp" class="o_default_snippet_text">NPWP</label>
+                                        <input type="text" placeholder="" name="npwp" id="npwp"
+                                               class="form-control" autofocus="autofocus" required="required"/>
+                                    </div>
+                                    <div class="col-sm-6" style="padding-left:0;">
+                                        <label for="pekerjaan" class="control-label">Pekerjaan *</label>
+                                        <input type="text" placeholder="pekerjaan" name="pekerjaan" id="pekerjaan"
+                                               class="form-control" autofocus="autofocus" required="required"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12" style="padding-bottom:20px;">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="redirect" t-att-value="redirect"/>
+                                <input type="hidden" name="token" t-att-value="token"/>
+                                <div class="clearfix oe_login_buttons">
+                                    <div class="col-md-4">
+                                        <button id="form_button" type="submit" class="contact100-form-btn">Kirim
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div> 
+        </t>
+    </template>
+
+    <template id="donatur_confirm" >
+            <head>
+                <script src="/ekoziska/static/src/js/tambah_program.js" />
+                <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+                <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+                <script src="https://www.googletagmanager.com/gtag/js?id=AW-812217189"></script>
+                <script>
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+
+                  gtag('config', 'AW-812217189');
+                </script>
+            </head>
+
+            <t t-call="website.layout">
+                <t t-set="title">Donatur Confirmasi</t>
+                <div class="oe_structure" >
+                    <div class="container" style="padding: 10px 0 0 0;">
+                        
+                        <center>
+                            <div class="col-md-12 mb-3" style="background:#FFF;border-radius:5px;text-align:center;">
+                                <div class="form-group field-name">
+                                    <br/>
+                                    <p>Pendaftaran Donatur Behasil</p>
+                                    <br/>
+                                    
+                                </div>
+                                <div style="padding:20px;">
+                                    <a href='/' title='Donasi' style='padding:10px 20px;background-color:#f0ba30;border-radius:10px;color:white;text-decoration:none;'>OK</a>
+                                    <br/>
+                                </div>
+                            </div>
+                        </center>
+                    </div>
+                </div> 
+            </t>
+        </template>
+
+
+</odoo>
+

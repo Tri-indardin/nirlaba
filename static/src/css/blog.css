@@ -1,0 +1,6 @@
+.website_blog .o_blog_cover_container.cover_footer {
+    max-height: 250px!important;
+    min-height: 200px!important;
+    background-color: #B8B8B8;
+    cursor: pointer;
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="transaksi_payable_program_penyaluran_tree" model="ir.ui.view">
+            <field name="name">Distribui Dana tree</field>
+            <field name="model">transaksi.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Distribusi Dana" >
+                    <field name="no_transaksi"/>
+                    <field name="program_penyaluran_id"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_transaksi_payable_program_penyaluran" model="ir.actions.act_window">
+            <field name="name">Distribusi Dana</field>
+            <field name="res_model">transaksi.penyaluran</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="transaksi_payable_program_penyaluran_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="transaksi_payable_program_penyaluran_tree" />
+            <field name="act_window_id" ref="action_transaksi_payable_program_penyaluran" />
+        </record>
+
+        <record id="transaksi_payable_program_penyaluran_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="act_window_id" ref="action_transaksi_payable_program_penyaluran" />
+        </record>
+
+        <menuitem id="action_transaksi_payable_program_penyaluran_menu" name="Distribusi Dana" parent="distribusi_main_menu" sequence="30" action="action_transaksi_payable_program_penyaluran"/>
+
+</odoo>
+        

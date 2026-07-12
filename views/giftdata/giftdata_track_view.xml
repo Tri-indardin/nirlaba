@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="giftdata_track_form_view" model="ir.ui.view">
+      <field name="name">giftdatatrack.form</field>
+      <field name="model">giftdata_track</field>
+      <field name="arch" type="xml">
+        <form string="giftdata Track" create="false" edit="false">
+          <group>
+            <field name="model_id"/>
+            <field name="mobile_no"/>
+            <field name="response_id"/>
+            <field name="gateway_id"/>
+          </group>
+        </form>
+      </field>
+    </record>
+
+    <record id="giftdata_track_tree_view" model="ir.ui.view">
+      <field name="name">giftdatatrack.list</field>
+      <field name="model">giftdata_track</field>
+      <field name="arch" type="xml">
+        <tree string="giftdata Track" default_order="create_date desc" create="false" edit="false">
+          <field name="model_id"/>
+          <field name="mobile_no"/>
+          <field name="response_id"/>
+          <field name="gateway_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="giftdata_track_search" model="ir.ui.view">
+            <field name="name">giftdata_track.Search</field>
+            <field name="model">giftdata_track</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Giftdata">
+                    <field name="model_id"/>
+                    <field name="mobile_no"/>
+                    <field name="response_id"/>
+                    <field name="gateway_id"/>
+                    <group>
+                        <filter string="model" name="model_id" context="{'group_by':'model_id'}"/>
+                        <filter string="mobile" name="mobile_no" context="{'group_by':'mobile_no'}"/>
+                        <filter string="gateway" name="gateway_id" context="{'group_by':'gateway_id'}"/>
+                        <filter string="response" name="response_id" context="{'group_by':'response_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+    <record id="action_giftdata_track" model="ir.actions.act_window">
+      <field name="name">Giftdata Track</field>
+      <field name="res_model">giftdata_track</field>
+      <field name="view_mode">tree,form</field>
+      <!-- <field name="search_view_id" ref="giftdata_track_search"/> -->
+      <field name="context">{}</field>
+      <field name="help">use for send giftdata</field>
+    </record>
+    <menuitem action="action_giftdata_track" id="menu_action_giftdata_track" parent="base.send_giftdata" sequence="10" />
+  </data>
+</odoo>

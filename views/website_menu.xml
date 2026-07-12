@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="top_tentang_kami" model="website.menu">
+            <field name="name">Tentang Kami</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">30</field>
+        </record>
+
+                <record id="menu_latar_belakang" model="website.menu">
+                    <field name="name">Latar Belakang</field>
+                    <field name="url">/latar-belakang</field>
+                    <field name="parent_id" ref="top_tentang_kami"/>
+                    <field name="sequence" type="int">32</field>
+                </record>
+
+
+        <record id="top_menu_utama" model="website.menu">
+            <field name="name">Menu Utama</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">51</field>
+        </record>
+
+                <record id="menu_tabungan_qurban" model="website.menu">
+                    <field name="name">Tabungan Qurban</field>
+                    <field name="url">/tabungan_qurban</field>
+                    <field name="parent_id" ref="top_menu_utama"/>
+                    <field name="sequence" type="int">52</field>
+                </record>
+
+                <record id="menu_pendaftaran_donatur_all" model="website.menu">
+                    <field name="name">Pendataran Donatur</field>
+                    <field name="url">/pendaftaran_donatur</field>
+                    <field name="parent_id" ref="top_menu_utama"/>
+                    <field name="sequence" type="int">53</field>
+                </record>
+
+                <record id="menu_bank_transfer" model="website.menu">
+                    <field name="name">Cara Transfer Bank</field>
+                    <field name="url">/bank_transfer</field>
+                    <field name="parent_id" ref="top_menu_utama"/>
+                    <field name="sequence" type="int">54</field>
+                </record>
+
+                <!-- <record id="menu_konsultasi" model="website.menu">
+                    <field name="name">Konsultasi</field>
+                    <field name="url">/forum/bantuan-1</field>
+                    <field name="parent_id" ref="top_menu_utama"/>
+                    <field name="sequence" type="int">55</field>
+                </record>     
+
+                <record id="menu_dokumen" model="website.menu">
+                    <field name="name">Dokumen</field>
+                    <field name="url">/slides/public-channel-1</field>
+                    <field name="parent_id" ref="top_menu_utama"/>
+                    <field name="sequence" type="int">56</field>
+                </record> -->
+
+        <record id="top_menu_program" model="website.menu">
+            <field name="name">Program</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">134</field>
+        </record>
+
+                <record id="menu_layanan_pendaftaran_pilar_1" model="website.menu">
+                    <field name="name">Pilar I - Pendidikan</field>
+                    <field name="url">/pilar/1</field>
+                    <field name="parent_id" ref="top_menu_program"/>
+                    <field name="sequence" type="int">135</field>
+                </record>
+                
+
+                <record id="menu_layanan_pendaftaran_pilar_2" model="website.menu">
+                    <field name="name">Pilar II - Kesehatan</field>
+                    <field name="url">/pilar/2</field>
+                    <field name="parent_id" ref="ekoziska.top_menu_program"/>
+                    <field name="sequence" type="int">136</field>
+                </record>
+
+                <record id="menu_layanan_pendaftaran_pilar_3" model="website.menu">
+                    <field name="name">Pilar III - Ekonomi</field>
+                    <field name="url">/pilar/3</field>
+                    <field name="parent_id" ref="top_menu_program"/>
+                    <field name="sequence" type="int">137</field>
+                </record>
+
+                <record id="menu_layanan_pendaftaran_pilar_4" model="website.menu">
+                    <field name="name">Pilar IV - Dakwah</field>
+                    <field name="url">/pilar/4</field>
+                    <field name="parent_id" ref="top_menu_program"/>
+                    <field name="sequence" type="int">138</field>
+                </record>
+
+                <record id="menu_layanan_pendaftaran_pilar_5" model="website.menu">
+                    <field name="name">Pilar V - Sosial Kemanusiaan</field>
+                    <field name="url">/pilar/5</field>
+                    <field name="parent_id" ref="top_menu_program"/>
+                    <field name="sequence" type="int">139</field>
+                </record>
+
+                <record id="menu_program_all" model="website.menu">
+                    <field name="name">Semua Program</field>
+                    <field name="url">/program_all</field>
+                    <field name="parent_id" ref="top_menu_program"/>
+                    <field name="sequence" type="int">140</field>
+                </record>
+
+        
+    </data>
+</odoo>
+

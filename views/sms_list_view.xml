@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <!-- <record id="sms_list_form_view" model="ir.ui.view">
+      <field name="name">sms_list.form</field>
+      <field name="model">sms.sms</field>
+      <field name="arch" type="xml">
+        <form string="SMS List">
+          <group>
+            <field name="name"/>
+            <field name="telepon_donatur"/>
+          </group>
+        </form>
+      </field>
+    </record>
+
+    <record id="sms_list_tree_view" model="ir.ui.view">
+      <field name="name">sms_list.tree</field>
+      <field name="model">sms.sms</field>
+      <field name="arch" type="xml">
+        <tree string="SMS List">
+            <field name="name"/>
+            <field name="telepon_donatur"/>
+        </tree>
+      </field>
+    </record> -->
+
+
+    <record id="action_sms_list" model="ir.actions.act_window">
+      <field name="name">SMS List</field>
+      <field name="res_model">sms.sms</field>
+      <!-- <field name="view_type">form</field> -->
+      <field name="view_mode">tree,form</field>
+      <field name="context">{}</field>
+    </record>
+    <menuitem action="action_sms_list" id="menu_action_sms_list" parent="base.send_sms" sequence="11" />
+  </data>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<template id="tabungan_qurban_page" >
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+			<script src="/ekoziska/static/src/js/zis_iuran.js" />
+        </head>
+        <t t-call="website.layout">
+            <t t-set="title">TABUNGAN QURBAN</t>
+            <div id="wrap">
+            <div class="oe_structure">
+                <!-- BEGIN: content -->
+                <div class="container">
+                    <div class="row">
+						<form id="form_member" role="form" action="/pembayaran_tabungan_qurban" method="post"
+							  enctype="multipart/form-data">
+							  
+							<!-- <t t-if="members" > -->
+								<div class="col-sm-12 pt-3 text-center">
+									<p><b>* TABUNGAN QURBAN *</b></p>
+								</div>
+								<div class="col-sm-8">
+									<div class="form-group field-name">
+										<br/>
+
+								            <input type="hidden" name="mata_uang" t-att-value="currencies.id" id="mata_uang"  />
+								            <input type="hidden" name="metoda_pembayaran" t-att-value="metoda_pembayarans.id" id="metoda_pembayaran"  />
+								            <input type="hidden" name="validity" t-att-value="metoda_pembayarans.transfer_validity" id="validity"  />
+								            <input type="hidden" name="ad" t-att-value="akad_donasis.id" id="ad"  />
+								            
+								            <div class="form-group field-name col-sm-6">
+								                <label for="nama" class="control-label">Nama</label>
+								                <input type="text" placeholder="Nama Anda, sesuai identitas" name="nama" id="nama" class="form-control" style="background:#FFF;" autofocus="autofocus" required="required" />
+								            </div>
+								            <div class="form-group field-name col-sm-6">
+								                <label for="email" class="control-label">Email *</label>
+								                <input type="text" placeholder="Email Anda" name="email"  id="email" class="form-control" style="background:#fff" autofocus="autofocus" required="required"/>
+								            </div>
+								            <div class="form-group field-name col-sm-6">
+								                <label for="mata_uang" class="o_default_snippet_text">Bank Tujuan</label>
+												<div>
+													<select name="bank_tujuan" id="bank_tujuan" class="form-control" style="background:#FFF;"
+															autofocus="autofocus" required="required">
+														<option value="">Pilih Bank</option>
+														<t t-foreach="banks" t-as="bank">
+															<option t-att-value="bank.name">
+																<t t-esc="bank.name"/>
+															</option>
+															
+														</t>
+													</select>
+												</div>
+								            </div>
+								            <div class="form-group field-name col-sm-6">
+								                <label for="email" class="control-label">Nominal</label>
+								                <input type="number"  name="nominal"  id="nominal" t-att-value="nominals" class="form-control" style="background:#fff" autofocus="autofocus" />
+								            </div>
+									</div>
+								</div>
+					            <br/>
+
+								<div class="col-sm-8" style="padding-bottom:10px;">
+									<input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+									<input type="hidden" name="redirect" t-att-value="redirect"/>
+									<input type="hidden" name="token" t-att-value="token"/>
+									<div class="clearfix oe_login_buttons">
+										<div class="col-sm-6" >
+											<button id="form_button" type="submit" class="contact100-form-btn">Kirim
+											</button>
+										</div>
+									</div>
+								</div>
+
+						</form>
+                    </div>
+                    
+                </div>
+                <!-- END: content -->
+            </div>
+            </div>
+        </t>
+    </template>
+</odoo>
+

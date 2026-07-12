@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="anggota_page" >
+        <head>
+            <!-- <script src="/ekoziska/static/src/js/program.js" /> -->
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+        </head>
+
+        <t t-call="portal.frontend_layout">
+            <t t-set="title">Keanggotaan</t>
+            <div class="container mb64">
+                <div class="row mt-4">
+                    <t t-foreach="members" t-as='mem' >
+                        <div class="form-group field-name col-sm-12">
+                            <div class="form-group field-name col-sm-12 text-center">
+                                <table style="width:300px;border: 1px solid silver;" border="0">
+                                    <tr>
+                                        <td class="text-center pt-1">
+                                            <b>Kartu Tanda Anggota</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center pb-3">
+                                            <b>Muhammadiyah</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">
+                                            <span t-field="mem.qr" t-field-options='{"widget": "image", "style":"width: 200px; margin-right: 10px; display:inline"}' />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center pt-3">
+                                            <b><t t-esc="mem.kam" /></b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center pt-1 pb-3">
+                                            <b><t t-esc="mem.name" /></b>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>
+

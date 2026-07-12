@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="prospek_tree" model="ir.ui.view">
+            <field name="name">Prospek tree</field>
+            <field name="model">ekoziska.prospek</field>
+            <field name="arch" type="xml">
+                <tree string="Pendaftaran Donatur" >
+                    <field name="name"/>
+                    <field name="number"/>
+                    <field name="phone"/>
+                    <field name="operator_pre"/>
+                    <field name="operator"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="prospek_form" model="ir.ui.view">
+            <field name="name">Prospek Form</field>
+            <field name="model">ekoziska.prospek</field>
+            <field name="arch" type="xml">
+                <form string="Pendaftaran Donatur" >
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="number"/>
+                            <field name="phone"/>
+                            <field name="operator_pre"/>
+                            <field name="operator"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_prospek" model="ir.actions.act_window">
+            <field name="name">Prospek</field>
+            <field name="res_model">ekoziska.prospek</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- <record id="prospek_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="prospek_tree" />
+            <field name="act_window_id" ref="action_prospek" />
+        </record>
+
+        <record id="prospek_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="prospek_form" />
+            <field name="act_window_id" ref="action_prospek" />
+        </record> -->
+
+        <menuitem id="action_prospek_menu" name="Prospek" parent="donasi_main_menu" sequence="32" action="action_prospek" groups="base.group_system"/>
+
+</odoo>
+        

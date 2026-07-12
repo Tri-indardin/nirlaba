@@ -1,0 +1,47 @@
+
+.o-app-name {
+    color: #000000!important;
+    font-size: 15px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.o_menu_apps .dropdown-menu.show {
+    background: url(/dashboard);
+    background-origin: border-box;
+    background-size: cover;
+    height: calc(100vh);
+    max-height: calc(100vh);
+    border-top: 46px solid transparent;
+    top: 45px!important;
+}
+
+
+.o_main_navbar {
+    background-color: #d20d0d;
+    border-bottom: 1px solid #d20d0d;
+}
+
+.o_main_navbar > ul > li > a:hover {
+    background-color: #fdd011;
+    color:#000;         
+}
+
+.o_main_navbar > a:hover {
+    background-color: #fdd011 !important;
+    color:#000 !important;
+}
+
+
+.o_main_navbar .show .dropdown-toggle {
+    background-color: #fdd011;
+    color:#000;
+}
+
+
+/*.o_main_navbar .dropdown-menu.show {
+    background-color: #fdd011;
+    color:#000;
+}*/

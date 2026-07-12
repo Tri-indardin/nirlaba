@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="category_zis" model="ir.module.category">
+        <field name="name">Security Level</field>
+    </record>
+
+    <record id="group_zis_donatur" model="res.groups">
+        <field name="name">Donatur</field>
+        <field name="category_id" ref="category_zis"/>
+        <field name="comment">the user will be able login as donatur.</field>
+    </record>
+
+    <record id="group_zis_admin_wilayah" model="res.groups">
+        <field name="name">Admin zis Wilayah</field>
+        <field name="category_id" ref="category_zis"/>
+        <!-- <field name="implied_ids" eval="[(4, ref('group_zis_donatur')),(4, ref('base.group_user'))]"/> -->
+        <!-- <field name="menu_access" eval="[(4, ref('ekoziska.donasi_main_menu')),
+                                        (4, ref('ekoziska.action_donasi_menu')),
+                                        (4, ref('ekoziska.penyaluran_main_menu')),
+                                        (4, ref('ekoziska.action_program_penyaluran_menu')),
+                                        (4, ref('ekoziska.action_program_zakat_menu')),
+                                        (4, ref('ekoziska.menu_website_blog_root2')),
+                                        (4, ref('ekoziska.menu_blog_zis')),
+                                        (4, ref('ekoziska.iuran_main_menu'))]"/> -->
+        <field name="comment">the user will be able login as Admin Wilayah.</field>
+    </record>
+
+    
+
+    <!-- <record id="view_blog2" model="ir.rule">
+        <field name="name">Menampilkan blog Berdasarkan Wilayah</field>
+        <field name="model_id" ref="website_blog.model_blog_post"/>
+        <field name="domain_force">[('blog_id.id','=',user.wilayah.id)]</field>
+        <field name="groups" eval="[(4, ref('ekoziska.group_zisindosat_admin_wilayah'))]"/>
+    </record> -->
+
+<!--     <record id="view_blog_user" model="ir.rule">
+        <field name="name">Menampilkan blog Berdasarkan User</field>
+        <field name="model_id" ref="website_blog.model_blog_post"/>
+        <field name="domain_force">[('create_uid.id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('ekoziska.group_zisindosat_admin'))]"/>
+    </record> -->
+
+    <!-- <record id="view_program_user" model="ir.rule">
+        <field name="name">Menampilkan Program Berdasarkan User</field>
+        <field name="model_id" ref="ekoziska.model_program_penyaluran"/>
+        <field name="domain_force">[('create_uid.id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('ekoziska.group_zisindosat_admin_wilayah')),(4, ref('ekoziska.group_matahatimu_program'))]"/>
+    </record> -->
+
+    <record id="group_zisindosat_admin" model="res.groups">
+        <field name="name">Admin</field>
+        <field name="category_id" ref="category_zis"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">the user will have an access to Publish Blog.</field>
+        <!-- <field name="menu_access" eval="[(4, ref('ekoziska.donasi_main_menu')),
+                                         (4, ref('ekoziska.action_donasi_menu')),
+                                         (4, ref('ekoziska.penyaluran_main_menu')),
+                                         (4, ref('ekoziska.action_program_penyaluran_menu')),
+                                         (4, ref('ekoziska.menu_website_blog_root2')),
+                                         (4, ref('ekoziska.menu_blog_zis_admin')),
+                                         (4, ref('ekoziska.menu_blog_matahatimu_admin')),
+                                         (4, ref('action_program_zakat_menu')),
+                                        (4, ref('ekoziska.iuran_main_menu'))]"/> -->
+        <!-- <field name="users" eval="[(4, ref('base.user_root'))]"/> -->
+    </record>
+
+    <record id="category_member" model="ir.module.category">
+        <field name="name">Member</field>
+    </record>
+
+    <!-- <record id="group_member_muhammadiah" model="res.groups">
+        <field name="name">Muhammadiah</field>
+        <field name="category_id" ref="category_member"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">the user will be able login as member Muhammadiah.</field>
+    </record> -->
+
+
+</odoo>

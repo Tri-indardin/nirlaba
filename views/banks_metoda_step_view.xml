@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="banks_metoda_tree" model="ir.ui.view">
+            <field name="name">Metoda bayar tree</field>
+            <field name="model">bank.metoda</field>
+            <field name="arch" type="xml">
+                <tree string="Cara Pembayaran" >
+                    <field name="metoda_id"/>
+                    <field name="bank_id"/>
+                    <field name="metoda_bayar" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="banks_metoda_form" model="ir.ui.view">
+            <field name="name">Metoda bayar form</field>
+            <field name="model">bank.metoda</field>
+            <field name="arch" type="xml">
+                <form string="Cara Pembayaran" create="true" edit="true" delete="true">
+                	<sheet>
+                        <!-- <div>
+                            <field name="bank_logo" widget="image" class="oe_left oe_avatar" nolabel="1" style="padding-right:10px;"/>
+                        </div> -->
+                		<group>
+                            <field name="image" class="oe_left oe_avatar"/>
+                            <field name="bank_id"/>
+                            <field name="metoda_id"/>
+                            <field name="metoda_bayar" />
+                            <field name="diskripsi" />
+                            <!-- <field name="metoda_line" /> -->
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_banks_metoda_search" model="ir.ui.view">
+            <field name="name">Banks Search</field>
+            <field name="model">bank.metoda</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Metoda Pembayaran">
+                    <group>
+                        <filter string="Metoda Pembayaran" name="metoda_pembayaran" context="{'group_by':'metoda_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_banks_metoda" model="ir.actions.act_window">
+            <field name="name">Cara Pembayaran</field>
+            <field name="res_model">bank.metoda</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="search_view_id" ref="view_banks_metoda_search"/>
+            <field name="context">{'search_default_metoda_pembayaran':1}</field>
+        </record>
+
+        <record id="banks_metoda_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="banks_metoda_tree" />
+            <field name="act_window_id" ref="action_banks_metoda" />
+        </record>
+
+        <record id="banks_metoda_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="banks_metoda_form" />
+            <field name="act_window_id" ref="action_banks_metoda" />
+        </record>
+
+        <menuitem id="action_banks_metoda_menu" name="Cara Pembayaran" parent="bank_menu" sequence="20" action="action_banks_metoda"/>
+
+</odoo>
+

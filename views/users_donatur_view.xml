@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--delete id="auth_signup.default_template_user" model="res.users"/-->
+    <!-- <record id="auth_signup.default_template_user" model="res.users">
+        <field name="name">Donatur Template User</field>
+        <field name="login">portaltemplate</field>
+        <field name="active" eval="False"/>
+        <field name="groups_id" eval="[(6, 0,  [ref('base.group_portal')])]"/>
+    </record> -->
+    
+    
+        <record id="users_donatur_tree" model="ir.ui.view">
+            <field name="name">Donatur tree</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <tree string="Users Donatur" create='false'>
+                    <field name="name"/>
+                    <field name="login"/>
+                    <field name="is_donatur"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_users_donatur" model="ir.actions.act_window">
+            <field name="name">Donatur</field>
+            <field name="res_model">res.users</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <record id="users_donatur_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="users_donatur_tree" />
+            <field name="act_window_id" ref="action_users_donatur" />
+        </record>
+
+        <record id="users_donatur_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="act_window_id" ref="action_users_donatur" />
+        </record>
+ 
+        <menuitem id="action_users_donatur_menu" name="Users Donatur" parent="donasi_main_menu" sequence="30" action="action_users_donatur" groups="base.group_system"/>
+
+</odoo>
+        

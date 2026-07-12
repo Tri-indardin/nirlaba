@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+      <!-- <record id="send_sms_form_view" model="ir.ui.view">
+          <field name="name">smssend.form</field>
+          <field name="model">send_sms</field>
+          <field name="arch" type="xml">
+            <header>
+                <button string="Send SMS" name="action_send_sms" states="draft"  type="object" class="oe_highlight" />
+                <button string="Set to draft" name="action_draft" states="sent"  type="object" />
+                <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>
+              </header>
+              <form string="SMS Send">
+                <group>
+                    <field name="name"/>
+                </group>
+                <group>
+                  <group>
+                      <field name="gateway_id"/>
+                      <field name="sms_to" string="Field"/>
+                      <field name="model_id" options="{'no_create': True}" string="Database"/>
+                      <label for="sms_domain_coloum" />
+                      <div>
+                        <div>
+                          <field name="sms_domain_coloum"/>
+                        </div>
+                        <div>
+                          <field name="sms_function"/>
+                        </div>
+                        <div>
+                          <field name="sms_domain"/>
+                        </div>
+                      </div>
+                      <field name="record"/>
+                  </group>
+                </group>
+                <h2>Body</h2>
+                  <field name="sms_html"/>
+              </form>
+          </field>
+      </record> -->
+
+      <record id="send_sms_tree_view" model="ir.ui.view">
+          <field name="name">smssend.list</field>
+          <field name="model">send_sms</field>
+          <field name="arch" type="xml">
+              <tree string="SMS Send">
+                  <field name="name"/>
+                  <field name="model_id"/>
+                  <field name="sms_to"/>
+              </tree>
+          </field>
+      </record>
+      <record id="action_send_sms" model="ir.actions.act_window">
+        <field name="name">SMS Template</field>
+        <field name="res_model">send_sms</field>
+        <!-- <field name="view_type">form</field> -->
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" eval="False"/>
+        <field name="context">{}</field>
+        <field name="help">use for send sms</field>
+      </record>
+      <menuitem name="SMS" id="base.send_sms" parent="konfigurasi_main_menu" sequence="15"  groups="base.group_system"/>
+      <menuitem name="SMS Broadcast" action="action_send_sms" id="menu_action_send_sms" parent="base.send_sms" sequence="5" />
+</odoo>

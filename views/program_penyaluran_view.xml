@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="program_zakatmu_tree" model="ir.ui.view">
+            <field name="name">Penggalangan Dana Zakatmu tree</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Penggalangan Dana" >
+                    <field name="id" invisible="1"/>
+                    <field name="write_date"/>
+                    <field name="name"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="mulai"/>
+                    <field name="mata_uang"/>
+                    <field name="donasi"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="program_penyaluran_tree" model="ir.ui.view">
+            <field name="name">Penggalangan Dana ZIS Indosat tree</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Penggalangan Dana" >
+                    <field name="id" groups="base.group_no_one"/>
+                    <field name="write_date"/>
+                    <field name="name"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="pilar_id"/>
+                    <field name="mulai"/>
+                    <field name="selesai"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="donasi"/>
+                    <field name="quota_id"/>
+                    <field name="showinslider"/>
+                    <field name="showinfrontend"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                    <field name="create_uid"/>
+                </tree>
+            </field>
+        </record>
+        <record id="program_penyaluran_wakaf_tree" model="ir.ui.view">
+            <field name="name">Penggalangan Dana Wakaf tree</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Penggalangan Dana" >
+                    <field name="id" groups="base.group_no_one"/>
+                    <field name="write_date"/>
+                    <field name="name"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="pilar_id"/>
+                    <field name="mulai"/>
+                    <field name="selesai"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="donasi"/>
+                    <field name="quota_id"/>
+                    <field name="showinslider"/>
+                    <field name="showinfrontend"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                    <field name="create_uid"/>
+                </tree>
+            </field>
+        </record>
+        <record id="program_qurbanmu_tree" model="ir.ui.view">
+            <field name="name">Penggalangan Dana Qurbanmu tree</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Penggalangan Dana" >
+                    <field name="id" invisible="1"/>
+                    <field name="write_date"/>
+                    <field name="name"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="pilar_id"/>
+                    <field name="mulai"/>
+                    <field name="selesai"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="donasi"/>
+                    <field name="quota_id"/>
+                    <field name="showinslider"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                    <field name="create_uid"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="program_penyaluran_all_tree" model="ir.ui.view">
+            <field name="name">Penggalangan Dana ZIS Indosat tree</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <tree string="Penggalangan Dana" >
+                    <field name="id" groups="base.group_no_one"/>
+                    <field name="akad_donasi_id" readonly="1"/>
+                    <field name="write_date"/>
+                    <field name="name"/>
+                    <field name="wilayah_id"/>
+                    <field name="kab_id"/>
+                    <field name="pilar_id"/>
+                    <field name="mulai"/>
+                    <field name="selesai"/>
+                    <field name="mata_uang"/>
+                    <field name="nominal"/>
+                    <field name="donasi"/>
+                    <field name="quota_id"/>
+                    <field name="showinslider"/>
+                    <field name="state"/>
+                    <field name="active"/>
+                    <field name="create_uid"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="program_zakatmu_form" model="ir.ui.view">
+            <field name="name">Penggalangan Dana Zakat form</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <form string="Penggalangan Dana" >
+                    <header>
+                       <button name="action_approved" type="object" string="Approve" states="draft" class="oe_highlight" groups=""/>
+                       <button name="action_set_to_draft" type="object" string="Set To Draft" states="approved" class="oe_highlight" groups=""/>
+                       <button name="action_reject" type="object" string="Reject" states="draft" class="oe_highlight" groups=""/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft,approved,reject" statusbar_colors='{"proforma":"blue","proforma2":"blue"}'/>
+                    </header>
+                    <sheet>
+	                    <group>
+                        	<group>
+                        		<field name="id" invisible="1"/>
+	                            <field name="name"/>
+                                <field name="url" invisible="1"/>
+                                <field name="wilayah_id"/>
+                                <field name="kab_id"/>
+	                            <field name="akad_donasi_id" readonly="1"/>
+	                            <field name="zakat_id"/>
+                        	</group>
+                            <group>
+ 	                            <field name="active"/>
+	                             <field name="mulai"/>
+                                <field name="mata_uang"/>
+                                <field name="donasi"/>
+                            </group>
+	                    </group>
+                        <group colspan="6">
+                            <group colspan="3">
+                                <field name="image" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="deskripsi"/>
+                            <field name="deskripsi_html"/>
+                            <field name="sub_slider"/>
+                        </group>
+                        <group colspan="3" string="Banner Image">
+                            <field name="image_sm" />
+                        </group>
+					</sheet>
+                </form>
+            </field>
+        </record>
+        <record id="program_penyaluran_form" model="ir.ui.view">
+            <field name="name">Penggalangan Dana ZIS Indosat form</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <form string="Penggalangan Dana" >
+                    <header>
+                       <button name="action_approved" type="object" string="Approve" states="draft" class="oe_highlight" groups=""/>
+                       <button name="action_set_to_draft" type="object" string="Set To Draft" states="approved" class="oe_highlight" groups=""/>
+                       <button name="action_reject" type="object" string="Reject" states="draft" class="oe_highlight" groups=""/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft,approved,reject" statusbar_colors='{"proforma":"blue","proforma2":"blue"}'/>
+                    </header>
+                    <sheet>
+	                    <group>
+                        	<group>
+                        		<field name="id" invisible="1"/>
+	                            <field name="name"/>
+                                <field name="url" invisible="1"/>
+	                            <field name="akad_donasi_id" readonly="1"/>
+	                            <field name="pilar_id"/>
+	                            <field name="mulai"/>
+	                            <field name="selesai"/>
+                                <field name="sisa_hari"/>
+                                <field name="mata_uang"/>
+                    			<field name="nominal"/>
+                    			<field name="nominal_min"/>
+                                <field name="donasi"/>
+                                <field name="quota_id"/>
+                        	</group>
+                            <group>
+	                            <field name="wilayah_id"/>
+                                <field name="kab_id"/>
+                                <field name="tipe"/>
+                                <field name="data_pendukung" filename="filename_data_pendukung" />
+ 	                            <field name="active"/>
+	                            <field name="activeweb"/>
+	                            <field name="activemobile"/>
+                                <field name="showinslider"/>
+                                <field name="showinfrontend"/>
+                                <field name="showinevent"/>
+                            </group>
+	                    </group>
+                        <group colspan="6">
+                            <group colspan="3">
+                                <field name="image" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="deskripsi"/>
+                            <field name="deskripsi_html"/>
+                            <field name="sub_slider"/>
+                        </group>
+                        <group colspan="3" string="Banner Image">
+                            <field name="image_sm" />
+                        </group>
+					</sheet>
+                </form>
+            </field>
+        </record>
+        <record id="program_qurbanmu_form" model="ir.ui.view">
+            <field name="name">Penggalangan Dana Qurban form</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <form string="Penggalangan Dana" >
+                    <header>
+                       <button name="action_approved" type="object" string="Approve" states="draft" class="oe_highlight" groups=""/>
+                       <button name="action_set_to_draft" type="object" string="Set To Draft" states="approved" class="oe_highlight" groups=""/>
+                       <button name="action_reject" type="object" string="Reject" states="draft" class="oe_highlight" groups=""/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft,approved,reject" statusbar_colors='{"proforma":"blue","proforma2":"blue"}'/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1"/>
+                                <field name="name"/>
+                                <field name="url" invisible="1"/>
+                                <field name="akad_donasi_id" readonly="1"/>
+                                <field name="pilar_id"/>
+                                <field name="mulai"/>
+                                <field name="selesai"/>
+                                <field name="mata_uang"/>
+                                <field name="nominal"/>
+                                <field name="nominal_min"/>
+                                <field name="donasi"/>
+                                <field name="quota_id"/>
+                            </group>
+                            <group>
+                                <field name="wilayah_id"/>
+                                <field name="kab_id"/>
+                                <field name="tipe"/>
+                                <field name="data_pendukung" filename="filename_data_pendukung" />
+                                <field name="active"/>
+                                <field name="activeweb"/>
+                                <field name="activemobile"/>
+                                <field name="showinslider"/>
+                                <field name="showinfrontend"/>
+                                <field name="showinevent"/>
+                            </group>
+                        </group>
+                        <group colspan="6">
+                            <group colspan="3">
+                                <field name="image" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="deskripsi"/>
+                            <field name="deskripsi_html"/>
+                            <field name="sub_slider"/>
+                        </group>
+                        <group colspan="3" string="Banner Image">
+                            <field name="image_sm" />
+                        </group>
+                        <notebook>
+                            <page string="Hewan">
+                                <field name="wilayah_qurban_ids">
+                                    <tree string="Qurban" >
+                                        <field name="akad_donasi_id" />
+                                        <field name="wilayah_id" />
+                                        <field name="kab_id" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="program_penyaluran_all_form" model="ir.ui.view">
+            <field name="name">Penggalangan Dana form</field>
+            <field name="model">program.penyaluran</field>
+            <field name="arch" type="xml">
+                <form string="Penggalangan Dana" >
+                    <header>
+                       <button name="action_approved" type="object" string="Approve" states="draft" class="oe_highlight" groups=""/>
+                       <button name="action_set_to_draft" type="object" string="Set To Draft" states="approved" class="oe_highlight" groups=""/>
+                       <button name="action_reject" type="object" string="Reject" states="draft" class="oe_highlight" groups=""/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft,approved,reject" statusbar_colors='{"proforma":"blue","proforma2":"blue"}'/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1"/>
+                                <field name="name"/>
+                                <field name="url" invisible="1"/>
+                                <field name="akad_donasi_id"/>
+                                <field name="pilar_id"/>
+                                <field name="mulai"/>
+                                <field name="selesai"/>
+                                <field name="mata_uang"/>
+                                <field name="nominal"/>
+                                <field name="nominal_min"/>
+                                <field name="donasi"/>
+                                <field name="quota_id"/>
+                            </group>
+                            <group>
+                                <field name="wilayah_id"/>
+                                <field name="kab_id"/>
+                                <field name="tipe"/>
+                                <field name="data_pendukung" filename="filename_data_pendukung" />
+                                <field name="active"/>
+                                <field name="activeweb"/>
+                                <field name="activemobile"/>
+                                <field name="showinslider"/>
+                                <field name="showinfrontend"/>
+                                <field name="showinevent"/>
+                            </group>
+                        </group>
+                        <group colspan="6">
+                            <group colspan="3">
+                                <field name="image" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="deskripsi"/>
+                            <field name="deskripsi_html"/>
+                            <field name="sub_slider"/>
+                        </group>
+                        <group colspan="3" string="Banner Image">
+                            <field name="image_sm" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_program_penyaluran_search" model="ir.ui.view">
+            <field name="name">program.penyaluran.Search</field>
+            <field name="model">program.penyaluran</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Program Penyaluran">
+                    <field name="name" />
+                    <field name="akad_donasi_id" />
+                    <group>
+                        <filter string="Akad Donasi" name="akad_donasi" context="{'group_by':'akad_donasi_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_program_zakatmu" model="ir.actions.act_window">
+            <field name="name">Penggalangan Dana Zakat</field>
+            <field name="res_model">program.penyaluran</field>
+            <field name="view_id" ref="program_zakatmu_tree"/>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('akad_donasi_id', '=', 1)]</field>
+            <field name="context">{'default_akad_donasi_id': 1}</field>
+        </record>
+        <record id="action_program_penyaluran" model="ir.actions.act_window">
+            <field name="name">Penggalangan Dana ZIS Indosat</field>
+            <field name="res_model">program.penyaluran</field>
+            <field name="view_id" ref="program_penyaluran_tree"/>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('akad_donasi_id', '=', 2)]</field>
+            <field name="context">{'default_akad_donasi_id': 2}</field>
+        </record>
+        <record id="action_program_penyaluran_wakaf" model="ir.actions.act_window">
+            <field name="name">Penggalangan Dana Wakaf</field>
+            <field name="res_model">program.penyaluran</field>
+            <field name="view_id" ref="program_penyaluran_wakaf_tree"/>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('akad_donasi_id', '=', 3)]</field>
+            <field name="context">{'default_akad_donasi_id': 3}</field>
+        </record>
+
+        <record id="action_program_qurbanmu" model="ir.actions.act_window">
+            <field name="name">Galang Dana Qurban</field>
+            <field name="res_model">program.penyaluran</field>
+            <field name="view_id" ref="program_qurbanmu_tree"/>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('akad_donasi_id', '=', 7)]</field>
+            <field name="context">{'default_akad_donasi_id': 7}</field>
+        </record>
+
+        <record id="action_program_penyaluran_all" model="ir.actions.act_window">
+            <field name="name">Penggalangan Dana</field>
+            <field name="res_model">program.penyaluran</field>
+            <field name="view_id" ref="program_penyaluran_tree"/>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="search_view_id" ref="view_program_penyaluran_search"/>
+            <field name="context">{'search_default_akad_donasi':1}</field>
+        </record>
+
+        <record id="program_zakatmu_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_zakatmu_tree" />
+            <field name="act_window_id" ref="action_program_zakatmu" />
+        </record>
+        <record id="program_zakatmu_object_form" model="ir.actions.act_window.view">
+            <field name="view_id" ref="program_zakatmu_form" />
+            <field name="view_mode">form</field>
+            <field name="act_window_id" ref="action_program_zakatmu" />
+        </record>
+
+        <record id="program_zis_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_penyaluran_tree" />
+            <field name="act_window_id" ref="action_program_penyaluran" />
+        </record>
+        <record id="program_zis_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="program_penyaluran_form" />
+            <field name="act_window_id" ref="action_program_penyaluran" />
+        </record>
+
+        <record id="program_wakaf_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_penyaluran_wakaf_tree" />
+            <field name="act_window_id" ref="action_program_penyaluran_wakaf" />
+        </record>
+        <record id="program_wakaf_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="program_penyaluran_form" />
+            <field name="act_window_id" ref="action_program_penyaluran_wakaf" />
+        </record>
+
+        <record id="program_qurbanmu_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_qurbanmu_tree" />
+            <field name="act_window_id" ref="action_program_qurbanmu" />
+        </record>
+        <record id="program_qurbanmu_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="program_qurbanmu_form" />
+            <field name="act_window_id" ref="action_program_qurbanmu" />
+        </record>
+
+        <record id="program_all_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="program_penyaluran_all_tree" />
+            <field name="act_window_id" ref="action_program_penyaluran_all" />
+        </record>
+        <record id="program_all_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="program_penyaluran_all_form" />
+            <field name="act_window_id" ref="action_program_penyaluran_all" />
+        </record>
+
+        <menuitem id="action_program_zakat_menu" name="Zakat" parent="penyaluran_main_menu" sequence="20" action="action_program_zakatmu" groups=""/>
+        <menuitem id="action_program_penyaluran_menu" name="Infaq/Sodaqoh" parent="penyaluran_main_menu" sequence="21" action="action_program_penyaluran" groups=""/>
+        <menuitem id="action_program_wakaf_menu" name="Wakaf" parent="penyaluran_main_menu" sequence="21" action="action_program_penyaluran_wakaf" groups=""/>
+
+        
+        <menuitem id="action_program_qurbanmu_menu" name="Qurban" parent="penyaluran_main_menu" sequence="23" action="action_program_qurbanmu" groups=""/>
+        <menuitem id="action_program_penyaluran_all_menu" name="Program" parent="penyaluran_main_menu" sequence="23" action="action_program_penyaluran_all" groups="base.group_no_one"/>
+
+</odoo>

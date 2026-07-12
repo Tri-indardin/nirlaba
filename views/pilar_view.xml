@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="pilar_tree" model="ir.ui.view">
+            <field name="name">Pilar tree</field>
+            <field name="model">ekoziska.pilar</field>
+            <field name="arch" type="xml">
+                <tree string="Pilar" >
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="info"/>
+                    <field name="program_sum_zisindosat"/>
+                    <field name="program_sum_matahatimu"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="pilar_form" model="ir.ui.view">
+            <field name="name">Pilar form</field>
+            <field name="model">ekoziska.pilar</field>
+            <field name="arch" type="xml">
+                <form string="Pilar" >
+                    <sheet>
+                        <group colspan="3">
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="info"/>
+                            <field name="active"/>
+                            <field name="image" widget="image"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_pilar" model="ir.actions.act_window">
+            <field name="name">Pilar</field>
+            <field name="res_model">ekoziska.pilar</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem id="action_pilar_menu" name="Pilar" parent="penyaluran_main_menu" sequence="1" action="action_pilar" groups="base.group_system"/>
+
+</odoo>
+        

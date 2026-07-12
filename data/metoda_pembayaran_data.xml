@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo >
+<data noupdate="0">
+    <record model="metoda.pembayaran" id="metoda_pembayaran_tunai_1">
+        <field name="name">Tunai</field>
+        <field name="penerima_bank">False</field>
+        <field name="jemput_donasi">False</field>
+        <field name="active">True</field>
+    </record>
+    <record model="metoda.pembayaran" id="metoda_pembayaran_transfer_bank_2">
+        <field name="name">Transfer Bank</field>
+        <field name="penerima_bank">True</field>
+        <field name="jemput_donasi">False</field>
+        <field name="active">True</field>
+    </record>
+    <record model="metoda.pembayaran" id="metoda_pembayaran_virtual_account_3">
+        <field name="name">Virtual Account</field>
+        <field name="penerima_bank">True</field>
+        <field name="jemput_donasi">False</field>
+        <field name="active">True</field>
+    </record>
+    <record model="metoda.pembayaran" id="metoda_pembayaran_jemput_donasi_4">
+        <field name="name">Jemput Donasi</field>
+        <field name="penerima_bank">False</field>
+        <field name="jemput_donasi">True</field>
+        <field name="active">True</field>
+    </record>
+</data>
+</odoo>

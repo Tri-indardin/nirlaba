@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="assets_frontend" inherit_id="web.assets_frontend" name="Website Assets">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/index.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/card.css" />
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/scroll_menu.css" />
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.0.css"/>
+            
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.1.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_frontend.2.css"/>
+
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web.assets_common.0.css"/>
+            <link href="/ekoziska/static/src/css/css" rel="stylesheet"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web_editor.summernote.0.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/web_editor.assets_editor.0.css"/>
+            <link type="text/css" rel="stylesheet" href="/ekoziska/static/src/css/website.assets_editor.0.css"/>
+            <link rel="stylesheet" type="text/css" href="/ekoziska/static/src/css/frontend.css" />
+            
+        </xpath>
+    </template>
+
+<template id="main_slider" name="main_slider">
+    <div id="wrap" class="oe_structure">
+      <div>
+        <div class="carousel-inner" role="listbox">
+          <t t-set="n" t-value="0" />
+          <t t-foreach="main_slider" t-as="sli" >
+            <t t-if="n == 0" >
+              <div class="carousel-item oe_custom_bg oe_img_bg active" data-name="Slide" style="height:600px;">
+                <div t-field="sli[0].sub_slider"/>
+              </div>
+            </t>
+            <t t-if="n != 0" >
+              <div class="carousel-item oe_custom_bg oe_img_bg" data-name="Slide" style="height:600px;">
+                <div t-field="sli[0].sub_slider"/>
+              </div>
+            </t>
+            <t t-set="n" t-value="int(n)+1" />
+          </t>
+        </div>
+
+
+        </div>
+        <div class="carousel-control-prev" data-target="#banner-carousel-2" data-slide="prev" role="img" aria-label="Previous" title="Previous">
+          <span class="carousel-control-prev-icon"/>
+          <span class="sr-only o_default_snippet_text">Previous</span>
+        </div>
+        <div class="carousel-control-next" data-target="#banner-carousel-2" data-slide="next" role="img" aria-label="Next" title="Next">
+          <span class="carousel-control-next-icon"/>
+          <span class="sr-only o_default_snippet_text">Next</span>
+        </div>
+      </div>
+  </template>
+
+  <template id="main_slider_medium" name="main_slider_medium">
+      <div id="wrap" class="oe_structure">
+        <div>
+          <div class="carousel-inner" role="listbox">
+            <t t-set="n" t-value="0" />
+            <t t-foreach="main_slider" t-as="sli" >
+              <t t-if="n == 0" >
+                <div class="carousel-item oe_custom_bg oe_img_bg active" data-name="Slide" style="height:390px;">
+                  <div t-field="sli[0].sub_slider"/>
+                </div>
+              </t>
+              <t t-if="n != 0" >
+                <div class="carousel-item oe_custom_bg oe_img_bg" data-name="Slide" style="height:390px;">
+                  <div t-field="sli[0].sub_slider"/>
+                </div>
+              </t>
+              <t t-set="n" t-value="int(n)+1" />
+            </t>
+          </div>
+
+
+          </div>
+          <div class="carousel-control-prev" data-target="#banner-carousel-4" data-slide="prev" role="img" aria-label="Previous" title="Previous">
+            <span class="carousel-control-prev-icon"/>
+            <span class="sr-only o_default_snippet_text">Previous</span>
+          </div>
+          <div class="carousel-control-next" data-target="#banner-carousel-4" data-slide="next" role="img" aria-label="Next" title="Next">
+            <span class="carousel-control-next-icon"/>
+            <span class="sr-only o_default_snippet_text">Next</span>
+          </div>
+        </div>
+    </template>
+
+
+  <template id="main_slider_hp" name="main_slider_hp">
+      <div id="wrap" class="oe_structure">
+        <div>
+          <div class="carousel-inner" role="listbox">
+            <t t-set="n" t-value="0" />
+            <t t-foreach="main_slider" t-as="sli" >
+              <t t-if="n == 0" >
+                <div class="carousel-item oe_custom_bg oe_img_bg active" data-name="Slide" style="height:170px;">
+                  <div t-field="sli[0].sub_slider"/>
+                </div>
+              </t>
+              <t t-if="n != 0" >
+                <div class="carousel-item oe_custom_bg oe_img_bg" data-name="Slide" style="height:170px;">
+                  <div t-field="sli[0].sub_slider"/>
+                </div>
+              </t>
+              <t t-set="n" t-value="int(n)+1" />
+            </t>
+          </div>
+
+
+          </div>
+          <div class="carousel-control-prev" data-target="#banner-carousel-3" data-slide="prev" role="img" aria-label="Previous" title="Previous">
+            <span class="carousel-control-prev-icon"/>
+            <span class="sr-only o_default_snippet_text">Previous</span>
+          </div>
+          <div class="carousel-control-next" data-target="#banner-carousel-3" data-slide="next" role="img" aria-label="Next" title="Next">
+            <span class="carousel-control-next-icon"/>
+            <span class="sr-only o_default_snippet_text">Next</span>
+          </div>
+        </div>
+    </template>
+
+    
+    
+
+    <template id="program_template" name="Program" >
+        <div class="col-md-4">
+          <div class="testimonials style-2" style="min-height:320px;box-shadow: 0 15px 15px rgba(0, 0, 0, 0.42);">
+            <div class="author-wrap" style="max-height: 50px;min-height: 50px;">
+              <div class="author-info">
+                <span class="author-name" style="height: 50px; display: inline-block;"><t t-esc="pro.name"/></span>
+                <label><t t-esc="pro.pilar_id.name" /></label>
+              </div>
+            </div>
+            <div class="pt-1" style="min-height:300px;max-height:300px;">
+              <div class="col-xs-12" style="padding:0px">
+                <t t-set="link_pro" t-value="'/program/'+str(pro.url)"/>
+                <center>
+                  <a t-att-href="link_pro">
+                    <img t-if="pro.image"  t-field="pro[0].image" class="pull-left" style="width: 100%; padding-bottom:10px;"/>
+                  </a>
+                </center>
+              </div>
+              
+              <div class="col-xs-12 pt-1" style="padding:0px">
+                <t t-if="pro.deskripsi" t-raw="pro.deskripsi[0:90]" style="width: 100%; min-height:200px!important;"/> .....
+                <a class="" t-att-href="link_pro">read more</a><br/> <br/>
+                <t t-set="pro_donasi"  t-value="'/program/'+str(pro.url)+'/donasi'" />
+               </div>
+            </div>
+            
+            <div style="text-align: center;margin:20px 10px 0;height: 165px;">
+                <a t-att-href="pro_donasi" class="btn btn-default" target="_blank">Donasi Sekarang</a>
+          </div>
+          </div>
+          
+        </div>
+    </template>
+
+    <template id="program_qurban" name="Program Qurban" >
+        <div class="col-md-6">
+          <div class="testimonials style-2 col-xs-12" style="max-height:650px;box-shadow: 0 15px 15px rgba(0, 0, 0, 0.42);">
+            <div class="author-wrap" style="max-height: 72px;min-height: 72px;"> 
+              <div class="author-info">
+                <span class="author-name"><t t-esc="pro.name"/></span>
+                <label><t t-esc="pro.pilar_id.name" /></label>
+              </div>
+            </div>
+            <div class="pt-1" >
+              <t t-set="link_pro" t-value="'/program/'+str(pro.url)"/>
+              <div class="col-xs-12" style="padding:0px;min-height:150px;max-height:350px;">
+                <center>
+                  <a t-att-href="link_pro">
+                    <img t-if="pro.image"  t-field="pro[0].image" class="pull-left" style="width: 100%; padding-bottom:10px;"/>
+                  </a>
+                </center>
+              </div>
+            </div>
+
+            <div class="col-xs-12 pt-1" style="padding:0px">  
+              <t t-if="pro.deskripsi_html" t-raw="pro.deskripsi[0:100]" style="width: 100%; min-height:200px!important;"/> .....
+              <a class="" t-att-href="link_pro">read more</a><br/> <br/>
+              <t t-set="pro_donasi"  t-value="'/program/'+str(pro.url)+'/donasi'" />
+            </div> 
+
+            
+            <div class="col-xs-12" style="text-align: center;margin:20px 10px 0;">
+                <a t-att-href="pro_donasi" class="btn btn-default" target="_blank">Qurban</a>
+          </div>
+          </div>
+          
+        </div>
+    </template>
+
+    <template id="slides_grid_view" name="slides_grid" >
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12 hidden-xs" >
+            <div class="well well-sm oe_slides_thumbnail_container" style="height: 370px;width:300px;">
+                <a t-attf-href="/slides/slide/#{slug(slide)}">
+                    <img t-attf-src="/web/image/slide.slide/#{slide.id}/image_thumb" class="img-responsive img-thumbnail oe_slides_grid_thumbnail"/>
+                </a>
+                <span t-if="not slide.website_published" class="label label-danger" style="position: absolute;right: 20px;top: 7px;">Unpublished</span>
+                <a t-if="not is_public_user and slide.website_published and slide.channel_id.promote_strategy == 'custom' and slide.channel_id.promoted_slide_id.id != slide.id"
+                    groups="base.group_user"
+                    t-attf-href="/slides/slide/#{slide.id}/promote"
+                    style="position: absolute;right: 20px;top: 7px;"
+                    t-attf-title="Promote this #{slide.slide_type}">
+                    <span class="fa-stack fa-lg">
+                      <i class="fa fa-square fa-stack-2x oe_slides_opacity"></i>
+                      <i class="fa fa-bullhorn fa-stack-1x fa-inverse"></i>
+                    </span>
+                </a>
+
+                <div style="padding: 5px;">
+                    <h4 class="mt4 mb8 oe_slides_ellipsis">
+                        <a t-att-title="slide.name" t-attf-href="/slides/slide/#{slug(slide)}" t-esc="slide.name"/>
+                    </h4>
+                    <div class="text-muted clearfix">
+                        <small class="pull-left"><t t-esc="slide.total_views"/> Views</small>
+                        <small class="pull-right"><timeago class="timeago" t-att-datetime="slide.create_date"></timeago></small>
+                    </div>
+                    <p t-if="slide.tag_ids" style="padding-top: 5px;">
+                        <t t-foreach="slide.tag_ids" t-as="att_tag">
+                            <a t-attf-href="/slides/#{slug(channel)}/tag/#{slug(att_tag)}" t-attf-class="label label-default #{tag and tag.name == att_tag.name and 'label-primary' ''} text-muted" t-field="att_tag.name"/>
+                        </t>
+                    </p>
+                </div>
+                <a t-if="slide.download_security != 'none' and not is_embedded" target="_top" t-attf-href="/slides/slide/#{slug(slide)}/download" title="Download" id="download_front">
+                    <i class="fa fa-download fa-1x"> Unduh</i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12 navbar-toggle" >
+            <div class="well well-sm oe_slides_thumbnail_container" style="height: 370px;width:300px;">
+                <a t-attf-href="/slides/slide/#{slug(slide)}">
+                    <img t-attf-src="/web/image/slide.slide/#{slide.id}/image_thumb" class="img-responsive img-thumbnail oe_slides_grid_thumbnail"/>
+                </a>
+                <span t-if="not slide.website_published" class="label label-danger" style="position: absolute;right: 20px;top: 7px;">Unpublished</span>
+                <a t-if="not is_public_user and slide.website_published and slide.channel_id.promote_strategy == 'custom' and slide.channel_id.promoted_slide_id.id != slide.id"
+                    groups="base.group_user"
+                    t-attf-href="/slides/slide/#{slide.id}/promote"
+                    style="position: absolute;right: 20px;top: 7px;"
+                    t-attf-title="Promote this #{slide.slide_type}">
+                    <span class="fa-stack fa-lg">
+                      <i class="fa fa-square fa-stack-2x oe_slides_opacity"></i>
+                      <i class="fa fa-bullhorn fa-stack-1x fa-inverse"></i>
+                    </span>
+                </a>
+
+                <div style="padding: 5px;">
+                    <h4 class="mt4 mb8 oe_slides_ellipsis">
+                        <a t-att-title="slide.name" t-attf-href="/slides/slide/#{slug(slide)}" t-esc="slide.name"/>
+                    </h4>
+                    <div class="text-muted clearfix">
+                        <small class="pull-left"><t t-esc="slide.total_views"/> Views</small>
+                        <small class="pull-right"><timeago class="timeago" t-att-datetime="slide.create_date"></timeago></small>
+                    </div>
+                    <p t-if="slide.tag_ids" style="padding-top: 5px;">
+                        <t t-foreach="slide.tag_ids" t-as="att_tag">
+                            <a t-attf-href="/slides/#{slug(channel)}/tag/#{slug(att_tag)}" t-attf-class="label label-default #{tag and tag.name == att_tag.name and 'label-primary' ''} text-muted" t-field="att_tag.name"/>
+                        </t>
+                    </p>
+                </div>
+                <a t-if="slide.download_security != 'none' and not is_embedded" target="_top" t-attf-href="/slides/slide/#{slug(slide)}/download" title="Download" id="download_front">
+                    <i class="fa fa-download fa-1x"> Unduh</i>
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <template id="homepage" name="Home" inherit_id="website.homepage">
+
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <head>
+                <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+                <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+                <link rel="shortcut icon" href="/ekoziska/static/description/favicon.ico" type="image/x-icon"/>
+                <script src="/ekoziska/static/src/js/scroll_menu.js" />
+                <script src="/ekoziska/static/src/js/carousel-swipe.js" />
+            </head>
+
+            <div class="page-wrapper oe_structure">
+
+            <div class="hidden-xs hidden-sm hidden-md">
+              <section id="banner-carousel-2" class="carousel slide banner indicators-right " data-ride="carousel" data-arrow="none" style="background-repeat: no-repeat; background-position: center bottom; background-size: cover;" data-interval="6000">
+                <t t-call="ekoziska.main_slider" />
+              </section>
+            </div>
+
+            <div class="hidden-xs hidden-lg">
+              <section id="banner-carousel-4" class="carousel slide banner indicators-right " data-ride="carousel" data-arrow="none" style="background-repeat: no-repeat; background-position: center bottom; background-size: cover;" data-interval="6000">
+                <t t-call="ekoziska.main_slider_medium" />
+              </section>
+            </div>
+
+            <div class="hidden-md hidden-lg hidden-sm">
+              <section id="banner-carousel-3" class="carousel slide banner indicators-right " data-ride="carousel" data-arrow="none" style="background-repeat: no-repeat; background-position: center bottom; background-size: cover;" data-interval="6000">
+                <t t-call="ekoziska.main_slider_hp" />
+              </section>
+            </div>
+
+
+            <section class="pt-1 pb-2" >
+              <div class="container">
+                <div class="col-xs-12" style="background: #535353;box-shadow: 0 4px 0 #d7e4ed;position: relative;">
+                  <div class="col-xs-4">
+                      <div class="counter timer-lg mb-0">
+                          <div class="counter-info">
+                              <div>
+                                  <span style="padding:0vh 0vh;display: block;font-size: 2.5vw;margin: 0px;"
+                                        class="theme-text timer text-center"
+                                        t-att-data-to="jml_penyaluran" data-speed="1000">
+                                      <t t-esc="jml_penyaluran"/>
+                                  </span>
+                              </div>
+                              <div>
+                                  <p style="padding:0vh 0vh;font-weight: 900;font-size: 1.7vw;color:white;"
+                                     class="text-center">Program Donasi
+                                  </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-xs-4">
+                      <div class="counter timer-lg mb-0">
+                          <div class="counter-info">
+                              <div>
+                                  <span class="theme-text timer text-center"
+                                        style="padding:0vh 0vh;display: block;font-size: 2.5vw;margin: 0px;">
+                                      <t t-esc="'{0:,}'.format(int(sum_donasi))"/>
+                                  </span>
+                              </div>
+                              <div>
+                                  <p style="padding:0vh 0vh;font-weight: 900;font-size: 1.7vw;color:white;"
+                                     class="text-center">Total Dana yang Terkumpul
+                                  </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-xs-4">
+                      <div class="counter timer-lg mb-0">
+                          <div class="counter-info">
+                              <div>
+                                  <span style="padding:0vh 0vh;display: block;font-size: 2.5vw;margin: 0px;"
+                                        class="timer theme-text text-center"
+                                        t-att-data-to="jml_donasi" data-speed="1000">
+                                      <t t-esc="jml_donasi"/>
+                                  </span>
+                              </div>
+                              <div>
+                                  <p style="padding:0vh 0vh;font-weight: 900;font-size: 1.7vw;color:white;"
+                                     class="text-center">Donatur Terdaftar
+                                  </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+              <section class="s_features pb-1" t-if="beasiswa_shows">
+                <div class="container" style="background: white;">
+                  <div class="row mt16 mb16">
+                    <div class="col-md-10 text-center">
+                      <div>
+                        <h3 class="mt8 mb0"><p>Penerima Beasiswa</p></h3>
+                        <p class="text-muted o_default_snippet_text text-left">Tell what's the value for the<br/>customer for this feature.</p>
+                      </div>
+                    </div>
+                    <div class="col-md-2 text-center">
+                      <p>Attactment</p>
+                      <a href="/web/content/f&amp;download=true" class="o_image" title="" data-mimetype="application/pdf" data-original-title="a.pdf" style="height:50px;"  />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            <section>
+              <div class="container s_blog_style_2 pt-1">
+                <div class="o_blog_title text-center" style="margin-bottom: 0px!important;">
+                  <h3 style="font-size: 32px;" class="hidden-xs">
+                    <span class="o_default_snippet_text">PENGGALANGAN DANA</span>
+                  </h3>
+                  <h3 class="navbar-toggle"  style="border:0px;padding:0px;font-size: 22px;width:100%;">
+                    <span class="o_default_snippet_text">PENGGALANGAN DANA</span>
+                  </h3>
+                  <p class="o_default_snippet_text pb-1" style="color:#9b9999;">Mari kita dukung program-program yang dilaksanakan oleh ZIS Indosat</p>
+                  <h2>
+                  <font style="font-size: 14px;">
+                    <a href="./program_all" class="btn btn-default">LIHAT SELURUH PROGRAM</a>
+                  </font>
+                  </h2>
+                </div>
+              </div>
+            </section>
+
+            <!-- <section> -->
+            <section class=" hidden-xs" style="min-height: 530px; overflow: hidden;">
+              <div class="container">
+                <div class="row mt-1">
+                  <div>
+                    <div id="team-carousel-6" class="carousel slide inds-bottom" data-ride="carousel" data-interval="6000" style="padding-bottom:10px!important;">
+                        <div class="carousel-inner" style="height:auto;">
+                            <t t-if="int(jml_program_penyaluran) > 3">
+                                <t t-foreach="loop_b" t-as="b">
+                                    <t t-if="b == 1">
+                                        <t t-set="m" t-value="1"/>
+                                        <t t-set="bb" t-value="b+3"/>
+                                        <t t-if="int(jml_program_penyaluran) >= b">
+                                            <div class="carousel-item active">
+                                                <div class="row">
+                                                    <t t-foreach="program_penyaluran" t-as="pro">
+                                                        <t t-if="m >= b and bb > m">
+                                                            <t t-call="ekoziska.program_template"/>
+                                                        </t>
+                                                        <t t-set="m" t-value="int(m)+1"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                    <t t-if="b &gt; 1">
+                                        <t t-set="m" t-value="1"/>
+                                        <t t-set="bb" t-value="b+3"/>
+                                        <t t-if="int(jml_program_penyaluran) >= b">
+                                            <div class="carousel-item">
+                                                <div class="row">
+                                                    <t t-foreach="program_penyaluran" t-as="pro">
+                                                        <t t-if="m >= b and bb > m">
+                                                            <t t-call="ekoziska.program_template"/>
+                                                        </t>
+                                                        <t t-set="m" t-value="int(m)+1"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </t>
+                            </t>
+                        </div>
+                        <t t-if="int(jml_program_penyaluran) > 3" >
+                          <a class="left carousel-control" href="#team-carousel-6" data-slide="prev">
+                            <span class="fa fa-angle-left fa-2x"></span>
+                            <span class="sr-only o_default_snippet_text">Previous</span>
+                          </a>
+                          <a class="right carousel-control" href="#team-carousel-6" data-slide="next">
+                            <span class="fa fa-angle-right fa-2x"></span>
+                            <span class="sr-only o_default_snippet_text">Next</span>
+                          </a>
+                      </t>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+
+            <section class="navbar-toggle" style="min-height: 530px; overflow: hidden;border:0px;padding:0px;">
+              <div class="container">
+                <div class="row mt-1">
+                  <div>
+                    <div id="myCarousel" class="carousel slide inds-bottom" data-ride="carousel" data-interval="6000" style="padding-bottom:10px!important;">
+
+                      <div class="carousel-inner" style="height:auto;">
+                          <t t-set="n" t-value="0" />
+                          <t  t-foreach="program_penyaluran" t-as="pro">
+                              <t t-if="n > 0" >
+                                <div class="carousel-item ">
+                                        <t t-call="ekoziska.program_template"/>
+                                </div>
+                              </t>
+                              <t t-if="n == 0" >
+                                <div class="carousel-item active">
+                                        <t t-call="ekoziska.program_template"/>
+                                </div>
+                              </t>
+                              <t t-set="n" t-value="int(n)+1" />
+                          </t>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+
+            <!-- ===================== qurban ================== -->
+              <section t-if="qurban_shows">
+                <section class=" hidden-xs" style="min-height: 430px; overflow: hidden;">
+                  <div class="container">
+                    <div class="row mt-1">
+                      <div>
+                        <div id="team-carousel-7" class="carousel slide inds-bottom" data-ride="carousel" data-interval="10000" style="padding-bottom:10px!important;">
+
+                          <div class="carousel-inner" style="height:auto;">
+                            <t t-if="int(jml_program_penyaluran_qurban) > 2">
+                                <t t-foreach="loop_c" t-as="b">
+                                    <t t-if="b == 1">
+                                        <t t-set="m" t-value="1"/>
+                                        <t t-set="bb" t-value="b+2"/>
+                                        <t t-if="int(jml_program_penyaluran_qurban) >= b">
+                                            <div class="carousel-item active">
+                                                <div class="row">
+                                                    <t t-foreach="program_penyaluran_qurban" t-as="pro">
+                                                        <t t-if="m >= b and bb > m">
+                                                            <t t-call="ekoziska.program_qurban"/>
+                                                        </t>
+                                                        <t t-set="m" t-value="int(m)+1"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                    <t t-if="b &gt; 1">
+                                        <t t-set="m" t-value="1"/>
+                                        <t t-set="bb" t-value="b+2"/>
+                                        <t t-if="int(jml_program_penyaluran_qurban) >= b">
+                                            <div class="carousel-item">
+                                                <div class="row">
+                                                    <t t-foreach="program_penyaluran_qurban" t-as="pro">
+                                                        <t t-if="m >= b and bb > m">
+                                                            <t t-call="ekoziska.program_qurban"/>
+                                                        </t>
+                                                        <t t-set="m" t-value="int(m)+1"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </t>
+                                </t>
+                            </t>
+                        </div>
+
+
+                          <t t-if="int(jml_program_penyaluran_qurban) > 2" >
+                            <a class="left carousel-control" href="#team-carousel-7" data-slide="prev">
+                              <span class="glyphicon glyphicon-chevron-left"></span>
+                              <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#team-carousel-7" data-slide="next">
+                              <span class="glyphicon glyphicon-chevron-right"></span>
+                              <span class="sr-only">Next</span>
+                            </a>
+                          </t>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="navbar-toggle" style="min-height: 430px; overflow: hidden;border:0px;padding:0px;">
+                  <div class="container">
+                    <div class="row mt-1">
+                      <div>
+                        <div id="myCarousel" class="carousel slide inds-bottom" data-ride="carousel" data-interval="0" style="padding-bottom:10px!important;">
+
+                          <div class="carousel-inner" style="height:auto;">
+                              <t t-set="n" t-value="0" />
+                              <t  t-foreach="program_penyaluran_qurban" t-as="pro">
+                                  <t t-if="n > 0" >
+                                    <div class="carousel-item ">
+                                            <t t-call="ekoziska.program_qurban"/>
+                                    </div>
+                                  </t>
+                                  <t t-if="n == 0" >
+                                    <div class="carousel-item active">
+                                            <t t-call="ekoziska.program_qurban"/>
+                                    </div>
+                                  </t>
+                                  <t t-set="n" t-value="int(n)+1" />
+                              </t>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </section>
+            <!-- =============== end ============= -->
+
+            <section class="s_blog_style_2 mt8 mb32" data-limit="2" contenteditable="False" >
+              <div class="container">
+                <div class="o_blog_title" style="margin-bottom: 0px!important;">
+                  <h3 style="font-size: 32px;" class=" hidden-xs">
+                    <span class="o_default_snippet_text">JEJAK PENGABDIAN</span>
+                  </h3>
+                  <h3 class="navbar-toggle"  style="border:0px;padding:0px;font-size: 22px;width:100%;">
+                    <span class="o_default_snippet_text">JEJAK PENGABDIAN</span>
+                  </h3>
+                  <p class="o_default_snippet_text pb-1" style="color:#9b9999;">Informasi Terkini</p>
+                  <h2>
+                  <font style="font-size: 14px;">
+                    <a href="./blog/" class="btn btn-default">LIHAT SELURUH BERITA</a>
+                  </font>
+                  </h2>
+                </div>
+
+                <!-- <div class=" hidden-xs" >
+                  <t t-call="website_slides.slides_grid_view"/>
+                </div> -->
+
+                <!-- <div class="navbar-toggle" style="overflow: hidden;border:0px;padding:0px;margin:0;float:none;">
+                  <div id="myCarousel_sildes" class="carousel slide inds-bottom" data-ride="carousel" data-interval="6000" style="padding-bottom:10px!important;">
+
+                    <div class="carousel-inner" style="height:auto;">
+                        <t t-set="n" t-value="0" />
+                        <t  t-foreach="slides" t-as="slide">
+                            <t t-if="n > 0" >
+                              <div class="carousel-item ">
+                                      <t t-call="ekoziska.slides_grid_view"/>
+                              </div>
+                            </t>
+                            <t t-if="n == 0" >
+                              <div class="carousel-item active">
+                                      <t t-call="ekoziska.slides_grid_view"/>
+                              </div>
+                            </t>
+                            <t t-set="n" t-value="int(n)+1" />
+                        </t>
+                    </div>
+
+                  </div>
+                </div> -->
+
+                <div class="o_blog_s2 hidden-xs">
+                  <t t-set="num_blog" t-value="1" />
+                  <t  t-foreach="blog" t-as="post">
+                    <br/>
+                      <t t-set="link_blog" t-value="'blog/'+str(post.blog_id.id)+'/post/'+str(post.id)" />
+                        <t t-if="num_blog == 1">
+                          <div class="blog-item blog-item style_2 col-md-12" data-blog_id="32">
+                            <a class="blog-thumbnail" style="background-image: none;min-width:337px;" t-att-href="link_blog" > 
+                              <t  t-foreach="image_urls1" t-as="image_urls1">
+                                <t t-raw="image_urls1" style="max-height:337px;max-width:337px" />
+                              </t>
+                            </a>
+
+                              <div class="blog-entry" style="box-shadow: 0 3px 0 #d7e4ed;min-width:280px;background: #ffffffcf;">
+                                <span class="date"><t t-esc="post.create_date" t-options='{"widget": "date"}'/><span class="month"></span></span>
+                                <h3>
+                                  <a t-att-href="link_blog"><t t-esc="post.name" /><span></span></a>
+                                </h3>
+                                <p></p>
+                                <p class="blog-desc"><t t-raw="post.description" /><span></span></p>
+                                <a class="view_link" t-att-href="link_blog">read more<i class="ml4 fa fa-angle-right"></i></a>
+                              </div>
+                            </div>
+                          </t>
+
+                          
+
+                          <t t-if="num_blog == 2">
+                            <div class="blog-item style_2 style_even col-md-12" data-blog_id="32">
+                              <a class="blog-thumbnail" style="background-image: none;min-width:337px;" t-att-href="link_blog" >
+                                <t  t-foreach="image_urls2" t-as="image_url2">
+                                  <t t-raw="image_url2" style="max-height:337px;max-width:337px"/>
+                                </t>
+                              </a>
+
+                                <div class="blog-entry" style="box-shadow: 0 3px 0 #d7e4ed;min-width:280px;background: #ffffffcf;">
+                                  <span class="date"><t t-esc="post.create_date" t-options='{"widget": "date"}'/><span class="month"></span></span>
+                                  <h3>
+                                    <a t-att-href="link_blog"><t t-esc="post.name" /><span></span></a>
+                                  </h3>
+                                  <p></p>
+                                  <p class="blog-desc"><t t-esc="post.description" /><span></span></p>
+                                  <a class="view_link" t-att-href="link_blog">read more<i class="ml4 fa fa-angle-right"></i></a>
+                                </div>
+                              </div>
+                            </t>
+                      <t t-set="num_blog" t-value="int(num_blog) + 1" />
+                  </t>
+                </div>
+
+                <div class="o_blog_s2 navbar-toggle mr-0" style="border:0px;padding:0px;">
+                  <t  t-foreach="blog" t-as="post">
+                    <br/>
+                      <t t-set="link_blog" t-value="'blog/'+str(post.blog_id.id)+'/post/'+str(post.id)" />
+                      <div class="blog-item blog-item style_2 col-md-12 pl-1 pr-1" data-blog_id="32" >
+                          <div class="blog-entry  mt-1 mb-1" style="box-shadow: 0 3px 0 #d7e4ed;background: #ffffffba;width: 100%;padding:5px 5px 20px 5px;">
+                            <a t-att-href="link_blog" > 
+                              <img t-if="post.image_url"  t-field="post[0].image_url" class="pull-left" style="width: 100%; padding-bottom:10px;"/>
+                            </a>
+
+                            <span class="date"><t t-esc="post.create_date" t-options='{"widget": "date"}'/><span class="month"></span></span>
+                            <h3>
+                              <a t-att-href="link_blog"><t t-esc="post.name" /><span></span></a>
+                            </h3>
+                            <p></p>
+                            <p class="blog-desc"><t t-raw="post.description" /><span></span></p>
+                            <a class="view_link" t-att-href="link_blog">read more<i class="ml4 fa fa-angle-right"></i></a>
+                          </div>
+                      </div>
+                  </t>
+                </div>
+
+
+              </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8">
+                          <div class="testimonials style-2" style="min-height:450px">
+                            <div class="box ">
+                              <div class="box-title">
+                                <h3>Konsultasi</h3>
+                              </div>
+                              <div class="box-content">
+                              
+                                      
+                                <div class="kolom_konsultasi">
+                                  <t t-foreach="forum" t-as="rum" >
+                                    <t t-set="link_forum" t-value="'/forum/help-1/question/'+str(rum.id)" />
+                                    <div class="featured_konsultasi">
+                                      <div class="clearfix"></div>
+                                      <h1><a t-att-href="link_forum" t-att-title="rum.name"><span t-field="rum.name"/></a></h1>
+                                    </div>
+                                    
+                                    <div class="clearfix"></div>
+                                    <p></p><p><span t-raw="rum.content[0:1200]"/></p>.....
+                                    <a class="" t-att-href="link_forum">read more</a><br/> <br/>
+                                    <p></p>
+                                  </t>
+                                </div>
+
+                                <!-- <div class="arsip_konsultasi">
+                                  <p><strong>Pertanyaan sebelumnya</strong></p>
+                                  <ul>
+                                    <t t-foreach="forum_list" t-as="rum_list" >
+                                      <t t-set="link_forum_list" t-value="'/forum/help-1/question/'+str(rum_list.id)" />
+                                      <li><a t-att-href="link_forum_list" t-att-title="rum_list.name"><span t-field="rum_list.name"/></a></li>
+                                    </t>
+                                  </ul>
+                                </div> -->
+
+                                <div class="col-md-12">
+                                  <div class="col-md-4" style="text-align: center;"><a href="./forum/help-1/ask?post_type=question" class="btn btn-default" target="_blank" data-original-title="" title="">KIRIM PERTANYAAN</a></div>
+                                  <div class="col-md-1" />
+                                  <div class="col-md-4" style="text-align: center;"><a href="./forum" class="btn btn-default" target="_blank" data-original-title="" title="">Arsip Konsultasi</a></div>
+
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="testimonials style-2"  style="height:450px;">
+                              <div class="author-wrap">
+                                <div class="author-info">
+                                  <span class="author-name">INFORMASI ZIS INDOSAT</span>
+                                </div>
+                              </div>
+                              <!-- <div class="author-description">
+                                <div class="slide-body">
+                                  <article class="post-item">
+                                    <div class="post-item-wrap">
+                                      <div class="blog-pic">
+                                        <div class="blog-pic-wrap">
+                                          <a data-post-id="528" href="//www.youtube.com/embed/gHHC_OqsUIQ?autoplay=1&amp;mute=1&amp;rel=0" title="Video" class="blog-img" target="_blank">
+                                            <div class="media_iframe_video" data-oe-expression="//www.youtube.com/embed/WZUwKunRznA?autoplay=1&amp;mute=1&amp;rel=0">
+                                              <div class="css_editable_mode_display" data-original-title="" title="">&amp;nbsp;</div>
+                                              <div class="media_iframe_video_size">&amp;nbsp;</div>
+                                              <iframe src="//www.youtube.com/embed/gHHC_OqsUIQ?autoplay=1&amp;mute=1&amp;rel=0" frameborder="0"/>
+                                            </div>
+                                            <span class="ul-placeholder-bg class-4x3"/>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </article>
+                                </div>
+                                <p class=" pt-1">ZIS Indosat memberikan informasi-informasi seputar kegiatan terkait program penggalangan dana dan informasi lainnya.</p>
+
+                                
+                              </div> -->
+
+                              <div class="author-description">
+                                <div class="slide-body">
+                                  <article class="post-item">
+                                    <div class="post-item-wrap">
+                                      <div class="blog-pic">
+                                        <div class="blog-pic-wrap">
+                                          <t t-if="res_company.home_report_video_url">
+                                            <t t-set="video_url" t-value="res_company.home_report_video_url+'?autoplay=1&amp;mute=1&amp;rel=0'" />
+                                            <t t-set="youtube_url" t-value="res_company.video_url" />
+                                            <a data-post-id="528" t-att-href="video_url" title="Video" class="blog-img" target="_blank">
+                                              <div class="media_iframe_video" t-att-data-oe-expression="'//www.youtube.com/embed/'+youtube_url+'?autoplay=1&amp;mute=1&amp;rel=0'">
+                                                <div class="css_editable_mode_display" data-original-title="" title="">&amp;nbsp;</div>
+                                                <div class="media_iframe_video_size">&amp;nbsp;</div>
+                                              </div>
+                                              <span class="ul-placeholder-bg class-4x3"/>
+                                            </a>
+                                          </t>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </article>
+                                </div>
+                                <p class=" pt-1">Kami memberikan informasi-informasi seputar kegiatan terkait program penggalangan dana dan informasi lainnya.</p>
+                                <div style="text-align: center;">
+                                  <a t-att-href="video_url" class="btn btn-default" target="_blank" data-original-title="" title="">Telusuri</a>
+                                </div>
+                                <br/>
+                              </div>
+
+
+                            </div>
+                        </div>
+                      </div>
+                  </div>
+            </section>
+
+          </div>
+
+        </xpath>
+
+    </template>
+
+    <!-- <template id="slides_grid_view_inherit" name="slides_grid_view Inherit" inherit_id="website_slides.slides_grid_view">
+      <xpath expr="//div[@class='well well-sm oe_slides_thumbnail_container']" position="inside">
+        <a t-if="slide.download_security != 'none' and not is_embedded" target="_top" t-attf-href="/slides/slide/#{slug(slide)}/download" title="Download" id="download_front">
+            <i class="fa fa-download fa-1x"> Unduh</i>
+        </a>
+      </xpath>
+    </template> -->
+
+</odoo>

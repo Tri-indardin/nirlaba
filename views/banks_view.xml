@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="banks_tree" model="ir.ui.view">
+            <field name="name">Banks tree</field>
+            <field name="model">res.bank</field>
+            <field name="arch" type="xml">
+                <tree string="Daftar Bank" >
+                    <field name="id"/>
+                    <field name="metoda_id"/>
+                    <field name="name"/>
+                    <field name="display_name" />
+                    <field name="akad_donasi_id" />
+                    <field name="rekening" />
+                    <field name="nama_rekening" />
+                    <field name="bic" />
+                    <field name="bic_va" />
+                    <field name="va_fee" />
+                    <field name="country" />
+                    <field name="active" />
+                    <field name="active_va" />
+                    <field name="manual_reconcile" />
+                    <!-- <field name="order" invisible="1"/> -->
+                </tree>
+            </field>
+        </record>
+        <record id="banks_form" model="ir.ui.view">
+            <field name="name">Banks form</field>
+            <field name="model">res.bank</field>
+            <field name="arch" type="xml">
+                <form string="Daftar Bank" >
+                <sheet>
+					<div>
+                        <field name="logo" widget="image" class="oe_left oe_avatar" nolabel="1" style="padding-right:10px;"/>
+                   		<h2><field name="name"/></h2>
+                   	</div>
+                    <group>
+	                    <group>
+                            <field name="metoda_id" options="{'no_create': True}"/>
+	                        <field name="display_name" />
+                            <field name="akad_donasi_id" />
+                            <field name="rekening" />
+                            <field name="nama_rekening" />
+	                        <field name="bic" />
+                            <field name="bic_va" />
+                            <field name="va_fee" />
+	                    </group>
+	                    <group>
+                            <field name="country" />
+	                    	<field name="active" />
+	                    	<field name="active_va" />
+                            <field name="manual_reconcile" />
+                            <!-- <field name="order" /> -->
+                            <field name="qr" widget="image" class="oe_left oe_avatar" style="padding-right:10px;"/>
+	                    </group>
+                    </group>
+                </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_bank_search" model="ir.ui.view">
+            <field name="name">Banks Search</field>
+            <field name="model">res.bank</field>
+            <field name="priority">60</field>
+            <field name="arch" type="xml">
+                <search string="Metoda Pembayaran">
+                    <field name="name" />
+                    <group>
+                        <filter string="Metoda Pembayaran" name="metoda_pembayaran" context="{'group_by':'metoda_id'}"/>
+                        <filter string="Akad Donasi" name="akad_donasi" context="{'group_by':'akad_donasi_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_banks" model="ir.actions.act_window">
+            <field name="name">Banks</field>
+            <field name="res_model">res.bank</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="search_view_id" ref="view_bank_search"/>
+            <field name="context">{'search_default_metoda_pembayaran':1}</field>
+        </record>
+
+        <record id="banks_object_tree" model="ir.actions.act_window.view">
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="banks_tree" />
+            <field name="act_window_id" ref="action_banks" />
+        </record>
+
+        <record id="banks_object_form" model="ir.actions.act_window.view">
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="banks_form" />
+            <field name="act_window_id" ref="action_banks" />
+        </record>
+
+        <menuitem id="bank_menu" name="Bank" parent="konfigurasi_main_menu" sequence="10" />
+
+
+        <menuitem id="action_banks_menu" name="Banks" parent="bank_menu" sequence="10" action="action_banks"/>
+
+</odoo>
+        
